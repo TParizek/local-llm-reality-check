@@ -1,0 +1,481 @@
+account;date;amount_czk;kind;category;person;counterparty;operation;note;message
+savings;01.01.2026;11444,70;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.01.2026;-11444,70;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+personal;03.01.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;05.01.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 05.01.2026, Místo: NETFLIX.COM,LLC
+card;05.01.2026;1192,94;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1192,94 CZK 04.01.2026, Místo: BILLY MARKET BRNO
+card;05.01.2026;900,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 900,00 CZK 05.01.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;06.01.2026;1332,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1332,00 CZK 06.01.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+personal;08.01.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;08.01.2026;422,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 422,00 CZK 07.01.2026, Místo: MASO A UZENINY SVĚTLÁ
+card;09.01.2026;388,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 388,00 CZK 09.01.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;10.01.2026;828,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 828,00 CZK 08.01.2026, Místo: MASO A UZENINY SVĚTLÁ
+card;10.01.2026;410,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 410,00 CZK 08.01.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;11.01.2026;863,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 863,00 CZK 10.01.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;11.01.2026;847,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 847,00 CZK 09.01.2026, Místo: SUSHI BAR KIKU, BRNO
+card;12.01.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 11.01.2026, Místo: GOOGLE ONE
+card;13.01.2026;386,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 386,00 CZK 12.01.2026, Místo: VENKOVNÍ FIT BRNO
+personal;14.01.2026;432,66;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+card;15.01.2026;533,39;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 533,39 CZK 15.01.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;16.01.2026;2357,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 2357,00 CZK 15.01.2026, Místo: KOZÍNA BRNO
+personal;18.01.2026;3067,30;expense;Převody na osoby;LUCIE BENEŠOVÁ;LUCIE BENEŠOVÁ;Odchozí úhrada okamžitá;;
+card;18.01.2026;369,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 369,00 CZK 18.01.2026, Místo: FARMACIE U NÁDRAŽÍ
+personal;19.01.2026;1514,69;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+personal;19.01.2026;1341,93;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;19.01.2026;268,57;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 268,57 CZK 17.01.2026, Místo: KAVÁRNA U ZVONU, BRNO
+personal;20.01.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;20.01.2026;1500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1500,00 CZK 20.01.2026, Místo: Bankomat ČSOB, Brno
+card;21.01.2026;508,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 508,00 CZK 20.01.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;22.01.2026;454,31;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 454,31 CZK 20.01.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;24.01.2026;556,89;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 556,89 CZK 22.01.2026, Místo: PIZZERIE ROMA, BRNO
+card;24.01.2026;981,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 981,00 CZK 22.01.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+card;25.01.2026;1598,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1598,00 CZK 25.01.2026, Místo: HELIOS.CZ BRNO
+card;26.01.2026;366,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 366,00 CZK 24.01.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+personal;27.01.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;30.01.2026;252,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 252,00 CZK 28.01.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;30.01.2026;339,32;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 339,32 CZK 29.01.2026, Místo: VENKOVNÍ FIT BRNO
+savings;31.01.2026;1051,42;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1209,13, Jistina: 1051,42, Daň z úroků: 157,71
+card;31.01.2026;1039,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1039,00 CZK 30.01.2026, Místo: SPORTISIMO BRNO
+savings;01.02.2026;9417,59;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.02.2026;-9417,59;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+personal;03.02.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.02.2026;162,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 162,00 CZK 01.02.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;03.02.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 03.02.2026, Místo: Bankomat ČSOB, Brno
+card;03.02.2026;446,76;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 446,76 CZK 01.02.2026, Místo: SPORTISIMO BRNO
+card;03.02.2026;1000,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1000,00 CZK 01.02.2026, Místo: Bankomat ČSOB, Brno
+card;04.02.2026;484,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 484,00 CZK 03.02.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;04.02.2026;820,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 820,00 CZK 02.02.2026, Místo: LABORATOŘ BRNO
+personal;05.02.2026;4241,21;expense;Převody na osoby;LUCIE BENEŠOVÁ;LUCIE BENEŠOVÁ;Odchozí úhrada okamžitá;;
+card;05.02.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 05.02.2026, Místo: NETFLIX.COM,LLC
+card;05.02.2026;942,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 942,00 CZK 03.02.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+card;05.02.2026;593,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 593,00 CZK 04.02.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;06.02.2026;555,38;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 555,38 CZK 05.02.2026, Místo: SUSHI BAR KIKU, BRNO
+card;06.02.2026;1440,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1440,00 CZK 04.02.2026, Místo: SPORTISIMO BRNO
+card;06.02.2026;214,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 214,00 CZK 06.02.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;07.02.2026;1007,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1007,00 CZK 07.02.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+personal;08.02.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;08.02.2026;525,27;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 525,27 CZK 06.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;10.02.2026;420,97;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;10.02.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;10.02.2026;552,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 552,00 CZK 09.02.2026, Místo: KNIHCUCHNA SVĚTLÁ
+card;12.02.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 12.02.2026, Místo: GOOGLE ONE
+personal;13.02.2026;1626,93;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+card;13.02.2026;1890,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 1890,00 CZK 11.02.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+card;14.02.2026;297,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 297,00 CZK 13.02.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;14.02.2026;1383,14;expense;Oblečení a obuv;;;Čerpání úvěru platební kartou;;Částka: 1383,14 CZK 13.02.2026, Místo: OXYGEN BRNO
+personal;15.02.2026;1021,16;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;15.02.2026;1682,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1682,00 CZK 15.02.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+card;15.02.2026;1223,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1223,00 CZK 14.02.2026, Místo: CEZ BRNO-JIH
+personal;17.02.2026;1850,00;expense;Neznámí příjemci;;;Odchozí úhrada okamžitá;;
+card;17.02.2026;1783,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1783,00 CZK 15.02.2026, Místo: HELIOS.CZ BRNO
+card;18.02.2026;1256,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1256,00 CZK 17.02.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;20.02.2026;492,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 492,00 CZK 20.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;20.02.2026;669,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 669,00 CZK 18.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;21.02.2026;381,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 381,00 CZK 21.02.2026, Místo: KINO PONTE BRNO
+card;23.02.2026;909,43;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 909,43 CZK 23.02.2026, Místo: ESCAPE ROOM BRNO
+personal;24.02.2026;-19189,42;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.02.2026;575,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 575,00 CZK 22.02.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;24.02.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 23.02.2026, Místo: Bankomat ČSOB, Brno
+card;24.02.2026;19189,42;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 19189,42
+card;25.02.2026;586,19;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 586,19 CZK 24.02.2026, Místo: PIZZERIE ROMA, BRNO
+personal;26.02.2026;1466,74;expense;Převody na osoby;DAVID HORÁK;DAVID HORÁK;Odchozí úhrada okamžitá;;
+card;26.02.2026;1253,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 1253,00 CZK 25.02.2026, Místo: RUNNA STORE BRNO
+personal;27.02.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;27.02.2026;306,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 306,00 CZK 25.02.2026, Místo: MASO A UZENINY SVĚTLÁ
+savings;28.02.2026;959,35;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1103,25, Jistina: 959,35, Daň z úroků: 143,90
+savings;01.03.2026;11018,45;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.03.2026;-11018,45;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.03.2026;520,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 520,00 CZK 01.03.2026, Místo: PIZZERIE ROMA, BRNO
+card;01.03.2026;1207,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 1207,00 CZK 27.02.2026, Místo: RUNNA STORE BRNO
+card;02.03.2026;684,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 684,00 CZK 02.03.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;02.03.2026;417,17;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 417,17 CZK 28.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;03.03.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.03.2026;313,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 313,00 CZK 02.03.2026, Místo: LABORATOŘ BRNO
+card;04.03.2026;811,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 811,00 CZK 03.03.2026, Místo: SUSHI BAR KIKU, BRNO
+card;04.03.2026;906,90;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 906,90 CZK 03.03.2026, Místo: BILLY MARKET BRNO
+card;04.03.2026;594,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 594,00 CZK 04.03.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;05.03.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 05.03.2026, Místo: NETFLIX.COM,LLC
+card;05.03.2026;587,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 587,00 CZK 04.03.2026, Místo: SUSHI BAR KIKU, BRNO
+card;06.03.2026;2259,47;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 2259,47 CZK 04.03.2026, Místo: KOZÍNA BRNO
+card;06.03.2026;286,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 286,00 CZK 06.03.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;07.03.2026;1449,00;expense;Oblečení a obuv;;;Čerpání úvěru platební kartou;;Částka: 1449,00 CZK 05.03.2026, Místo: OXYGEN BRNO
+personal;08.03.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;09.03.2026;815,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 815,00 CZK 09.03.2026, Místo: CEZ BRNO-JIH
+card;12.03.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 11.03.2026, Místo: GOOGLE ONE
+personal;14.03.2026;1507,54;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+personal;14.03.2026;3341,62;expense;Převody na osoby;MARKÉTA KREJČÍ;MARKÉTA KREJČÍ;Odchozí úhrada okamžitá;;
+personal;17.03.2026;1254,96;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;18.03.2026;-1290,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Vrácení zboží, Místo: HELIOS.CZ BRNO
+personal;19.03.2026;391,87;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;19.03.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;19.03.2026;1380,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1380,00 CZK 19.03.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+card;19.03.2026;459,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 459,00 CZK 17.03.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;20.03.2026;1130,37;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1130,37 CZK 20.03.2026, Místo: CEZ BRNO-JIH
+card;20.03.2026;388,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 388,00 CZK 18.03.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;22.03.2026;575,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 575,00 CZK 20.03.2026, Místo: BILLY MARKET BRNO
+card;22.03.2026;946,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 946,00 CZK 22.03.2026, Místo: HELIOS.CZ BRNO
+card;22.03.2026;1922,27;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 1922,27 CZK 20.03.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+personal;24.03.2026;-24925,17;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.03.2026;24925,17;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 24925,17
+card;25.03.2026;1013,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1013,00 CZK 24.03.2026, Místo: KOZÍNA BRNO
+card;25.03.2026;823,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 823,00 CZK 25.03.2026, Místo: BILLY MARKET BRNO
+personal;27.03.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;27.03.2026;215,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 215,00 CZK 26.03.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;27.03.2026;482,87;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 482,87 CZK 25.03.2026, Místo: KNIHCUCHNA SVĚTLÁ
+card;28.03.2026;717,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 717,00 CZK 26.03.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;29.03.2026;686,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 686,00 CZK 29.03.2026, Místo: SUSHI BAR KIKU, BRNO
+card;30.03.2026;1000,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1000,00 CZK 29.03.2026, Místo: Bankomat ČSOB, Brno
+savings;31.03.2026;1126,13;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1295,05, Jistina: 1126,13, Daň z úroků: 168,92
+card;31.03.2026;676,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 676,00 CZK 29.03.2026, Místo: SUSHI BAR KIKU, BRNO
+card;31.03.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 29.03.2026, Místo: Bankomat ČSOB, Brno
+savings;01.04.2026;9746,42;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.04.2026;-9746,42;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.04.2026;160,65;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 160,65 CZK 30.03.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;01.04.2026;328,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 328,00 CZK 31.03.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+personal;03.04.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.04.2026;517,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 517,00 CZK 02.04.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;04.04.2026;1275,20;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1275,20 CZK 02.04.2026, Místo: SPORTISIMO BRNO
+card;05.04.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 03.04.2026, Místo: NETFLIX.COM,LLC
+card;05.04.2026;791,40;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 791,40 CZK 03.04.2026, Místo: SPORTISIMO BRNO
+card;06.04.2026;796,34;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 796,34 CZK 06.04.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;06.04.2026;497,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 497,00 CZK 04.04.2026, Místo: PIZZERIE ROMA, BRNO
+card;06.04.2026;592,07;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 592,07 CZK 06.04.2026, Místo: VENKOVNÍ FIT BRNO
+card;07.04.2026;546,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 546,00 CZK 07.04.2026, Místo: VENKOVNÍ FIT BRNO
+card;07.04.2026;849,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 849,00 CZK 07.04.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+personal;08.04.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;08.04.2026;219,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 219,00 CZK 08.04.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;09.04.2026;1500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1500,00 CZK 08.04.2026, Místo: Bankomat ČSOB, Brno
+personal;10.04.2026;820,63;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;10.04.2026;598,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 598,00 CZK 10.04.2026, Místo: PIZZERIE ROMA, BRNO
+card;11.04.2026;1155,42;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1155,42 CZK 11.04.2026, Místo: BILLY MARKET BRNO
+card;11.04.2026;1116,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1116,00 CZK 10.04.2026, Místo: BILLY MARKET BRNO
+card;12.04.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 10.04.2026, Místo: GOOGLE ONE
+personal;13.04.2026;1439,60;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+personal;14.04.2026;480,19;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;14.04.2026;3659,95;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+personal;14.04.2026;2699,43;expense;Převody na osoby;DAVID HORÁK;DAVID HORÁK;Odchozí úhrada okamžitá;;
+card;15.04.2026;616,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 616,00 CZK 13.04.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;15.04.2026;1148,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 1148,00 CZK 14.04.2026, Místo: RUNNA STORE BRNO
+card;16.04.2026;825,91;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 825,91 CZK 15.04.2026, Místo: SUSHI BAR KIKU, BRNO
+personal;17.04.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;17.04.2026;962,18;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 962,18 CZK 17.04.2026, Místo: ESCAPE ROOM BRNO
+card;18.04.2026;1152,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1152,00 CZK 17.04.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;18.04.2026;475,08;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 475,08 CZK 16.04.2026, Místo: HELIOS.CZ BRNO
+card;19.04.2026;883,04;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 883,04 CZK 19.04.2026, Místo: SUSHI BAR KIKU, BRNO
+card;19.04.2026;1075,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1075,00 CZK 18.04.2026, Místo: SPORTISIMO BRNO
+card;19.04.2026;1500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1500,00 CZK 18.04.2026, Místo: Bankomat ČSOB, Brno
+card;22.04.2026;252,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 252,00 CZK 21.04.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;23.04.2026;1112,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1112,00 CZK 23.04.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+personal;24.04.2026;-22971,05;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.04.2026;1491,23;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1491,23 CZK 24.04.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;24.04.2026;453,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 453,00 CZK 24.04.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;24.04.2026;22971,05;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 22971,05
+personal;27.04.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;27.04.2026;817,17;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 817,17 CZK 25.04.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;28.04.2026;617,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 617,00 CZK 27.04.2026, Místo: DIVADLO HUSTÍRAL BRNO
+savings;30.04.2026;1131,43;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1301,14, Jistina: 1131,43, Daň z úroků: 169,71
+savings;01.05.2026;9989,70;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.05.2026;-9989,70;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.05.2026;306,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 306,00 CZK 30.04.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;02.05.2026;437,39;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 437,39 CZK 01.05.2026, Místo: SPORTISIMO BRNO
+personal;03.05.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.05.2026;561,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 561,00 CZK 02.05.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;03.05.2026;852,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 852,00 CZK 02.05.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;03.05.2026;857,03;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 857,03 CZK 02.05.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;04.05.2026;1571,24;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1571,24 CZK 03.05.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;04.05.2026;531,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 531,00 CZK 03.05.2026, Místo: MASO A UZENINY SVĚTLÁ
+card;04.05.2026;999,11;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 999,11 CZK 04.05.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;04.05.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 04.05.2026, Místo: Bankomat ČSOB, Brno
+card;05.05.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 04.05.2026, Místo: NETFLIX.COM,LLC
+card;06.05.2026;406,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 406,00 CZK 04.05.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+personal;08.05.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;08.05.2026;1294,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 1294,00 CZK 07.05.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+card;08.05.2026;1000,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1000,00 CZK 06.05.2026, Místo: Bankomat ČSOB, Brno
+personal;09.05.2026;3294,91;expense;Převody na osoby;DAVID HORÁK;DAVID HORÁK;Odchozí úhrada okamžitá;;
+card;09.05.2026;827,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 827,00 CZK 07.05.2026, Místo: CEZ BRNO-JIH
+personal;10.05.2026;484,27;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;11.05.2026;899,94;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;11.05.2026;1278,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1278,00 CZK 09.05.2026, Místo: BILLY MARKET BRNO
+card;11.05.2026;1590,94;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1590,94 CZK 09.05.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;11.05.2026;1294,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 1294,00 CZK 09.05.2026, Místo: RUNNA STORE BRNO
+card;11.05.2026;196,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 196,00 CZK 09.05.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;12.05.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 11.05.2026, Místo: GOOGLE ONE
+personal;13.05.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;16.05.2026;872,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 872,00 CZK 14.05.2026, Místo: SUSHI BAR KIKU, BRNO
+card;16.05.2026;368,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 368,00 CZK 15.05.2026, Místo: KINO PONTE BRNO
+card;17.05.2026;911,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 911,00 CZK 16.05.2026, Místo: KOZÍNA BRNO
+card;18.05.2026;850,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 850,00 CZK 18.05.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;18.05.2026;321,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 321,00 CZK 16.05.2026, Místo: KAVÁRNA U ZVONU, BRNO
+personal;20.05.2026;1675,03;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+card;20.05.2026;254,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 254,00 CZK 18.05.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;23.05.2026;311,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 311,00 CZK 23.05.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;23.05.2026;193,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 193,00 CZK 21.05.2026, Místo: FARMACIE U NÁDRAŽÍ
+personal;24.05.2026;-24818,69;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+personal;24.05.2026;940,00;expense;Neznámí příjemci;;;Odchozí úhrada okamžitá;;
+card;24.05.2026;1229,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1229,00 CZK 23.05.2026, Místo: SPORTISIMO BRNO
+card;24.05.2026;24818,69;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 24818,69
+personal;27.05.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;30.05.2026;551,46;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 551,46 CZK 28.05.2026, Místo: PIZZERIE ROMA, BRNO
+card;30.05.2026;804,97;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 804,97 CZK 28.05.2026, Místo: RUNNA STORE BRNO
+savings;31.05.2026;1001,21;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1151,39, Jistina: 1001,21, Daň z úroků: 150,18
+savings;01.06.2026;10487,33;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.06.2026;-10487,33;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.06.2026;510,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 510,00 CZK 31.05.2026, Místo: PIZZERIE ROMA, BRNO
+card;01.06.2026;479,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 479,00 CZK 01.06.2026, Místo: PIZZERIE ROMA, BRNO
+card;02.06.2026;226,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 226,00 CZK 02.06.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;02.06.2026;-849,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Vrácení zboží, Místo: SPORTISIMO BRNO
+personal;03.06.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.06.2026;847,88;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 847,88 CZK 02.06.2026, Místo: MASO A UZENINY SVĚTLÁ
+card;03.06.2026;530,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 530,00 CZK 01.06.2026, Místo: LABORATOŘ BRNO
+card;04.06.2026;671,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 671,00 CZK 04.06.2026, Místo: SUSHI BAR KIKU, BRNO
+card;05.06.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 03.06.2026, Místo: NETFLIX.COM,LLC
+card;05.06.2026;1000,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1000,00 CZK 04.06.2026, Místo: Bankomat ČSOB, Brno
+personal;06.06.2026;4010,40;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+card;06.06.2026;582,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 582,00 CZK 05.06.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;07.06.2026;1454,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1454,00 CZK 06.06.2026, Místo: KOZÍNA BRNO
+card;07.06.2026;1787,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1787,00 CZK 07.06.2026, Místo: HELIOS.CZ BRNO
+personal;08.06.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;09.06.2026;533,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 533,00 CZK 08.06.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;09.06.2026;571,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 571,00 CZK 09.06.2026, Místo: VENKOVNÍ FIT BRNO
+personal;12.06.2026;1517,78;expense;Převody na osoby;DAVID HORÁK;DAVID HORÁK;Odchozí úhrada okamžitá;;
+card;12.06.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 11.06.2026, Místo: GOOGLE ONE
+card;12.06.2026;1399,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1399,00 CZK 10.06.2026, Místo: KOZÍNA BRNO
+card;12.06.2026;1395,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1395,00 CZK 10.06.2026, Místo: CEZ BRNO-JIH
+card;12.06.2026;1195,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1195,00 CZK 11.06.2026, Místo: SPORTISIMO BRNO
+card;13.06.2026;751,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 751,00 CZK 12.06.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+personal;14.06.2026;1001,98;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+personal;14.06.2026;498,18;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+card;14.06.2026;1222,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1222,00 CZK 12.06.2026, Místo: CEZ BRNO-JIH
+personal;15.06.2026;1697,57;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+personal;15.06.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;16.06.2026;584,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 584,00 CZK 15.06.2026, Místo: SPORTISIMO BRNO
+card;16.06.2026;850,87;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 850,87 CZK 14.06.2026, Místo: RUNNA STORE BRNO
+card;18.06.2026;996,81;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 996,81 CZK 17.06.2026, Místo: CEZ BRNO-JIH
+card;18.06.2026;1977,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 1977,00 CZK 17.06.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+card;18.06.2026;368,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 368,00 CZK 17.06.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;19.06.2026;1893,29;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1893,29 CZK 18.06.2026, Místo: KOZÍNA BRNO
+card;20.06.2026;721,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 721,00 CZK 20.06.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;20.06.2026;1017,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1017,00 CZK 18.06.2026, Místo: SPORTISIMO BRNO
+card;21.06.2026;791,63;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 791,63 CZK 20.06.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;22.06.2026;931,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 931,00 CZK 21.06.2026, Místo: DIVADLO HUSTÍRAL BRNO
+personal;24.06.2026;-21664,14;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.06.2026;21664,14;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 21664,14
+card;25.06.2026;1494,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1494,00 CZK 25.06.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;26.06.2026;154,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 154,00 CZK 24.06.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;26.06.2026;591,58;expense;Oblečení a obuv;;;Čerpání úvěru platební kartou;;Částka: 591,58 CZK 25.06.2026, Místo: MODY SVĚTLÁ BRNO
+personal;27.06.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;27.06.2026;820,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 820,00 CZK 26.06.2026, Místo: SUSHI BAR KIKU, BRNO
+card;28.06.2026;368,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 368,00 CZK 28.06.2026, Místo: VENKOVNÍ FIT BRNO
+savings;30.06.2026;1171,92;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1347,71, Jistina: 1171,92, Daň z úroků: 175,79
+savings;01.07.2026;11848,25;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.07.2026;-11848,25;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.07.2026;290,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 290,00 CZK 30.06.2026, Místo: KINO PONTE BRNO
+personal;03.07.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;04.07.2026;503,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 503,00 CZK 04.07.2026, Místo: PIZZERIE ROMA, BRNO
+card;05.07.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 03.07.2026, Místo: NETFLIX.COM,LLC
+card;05.07.2026;2378,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 2378,00 CZK 04.07.2026, Místo: KOZÍNA BRNO
+card;05.07.2026;13172,00;expense;Dovolená;;;Čerpání úvěru platební kartou;;Částka: 13172,00 CZK 05.07.2026, Místo: BOOKING.COM
+card;05.07.2026;3931,00;expense;Dovolená;;;Čerpání úvěru platební kartou;;Částka: 3931,00 CZK 05.07.2026, Místo: RYANAIR
+personal;07.07.2026;1918,36;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+card;07.07.2026;549,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 549,00 CZK 07.07.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+personal;08.07.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;10.07.2026;369,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 369,00 CZK 08.07.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;10.07.2026;1896,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1896,00 CZK 10.07.2026, Místo: KOZÍNA BRNO
+card;10.07.2026;834,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 834,00 CZK 08.07.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;11.07.2026;465,65;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;11.07.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;11.07.2026;378,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 378,00 CZK 10.07.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;11.07.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 10.07.2026, Místo: Bankomat ČSOB, Brno
+card;12.07.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 12.07.2026, Místo: GOOGLE ONE
+card;15.07.2026;673,17;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 673,17 CZK 14.07.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;15.07.2026;1252,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1252,00 CZK 15.07.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+personal;16.07.2026;1337,44;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+personal;16.07.2026;2246,67;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+card;16.07.2026;635,58;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 635,58 CZK 15.07.2026, Místo: SPORTISIMO BRNO
+personal;18.07.2026;1315,15;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+card;19.07.2026;1498,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1498,00 CZK 18.07.2026, Místo: CEZ BRNO-JIH
+card;20.07.2026;1764,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1764,00 CZK 19.07.2026, Místo: KOZÍNA BRNO
+card;20.07.2026;781,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 781,00 CZK 19.07.2026, Místo: CEZ BRNO-JIH
+card;22.07.2026;457,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 457,00 CZK 20.07.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;22.07.2026;320,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 320,00 CZK 20.07.2026, Místo: KAVÁRNA U ZVONU, BRNO
+personal;24.07.2026;-28360,06;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.07.2026;28360,06;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 28360,06
+card;25.07.2026;200,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 200,00 CZK 25.07.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;25.07.2026;973,82;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 973,82 CZK 25.07.2026, Místo: CEZ BRNO-JIH
+card;25.07.2026;238,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 238,00 CZK 25.07.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;26.07.2026;534,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 534,00 CZK 25.07.2026, Místo: SUSHI BAR KIKU, BRNO
+card;26.07.2026;826,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 826,00 CZK 26.07.2026, Místo: RUNNA STORE BRNO
+personal;27.07.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;30.07.2026;2067,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 2067,00 CZK 28.07.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+savings;31.07.2026;1065,30;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1225,09, Jistina: 1065,30, Daň z úroků: 159,79
+card;31.07.2026;736,58;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 736,58 CZK 31.07.2026, Místo: SUSHI BAR KIKU, BRNO
+card;31.07.2026;1000,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1000,00 CZK 31.07.2026, Místo: Bankomat ČSOB, Brno
+savings;01.08.2026;10536,94;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.08.2026;-10536,94;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.08.2026;796,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 796,00 CZK 01.08.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;01.08.2026;443,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 443,00 CZK 30.07.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;01.08.2026;805,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 805,00 CZK 30.07.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;03.08.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.08.2026;692,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 692,00 CZK 03.08.2026, Místo: SUSHI BAR KIKU, BRNO
+card;04.08.2026;892,65;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 892,65 CZK 03.08.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;04.08.2026;1485,77;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1485,77 CZK 04.08.2026, Místo: CEZ BRNO-JIH
+personal;05.08.2026;1384,70;expense;Převody na osoby;MARKÉTA KREJČÍ;MARKÉTA KREJČÍ;Odchozí úhrada okamžitá;;
+card;05.08.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 03.08.2026, Místo: NETFLIX.COM,LLC
+card;06.08.2026;549,59;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 549,59 CZK 06.08.2026, Místo: SPORTISIMO BRNO
+personal;08.08.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;09.08.2026;1220,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1220,00 CZK 08.08.2026, Místo: BILLY MARKET BRNO
+card;10.08.2026;599,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 599,00 CZK 08.08.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;10.08.2026;260,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 260,00 CZK 10.08.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;11.08.2026;354,37;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 354,37 CZK 10.08.2026, Místo: PIZZERIE ROMA, BRNO
+card;12.08.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 10.08.2026, Místo: GOOGLE ONE
+card;12.08.2026;1391,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1391,00 CZK 12.08.2026, Místo: HELIOS.CZ BRNO
+personal;14.08.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;14.08.2026;635,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 635,00 CZK 12.08.2026, Místo: ESCAPE ROOM BRNO
+card;14.08.2026;585,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 585,00 CZK 13.08.2026, Místo: VENKOVNÍ FIT BRNO
+card;14.08.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 13.08.2026, Místo: Bankomat ČSOB, Brno
+personal;15.08.2026;942,84;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;15.08.2026;628,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 628,00 CZK 14.08.2026, Místo: LABORATOŘ BRNO
+personal;16.08.2026;437,00;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+card;16.08.2026;800,29;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 800,29 CZK 14.08.2026, Místo: KNIHCUCHNA SVĚTLÁ
+card;16.08.2026;222,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 222,00 CZK 16.08.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;17.08.2026;512,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 512,00 CZK 17.08.2026, Místo: KNIHCUCHNA SVĚTLÁ
+card;17.08.2026;2308,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 2308,00 CZK 17.08.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+personal;18.08.2026;1769,06;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+card;18.08.2026;500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 500,00 CZK 17.08.2026, Místo: Bankomat ČSOB, Brno
+card;21.08.2026;888,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 888,00 CZK 19.08.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;22.08.2026;445,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 445,00 CZK 21.08.2026, Místo: LABORATOŘ BRNO
+card;23.08.2026;584,74;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 584,74 CZK 23.08.2026, Místo: SUSHI BAR KIKU, BRNO
+personal;24.08.2026;-39254,15;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.08.2026;39254,15;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 39254,15
+card;26.08.2026;890,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 890,00 CZK 26.08.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;27.08.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;30.08.2026;618,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 618,00 CZK 28.08.2026, Místo: VENKOVNÍ FIT BRNO
+savings;31.08.2026;999,54;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1149,47, Jistina: 999,54, Daň z úroků: 149,93
+card;31.08.2026;664,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 664,00 CZK 31.08.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+savings;01.09.2026;10643,93;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.09.2026;-10643,93;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.09.2026;771,04;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 771,04 CZK 31.08.2026, Místo: SUSHI BAR KIKU, BRNO
+card;01.09.2026;217,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 217,00 CZK 30.08.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;01.09.2026;955,21;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 955,21 CZK 30.08.2026, Místo: ESCAPE ROOM BRNO
+card;01.09.2026;766,17;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 766,17 CZK 30.08.2026, Místo: RUNNA STORE BRNO
+card;02.09.2026;566,51;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 566,51 CZK 31.08.2026, Místo: KNIHCUCHNA SVĚTLÁ
+personal;03.09.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.09.2026;678,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 678,00 CZK 01.09.2026, Místo: BILLY MARKET BRNO
+card;03.09.2026;1711,11;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 1711,11 CZK 02.09.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+card;04.09.2026;947,71;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 947,71 CZK 02.09.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+card;04.09.2026;574,70;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 574,70 CZK 02.09.2026, Místo: SUSHI BAR KIKU, BRNO
+card;04.09.2026;608,00;expense;Oblečení a obuv;;;Čerpání úvěru platební kartou;;Částka: 608,00 CZK 04.09.2026, Místo: MODY SVĚTLÁ BRNO
+card;05.09.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 04.09.2026, Místo: NETFLIX.COM,LLC
+card;07.09.2026;1635,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1635,00 CZK 06.09.2026, Místo: KOZÍNA BRNO
+personal;08.09.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+personal;08.09.2026;2370,48;expense;Převody na osoby;MARKÉTA KREJČÍ;MARKÉTA KREJČÍ;Odchozí úhrada okamžitá;;
+card;09.09.2026;640,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 640,00 CZK 07.09.2026, Místo: VENKOVNÍ FIT BRNO
+personal;10.09.2026;800,84;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+personal;10.09.2026;445,19;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+card;10.09.2026;649,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 649,00 CZK 08.09.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+card;10.09.2026;1298,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1298,00 CZK 09.09.2026, Místo: CEZ BRNO-JIH
+card;12.09.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 12.09.2026, Místo: GOOGLE ONE
+personal;13.09.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;13.09.2026;180,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 180,00 CZK 12.09.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;14.09.2026;4173,00;expense;Dovolená;;;Čerpání úvěru platební kartou;;Částka: 4173,00 CZK 14.09.2026, Místo: AIRBNB * KJ83ND2PLQ, PORTO
+card;15.09.2026;897,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 897,00 CZK 13.09.2026, Místo: ESCAPE ROOM BRNO
+personal;16.09.2026;3647,75;expense;Převody na osoby;LUCIE BENEŠOVÁ;LUCIE BENEŠOVÁ;Odchozí úhrada okamžitá;;
+card;18.09.2026;594,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 594,00 CZK 16.09.2026, Místo: SUSHI BAR KIKU, BRNO
+card;19.09.2026;1352,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1352,00 CZK 19.09.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+personal;20.09.2026;1199,73;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+personal;24.09.2026;-20766,41;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.09.2026;20766,41;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 20766,41
+card;25.09.2026;1669,90;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1669,90 CZK 23.09.2026, Místo: KOZÍNA BRNO
+card;26.09.2026;653,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 653,00 CZK 24.09.2026, Místo: LABORATOŘ BRNO
+personal;27.09.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+savings;30.09.2026;963,43;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1107,94, Jistina: 963,43, Daň z úroků: 144,51
+card;30.09.2026;834,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 834,00 CZK 28.09.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+savings;01.10.2026;10331,25;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.10.2026;-10331,25;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.10.2026;1000,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1000,00 CZK 30.09.2026, Místo: Bankomat ČSOB, Brno
+card;01.10.2026;445,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 445,00 CZK 30.09.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;02.10.2026;762,58;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 762,58 CZK 02.10.2026, Místo: HELIOS.CZ BRNO
+personal;03.10.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.10.2026;729,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 729,00 CZK 01.10.2026, Místo: SUSHI BAR KIKU, BRNO
+card;03.10.2026;483,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 483,00 CZK 03.10.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;03.10.2026;618,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 618,00 CZK 01.10.2026, Místo: PIZZERIE ROMA, BRNO
+card;03.10.2026;440,66;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 440,66 CZK 03.10.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;04.10.2026;535,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 535,00 CZK 02.10.2026, Místo: PIZZERIE ROMA, BRNO
+card;04.10.2026;543,48;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 543,48 CZK 03.10.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;04.10.2026;359,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 359,00 CZK 03.10.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;04.10.2026;704,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 704,00 CZK 02.10.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+card;04.10.2026;247,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 247,00 CZK 03.10.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;05.10.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 05.10.2026, Místo: NETFLIX.COM,LLC
+card;05.10.2026;751,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 751,00 CZK 05.10.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;08.10.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+personal;08.10.2026;4182,58;expense;Převody na osoby;LUCIE BENEŠOVÁ;LUCIE BENEŠOVÁ;Odchozí úhrada okamžitá;;
+personal;11.10.2026;2380,00;expense;Neznámí příjemci;;;Odchozí úhrada okamžitá;;
+card;11.10.2026;460,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 460,00 CZK 09.10.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;11.10.2026;567,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 567,00 CZK 09.10.2026, Místo: FARMACIE U NÁDRAŽÍ
+card;11.10.2026;1366,00;expense;Oblečení a obuv;;;Čerpání úvěru platební kartou;;Částka: 1366,00 CZK 11.10.2026, Místo: OXYGEN BRNO
+card;12.10.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 11.10.2026, Místo: GOOGLE ONE
+personal;13.10.2026;2406,42;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+personal;14.10.2026;1319,60;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+personal;14.10.2026;415,71;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;14.10.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;15.10.2026;313,66;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 313,66 CZK 14.10.2026, Místo: KINO PONTE BRNO
+card;16.10.2026;486,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 486,00 CZK 14.10.2026, Místo: VENKOVNÍ FIT BRNO
+personal;19.10.2026;1736,72;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+card;19.10.2026;1046,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1046,00 CZK 19.10.2026, Místo: HELIOS.CZ BRNO
+card;23.10.2026;514,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 514,00 CZK 23.10.2026, Místo: SUSHI BAR KIKU, BRNO
+personal;24.10.2026;-22868,35;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+card;24.10.2026;1500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1500,00 CZK 24.10.2026, Místo: Bankomat ČSOB, Brno
+card;24.10.2026;22868,35;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 22868,35
+card;26.10.2026;1508,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1508,00 CZK 26.10.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+personal;27.10.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;28.10.2026;856,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 856,00 CZK 26.10.2026, Místo: ESCAPE ROOM BRNO
+card;28.10.2026;199,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 199,00 CZK 28.10.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+card;29.10.2026;798,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 798,00 CZK 27.10.2026, Místo: SUSHI BAR KIKU, BRNO
+card;29.10.2026;316,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 316,00 CZK 27.10.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;29.10.2026;577,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 577,00 CZK 29.10.2026, Místo: SPORTISIMO BRNO
+card;30.10.2026;629,55;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 629,55 CZK 30.10.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;30.10.2026;875,05;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 875,05 CZK 30.10.2026, Místo: KNIHCUCHNA SVĚTLÁ
+savings;31.10.2026;1146,57;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1318,56, Jistina: 1146,57, Daň z úroků: 171,99
+card;31.10.2026;519,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 519,00 CZK 29.10.2026, Místo: MASO A UZENINY SVĚTLÁ
+savings;01.11.2026;10361,59;own_transfer;;;Petr Svoboda;Příchozí úhrada okamžitá;;
+personal;01.11.2026;-10361,59;own_transfer;;;Petr Svoboda;Bezhotovostní převod EB;;
+card;01.11.2026;622,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 622,00 CZK 31.10.2026, Místo: BISTRO POD VĚŽÍ, BRNO
+card;01.11.2026;931,75;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 931,75 CZK 30.10.2026, Místo: SUSHI BAR KIKU, BRNO
+card;01.11.2026;604,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 604,00 CZK 31.10.2026, Místo: VENKOVNÍ FIT BRNO
+card;02.11.2026;1459,00;expense;Oblečení a obuv;;;Čerpání úvěru platební kartou;;Částka: 1459,00 CZK 01.11.2026, Místo: OXYGEN BRNO
+personal;03.11.2026;18500,00;expense;Hypotéka;;MBANK, A.S.;Trvalý příkaz elektronicky 214;Hypotéka - byt Brno;
+card;03.11.2026;1283,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 1283,00 CZK 03.11.2026, Místo: SPORTISIMO BRNO
+card;04.11.2026;1093,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1093,00 CZK 02.11.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;04.11.2026;1912,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1912,00 CZK 04.11.2026, Místo: KOZÍNA BRNO
+card;04.11.2026;735,00;expense;Volný čas a zábava;;;Čerpání úvěru platební kartou;;Částka: 735,00 CZK 02.11.2026, Místo: DIVADLO HUSTÍRAL BRNO
+card;05.11.2026;349,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 349,00 CZK 05.11.2026, Místo: NETFLIX.COM,LLC
+card;05.11.2026;787,83;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 787,83 CZK 03.11.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;08.11.2026;1400,00;expense;Pojištění;;GENERALI CZECH REPUBLIC;Trvalý příkaz elektronicky 215;Pojištění auta;
+card;08.11.2026;514,73;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 514,73 CZK 06.11.2026, Místo: PIZZERIE ROMA, BRNO
+card;08.11.2026;144,97;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 144,97 CZK 08.11.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;08.11.2026;1451,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 1451,00 CZK 06.11.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO
+card;09.11.2026;521,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 521,00 CZK 08.11.2026, Místo: VENKOVNÍ FIT BRNO
+card;10.11.2026;230,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 230,00 CZK 09.11.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;10.11.2026;153,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 153,00 CZK 08.11.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O.
+personal;12.11.2026;866,08;expense;Provoz domácnosti;;BRNOSKY PLYN S.R.O.;Odchozí úhrada okamžitá;;
+card;12.11.2026;149,00;expense;Předplatné a software;;;Čerpání úvěru platební kartou;;Částka: 149,00 CZK 11.11.2026, Místo: GOOGLE ONE
+personal;13.11.2026;384,25;expense;Provoz domácnosti;;BRNO VODA S.R.O.;Odchozí úhrada okamžitá;;
+personal;13.11.2026;690,00;expense;Provoz domácnosti;;T-COM CZECH REPUBLIC;Odchozí úhrada okamžitá;;
+card;13.11.2026;1201,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1201,00 CZK 13.11.2026, Místo: CEZ BRNO-JIH
+card;14.11.2026;1426,00;expense;Tankování;;;Čerpání úvěru platební kartou;;Částka: 1426,00 CZK 14.11.2026, Místo: MOL BRNO-ČERNÁ POLÍ
+card;15.11.2026;468,00;expense;Zdraví;;;Čerpání úvěru platební kartou;;Částka: 468,00 CZK 14.11.2026, Místo: LABORATOŘ BRNO
+personal;16.11.2026;3449,00;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+card;17.11.2026;356,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 356,00 CZK 15.11.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;20.11.2026;1852,81;expense;Provoz domácnosti;;ČEZ DISTRIBUCE, A.S.;Odchozí úhrada okamžitá;;
+card;21.11.2026;327,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 327,00 CZK 19.11.2026, Místo: RAKOŠNA U DVOŘÁKA
+card;22.11.2026;1500,00;expense;Hotovost;;;Čerpání úvěru platební kartou;;Částka: 1500,00 CZK 20.11.2026, Místo: Bankomat ČSOB, Brno
+card;23.11.2026;489,00;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 489,00 CZK 22.11.2026, Místo: PIVNICE U MEDVĚDA, BRNO
+personal;24.11.2026;-20645,98;own_transfer;;;SVOBODA PETR;Splátka kreditní karty;;
+personal;24.11.2026;3762,64;expense;Převody na osoby;NOVÁK JANA;NOVÁK JANA;Odchozí úhrada okamžitá;;
+card;24.11.2026;20645,98;own_transfer;;;SVOBODA PETR;Splátka úvěru;;Jistina: 20645,98
+card;25.11.2026;516,00;expense;Sport a výbava;;;Čerpání úvěru platební kartou;;Částka: 516,00 CZK 23.11.2026, Místo: VENKOVNÍ FIT BRNO
+card;27.11.2026;1598,00;expense;Potraviny;;;Čerpání úvěru platební kartou;;Částka: 1598,00 CZK 26.11.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO
+personal;27.11.2026;58000,00;income;Výplata;;TECHNOSYS BRNO S.R.O.;Příchozí úhrada okamžitá;;
+card;27.11.2026;343,72;expense;Restaurace;;;Čerpání úvěru platební kartou;;Částka: 343,72 CZK 26.11.2026, Místo: KAVÁRNA U ZVONU, BRNO
+card;27.11.2026;656,00;expense;Nákupy a služby;;;Čerpání úvěru platební kartou;;Částka: 656,00 CZK 26.11.2026, Místo: KNIHCUCHNA SVĚTLÁ
+savings;30.11.2026;1031,31;income;Úroky;;;Zúčtování kladných úroků;;Celková částka: 1186,01, Jistina: 1031,31, Daň z úroků: 154,70

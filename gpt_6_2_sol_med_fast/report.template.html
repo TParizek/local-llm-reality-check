@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Osobní výdaje | Leden–listopad 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ed;
+      --panel: #fffefa;
+      --ink: #1b3029;
+      --muted: #4a6056;
+      --rule: #d9e0d7;
+      --green: #27725d;
+      --dark: #173a30;
+      --soft: #edf3eb;
+      --gold: #efcf83;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1264px; margin: auto; padding-inline: clamp(16px, 4vw, 48px); }
+    .masthead { background: var(--dark); color: #fcfbf2; padding-block: 34px 32px; }
+    .masthead p { margin: 0; color: #d0e4d7; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.08; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.9rem, 7vw, 5rem); margin: 13px 0 23px; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; }
+    nav a { text-decoration-color: #8db4a4; text-underline-offset: 4px; }
+    main { padding-block: 24px 48px; }
+    .summary, .detail-grid { display: grid; gap: 16px; }
+    .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 20px; }
+    .stat, .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; }
+    .stat { padding: clamp(16px, 2.5vw, 26px); }
+    .stat:first-child { background: #e4efe5; border-color: #ccdcd0; }
+    .stat p { margin: 0; }
+    .stat .label { font-size: .9rem; color: var(--muted); font-weight: 650; }
+    .stat .metric {
+      display: block; margin-block: 7px; font: 500 clamp(1.6rem, 3.25vw, 2.65rem)/1.12 Georgia, serif;
+      letter-spacing: -.035em; font-variant-numeric: lining-nums tabular-nums;
+    }
+    .hint { color: var(--muted); font-size: .88rem; }
+    .panel { margin-bottom: 16px; padding: clamp(16px, 3vw, 30px); }
+    .panel-head { margin-bottom: 17px; }
+    .panel-head p { margin: 7px 0 0; }
+    .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    figure { margin: 0; }
+    .scroll { overflow-x: auto; }
+    .scroll:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .chart { margin-inline: -4px; }
+    svg { display: block; width: 100%; min-width: 680px; }
+    .gridline { stroke: var(--rule); stroke-width: 1; }
+    .axis { fill: var(--muted); font-size: 13px; }
+    .month { font-weight: 600; }
+    .bar { fill: #4e8d77; }
+    .bar.peak { fill: var(--dark); }
+    .bar:hover { fill: #26705a; }
+    .bar-value { fill: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .average-line { stroke: #8a6218; stroke-width: 2; stroke-dasharray: 6 5; }
+    figcaption { display: flex; flex-wrap: wrap; gap: 5px 24px; padding-top: 9px; }
+    .legend::before {
+      content: ""; display: inline-block; width: 20px; margin-right: 7px;
+      border-top: 2px dashed #8a6218; vertical-align: middle;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+    th, td { padding: 8px 11px; border-bottom: 1px solid var(--rule); }
+    th { font-weight: 600; }
+    th:first-child { text-align: left; }
+    th:not(:first-child), td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    thead th { background: var(--soft); color: var(--muted); font-size: .82rem; }
+    tbody tr:hover > * { background: #f4f7f2; }
+    tfoot > tr > * { background: var(--soft); font-weight: 700; border-bottom: 0; }
+    .meter-cell { width: 44%; }
+    .meter { height: 8px; border-radius: 10px; background: var(--soft); overflow: hidden; }
+    .meter span { display: block; height: 100%; background: var(--green); border-radius: inherit; }
+    .matrix th:first-child {
+      position: sticky; left: 0; z-index: 1; white-space: nowrap; box-shadow: 1px 0 var(--rule);
+    }
+    .matrix tbody th:first-child { background: var(--panel); }
+    .matrix tbody tr:hover th:first-child { background: #f4f7f2; }
+    .matrix td, .matrix th { padding-inline: 8px; }
+    .matrix .total-column { background: var(--soft); font-weight: 700; }
+    .method p { max-width: 82ch; }
+    details { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 14px; }
+    summary { cursor: pointer; color: var(--dark); font-weight: 650; }
+    details table { max-width: 540px; }
+    abbr[title] { text-decoration: none; }
+    @media (max-width: 740px) {
+      .summary, .detail-grid { grid-template-columns: 1fr; gap: 10px; }
+      .detail-grid { gap: 0; }
+      .meter-cell { width: 23%; padding-inline: 3px; }
+      .stat { padding-block: 13px; }
+      th, td { padding-inline: 7px; }
+    }
+    @media print {
+      body { background: white; }
+      .wrap { max-width: none; padding-inline: 0; }
+      .masthead { padding-block: 10px; background: white; color: var(--ink); }
+      .masthead p { color: var(--muted); }
+      nav { display: none; }
+      .scroll { overflow: visible; }
+      svg { min-width: 0; }
+      .matrix { font-size: 7pt; }
+      .matrix td, .matrix th { padding-inline: 2px; }
+      .summary, figure, .detail-grid { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p>Petr Svoboda · Leden–listopad 2026</p>
+      <h1>Osobní výdaje</h1>
+      <nav aria-label="Obsah přehledu">
+        <a href="#mesice">Měsíční výdaje</a>
+        <a href="#kategorie">Kategorie</a>
+        <a href="#mesice-kategorie">Měsíce × kategorie</a>
+        <a href="#prevody">Převody na osoby</a>
+        <a href="#neznami">Neznámí příjemci</a>
+        <a href="#metodika">Metodika</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-label="Souhrn výdajů">
+      <div class="stat">
+        <p class="label">Výdaje celkem</p>
+        <strong class="metric">$grand_total</strong>
+        <p class="hint">Po odečtení vratek</p>
+      </div>
+      <div class="stat">
+        <p class="label">Měsíční průměr</p>
+        <strong class="metric">$average</strong>
+        <p class="hint">Za 11 měsíců</p>
+      </div>
+      <div class="stat">
+        <p class="label">Největší kategorie</p>
+        <strong class="metric">$largest</strong>
+        <p class="hint">$largest_total · $largest_pct výdajů</p>
+      </div>
+    </section>
+
+    <section class="panel" id="mesice" aria-labelledby="mesice-title">
+      <div class="panel-head">
+        <h2 id="mesice-title">Měsíční výdaje</h2>
+      </div>
+      <figure>
+        <div class="scroll chart" role="region" aria-label="Graf měsíčních výdajů" tabindex="0">$chart</div>
+        <figcaption class="hint">
+          <span class="legend">Měsíční průměr</span>
+          <span><strong>Nejvyšší</strong> · $peak_month ($peak_value)</span>
+          <span><strong>Nejnižší</strong> · $min_month ($min_value)</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" id="kategorie" aria-labelledby="kategorie-title">
+      <div class="panel-head">
+        <h2 id="kategorie-title">Výdaje podle kategorií</h2>
+      </div>
+      <table aria-labelledby="kategorie-title">
+        <thead>
+          <tr><th scope="col">Kategorie</th><th scope="col" aria-label="Srovnání částek"></th><th scope="col">Výdaje (Kč)</th><th scope="col">Podíl</th></tr>
+        </thead>
+        <tbody>$category_rows</tbody>
+        <tfoot><tr><th scope="row" colspan="2">Celkem</th><td>$grand_number</td><td>100 %</td></tr></tfoot>
+      </table>
+    </section>
+
+    <section class="panel" id="mesice-kategorie" aria-labelledby="matrix-title">
+      <div class="panel-head">
+        <h2 id="matrix-title">Měsíce × kategorie</h2>
+        <p class="hint">Částky v Kč. Na užších obrazovkách lze tabulku posouvat do stran.</p>
+      </div>
+      <div class="scroll" role="region" aria-labelledby="matrix-title" tabindex="0">
+        <table class="matrix" aria-labelledby="matrix-title">
+          <thead><tr><th scope="col">Kategorie</th>$month_headings<th scope="col">Celkem</th></tr></thead>
+          <tbody>$matrix_rows</tbody>
+          <tfoot><tr><th scope="row">Celkem</th>$month_totals<td>$grand_number</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <div class="detail-grid">
+      <section class="panel" id="prevody" aria-labelledby="people-title">
+        <div class="panel-head">
+          <h2 id="people-title">Převody na osoby</h2>
+        </div>
+        <table aria-labelledby="people-title">
+          <thead><tr><th scope="col">Příjemce</th><th scope="col">Převody</th><th scope="col">Výdaje (Kč)</th></tr></thead>
+          <tbody>$people_rows</tbody>
+          <tfoot><tr><th scope="row">Celkem</th><td>$people_count</td><td>$people_total</td></tr></tfoot>
+        </table>
+      </section>
+
+      <section class="panel" id="neznami" aria-labelledby="unknown-title">
+        <div class="panel-head">
+          <h2 id="unknown-title">Neznámí příjemci</h2>
+          <p class="hint">Výdaje bez údajů o protistraně, poznámky a zprávy.</p>
+        </div>
+        <table aria-labelledby="unknown-title">
+          <thead><tr><th scope="col">Datum zaúčtování</th><th scope="col">Výdaj (Kč)</th></tr></thead>
+          <tbody>$unknown_rows</tbody>
+          <tfoot><tr><th scope="row">Celkem</th><td>$unknown_total</td></tr></tfoot>
+        </table>
+      </section>
+    </div>
+
+    <section class="panel method" id="metodika">
+      <h2>Metodika a kontrola dat</h2>
+      <p>Měsíce vycházejí z data zaúčtování. Výdaje zahrnují platby kartou, výběry hotovosti, platby z běžného účtu a převody jiným osobám. Vratky snižují výdaje v původní kategorii v měsíci, kdy byly zaúčtovány. Celkem bylo zaúčtováno $refund_count vratek za $refunds.</p>
+      <p>Mzda a úroky jsou příjmy. Převody mezi vlastními účty, včetně splátek kreditní karty a převodů na spoření, jsou z výdajů vyloučeny. Výpočty vycházejí z částek transakcí.</p>
+      <p>Zadání uvádí $brief_count transakcí. V exportech je $row_count jedinečných záznamů, o jeden více v každém souboru. Přehled zahrnuje všechny záznamy.</p>
+      <details>
+        <summary>Kontrolní součty a počty transakcí</summary>
+        <p>Výdaje včetně vratek: $expense_count · Příjmy: $income_count · Vlastní převody: $transfer_count záznamů.</p>
+        <p>Odchozí a příchozí záznamy vlastních převodů se shodují podle data i částky. Splátky kreditní karty dosáhly $card_matches a převody na spořicí účet $savings_matches.</p>
+        <table aria-label="Počet záznamů podle účtu">
+          <thead><tr><th scope="col">Účet</th><th scope="col">V zadání</th><th scope="col">V exportu</th></tr></thead>
+          <tbody>$account_rows</tbody>
+          <tfoot><tr><th scope="row">Celkem</th><td>$brief_count</td><td>$row_count</td></tr></tfoot>
+        </table>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

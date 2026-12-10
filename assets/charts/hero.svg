@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 124" width="760" height="124" role="img" aria-label="Key numbers">
+<style>
+.bg{fill:#fff;stroke:#0b0b0b1a}
+.t1{fill:#191919}.t2{fill:#666}
+.grid{stroke:#e7e7e7}.base{stroke:#c2c2c2}
+.cloud{fill:#257de0}.local{fill:#f47230}.est{fill:#00b894}
+.cloud.approx{stroke:#257de0}.local.approx{stroke:#f47230}.est.approx{stroke:#00b894}
+.approx{fill-opacity:.22;stroke-width:1.5;stroke-dasharray:5 4}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919;stroke:#ffffff1a}
+.t1{fill:#efefef}.t2{fill:#9c9c9c}
+.grid{stroke:#303030}.base{stroke:#474747}
+.cloud{fill:#338ced}.local{fill:#e76624}.est{fill:#00a888}
+.cloud.approx{stroke:#338ced}.local.approx{stroke:#e76624}.est.approx{stroke:#00a888}
+}
+</style>
+<rect class="bg" x="0.5" y=".5" width="243.0" height="123" rx="10"/>
+<text class="t1" x="20.0" y="52" font-size="32" font-weight="650">2 of 3</text>
+<text class="t2" x="20.0" y="80" font-size="13.5">local models got every</text>
+<text class="t2" x="20.0" y="99" font-size="13.5">number right</text>
+<rect class="bg" x="258.5" y=".5" width="243.0" height="123" rx="10"/>
+<text class="t1" x="278.0" y="52" font-size="32" font-weight="650">2–33×</text>
+<text class="t2" x="278.0" y="80" font-size="13.5">slower than the cloud</text>
+<text class="t2" x="278.0" y="99" font-size="13.5">models on the same job</text>
+<rect class="bg" x="516.5" y=".5" width="243.0" height="123" rx="10"/>
+<text class="t1" x="536.0" y="52" font-size="32" font-weight="650">7–12M Kč</text>
+<text class="t2" x="536.0" y="80" font-size="13.5">for a server that runs a</text>
+<text class="t2" x="536.0" y="99" font-size="13.5">cloud-class model fast</text>
+</svg>

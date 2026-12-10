@@ -1,0 +1,35 @@
+Loaded  339 rows from csob_kreditni_karta.csv
+Loaded  119 rows from csob_osobni_ucet.csv
+Loaded   22 rows from csob_sporici_ucet.csv
+
+=== RECONCILIATION ===
+Total transactions: 480  (by account: {'kreditni_karta': 339, 'osobni_ucet': 119, 'sporici_ucet': 22})
+  expense        416  sum of raw amounts    -585,410.53
+  income          22  sum of raw amounts     649,647.61
+  own_transfer    42  sum of raw amounts           0.00
+Card repayments:  personal out 245,463.42 = card in 245,463.42
+Savings transfer: personal out 115,826.15 = savings in 115,826.15
+Own transfers net across accounts: 0.00
+
+Expense totals per category:
+  Hypotéka                   11 tx      203,500.00
+  Převody na osoby           18 tx       52,667.94
+  Restaurace                 91 tx       50,513.96
+  Potraviny                  50 tx       49,760.82
+  Provoz domácnosti          44 tx       41,388.17
+  Tankování                  38 tx       36,216.29
+  Nákupy a služby            32 tx       25,669.30
+  Zdraví                     28 tx       25,025.25
+  Dovolená                    3 tx       21,276.00
+  Hotovost                   18 tx       17,000.00
+  Pojištění                  11 tx       15,400.00
+  Sport a výbava             21 tx       14,922.40
+  Volný čas a zábava         20 tx       14,565.68
+  Oblečení a obuv             6 tx        6,856.72
+  Předplatné a software      22 tx        5,478.00
+  Neznámí příjemci            3 tx        5,170.00
+  GRAND TOTAL               416 tx      585,410.53
+Refunds offsetting spend: 2 tx, -2,139.00
+Income: {'Mzda': 638000.0, 'Úroky ze spoření': 11647.61}
+
+Wrote opus_5_5_med/report.html and opus_5_5_med/data/classified_transactions.csv

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analýza osobních financí — Jan–Listopad 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+h1 { text-align: center; font-size: 28px; margin: 30px 0 10px; color: #2c3e50; }
+.subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; font-size: 16px; }
+h2 { font-size: 22px; margin: 40px 0 20px; color: #2c3e50; border-bottom: 2px solid #4e79a7; padding-bottom: 8px; }
+h3 { font-size: 17px; margin: 20px 0 10px; color: #555; }
+
+/* Summary cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0; }
+.card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+.card .label { font-size: 14px; color: #7f8c8d; margin-bottom: 8px; }
+.card .value { font-size: 32px; font-weight: bold; color: #4e79a7; }
+.card .value.expense { color: #e15759; }
+.card .value.income { color: #59a14f; }
+
+/* Charts */
+.chart-container { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin: 20px 0; text-align: center; }
+
+/* Donut + legend */
+.donut-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.donut-svg { flex: 1 1 400px; }
+.legend { flex: 1 1 300px; }
+.legend-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #eee; cursor: pointer; transition: opacity 0.2s; }
+.legend-item:hover { opacity: 0.7; }
+.legend-item.dimmed { opacity: 0.25; }
+.legend-color { width: 16px; height: 16px; border-radius: 3px; flex-shrink: 0; }
+.legend-item span { flex: 1; }
+.legend-val { font-weight: bold; color: #555; white-space: nowrap; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f8f9fa; font-weight: 600; color: #555; position: sticky; top: 0; }
+.matrix-table { font-size: 13px; }
+.matrix-table th, .matrix-table td { padding: 6px 8px; white-space: nowrap; }
+.matrix-total { font-weight: bold; background: #f0f4f8; }
+.small-table { margin: 10px 0 20px; }
+
+/* Person blocks */
+.person-block { background: #fff; border-radius: 8px; padding: 16px; margin: 15px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+/* Methodology */
+.methodology { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin: 30px 0; }
+.methodology ul { padding-left: 20px; }
+.methodology li { margin: 8px 0; }
+
+footer { text-align: center; color: #aaa; font-size: 13px; margin: 40px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Analýza osobních financí</h1>
+<p class="subtitle">Petr Svoboda &middot; ČSOB &middot; leden–listopad 2026</p>
+
+<!-- Summary Cards -->
+<h2>Přehled</h2>
+<div class="cards">
+  <div class="card">
+    <div class="label">Celkové výdaje</div>
+    <div class="value expense">589.688,53 Kč</div>
+  </div>
+  <div class="card">
+    <div class="label">Průměr měsíčně</div>
+    <div class="value">53.608,05 Kč</div>
+  </div>
+  <div class="card">
+    <div class="label">Největší kategorie</div>
+    <div class="value">Hypotéka</div>
+    <div style="color:#7f8c8d;margin-top:4px;">203.500,00 Kč (34.5 %)</div>
+  </div>
+</div>
+
+<!-- Monthly trend -->
+<h2>Měsíční výdaje</h2>
+<div class="chart-container">
+<svg viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="310.0" x2="640" y2="310.0" stroke="#eee" stroke-width="1"/><text x="50" y="314.0" text-anchor="end" font-size="11" fill="#999">0k</text><line x1="60" y1="247.5" x2="640" y2="247.5" stroke="#eee" stroke-width="1"/><text x="50" y="251.5" text-anchor="end" font-size="11" fill="#999">16k</text><line x1="60" y1="185.0" x2="640" y2="185.0" stroke="#eee" stroke-width="1"/><text x="50" y="189.0" text-anchor="end" font-size="11" fill="#999">33k</text><line x1="60" y1="122.5" x2="640" y2="122.5" stroke="#eee" stroke-width="1"/><text x="50" y="126.5" text-anchor="end" font-size="11" fill="#999">50k</text><line x1="60" y1="60.0" x2="640" y2="60.0" stroke="#eee" stroke-width="1"/><text x="50" y="64.0" text-anchor="end" font-size="11" fill="#999">67k</text><rect x="60" y="138.17751672863344" width="45" height="171.82248327136656" fill="#4e79a7" rx="3"><title>Leden 2026: 46.136,00 Kč</title></rect><text x="82" y="330" text-anchor="middle" font-size="11" fill="#666">Led</text><text x="82" y="133.17751672863344" text-anchor="middle" font-size="10" fill="#333">46k</text><rect x="120" y="100.91189561583036" width="45" height="209.08810438416964" fill="#4e79a7" rx="3"><title>Únor 2026: 56.142,18 Kč</title></rect><text x="142" y="330" text-anchor="middle" font-size="11" fill="#666">Úno</text><text x="142" y="95.91189561583036" text-anchor="middle" font-size="10" fill="#333">56k</text><rect x="180" y="113.96595012887437" width="45" height="196.03404987112563" fill="#4e79a7" rx="3"><title>Březen 2026: 52.637,04 Kč</title></rect><text x="202" y="330" text-anchor="middle" font-size="11" fill="#666">Bře</text><text x="202" y="108.96595012887437" text-anchor="middle" font-size="10" fill="#333">52k</text><rect x="240" y="106.99618278193924" width="45" height="203.00381721806076" fill="#4e79a7" rx="3"><title>Duben 2026: 54.508,49 Kč</title></rect><text x="262" y="330" text-anchor="middle" font-size="11" fill="#666">Dub</text><text x="262" y="101.99618278193924" text-anchor="middle" font-size="10" fill="#333">54k</text><rect x="300" y="125.46925980471175" width="45" height="184.53074019528825" fill="#4e79a7" rx="3"><title>Květen 2026: 49.548,29 Kč</title></rect><text x="322" y="330" text-anchor="middle" font-size="11" fill="#666">Kvě</text><text x="322" y="120.46925980471175" text-anchor="middle" font-size="10" fill="#333">49k</text><rect x="360" y="88.87586771545818" width="45" height="221.12413228454182" fill="#4e79a7" rx="3"><title>Červen 2026: 59.373,97 Kč</title></rect><text x="382" y="330" text-anchor="middle" font-size="11" fill="#666">Čer</text><text x="382" y="83.87586771545818" text-anchor="middle" font-size="10" fill="#333">59k</text><rect x="420" y="60.0" width="45" height="250.0" fill="#4e79a7" rx="3"><title>Červenec 2026: 67.127,42 Kč</title></rect><text x="442" y="330" text-anchor="middle" font-size="11" fill="#666">Čer</text><text x="442" y="55.0" text-anchor="middle" font-size="10" fill="#333">67k</text><rect x="480" y="139.09364757352515" width="45" height="170.90635242647485" fill="#4e79a7" rx="3"><title>Srpen 2026: 45.890,01 Kč</title></rect><text x="502" y="330" text-anchor="middle" font-size="11" fill="#666">Srp</text><text x="502" y="134.09364757352515" text-anchor="middle" font-size="10" fill="#333">45k</text><rect x="540" y="116.62767912128908" width="45" height="193.37232087871092" fill="#4e79a7" rx="3"><title>Září 2026: 51.922,34 Kč</title></rect><text x="562" y="330" text-anchor="middle" font-size="11" fill="#666">Zář</text><text x="562" y="111.62767912128908" text-anchor="middle" font-size="10" fill="#333">51k</text><rect x="600" y="110.0928309176787" width="45" height="199.9071690823213" fill="#4e79a7" rx="3"><title>Říjen 2026: 53.677,01 Kč</title></rect><text x="622" y="330" text-anchor="middle" font-size="11" fill="#666">Říj</text><text x="622" y="105.0928309176787" text-anchor="middle" font-size="10" fill="#333">53k</text><rect x="660" y="113.6354592504822" width="45" height="196.3645407495178" fill="#4e79a7" rx="3"><title>Listopad 2026: 52.725,78 Kč</title></rect><text x="682" y="330" text-anchor="middle" font-size="11" fill="#666">Lis</text><text x="682" y="108.6354592504822" text-anchor="middle" font-size="10" fill="#333">52k</text></svg>
+</div>
+
+<!-- Category structure -->
+<h2>Struktura výdajů podle kategorií</h2>
+<div class="donut-row">
+  <div class="donut-svg">
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><path d="M 200.0 50.0 A 150 150 0 0 1 324.01044583440046 284.38844307103454 L 274.40626750064024 250.6330658426207 A 90 90 0 0 0 200.0 110.0 Z" fill="#4e79a7" /><path d="M 324.01044583440046 284.38844307103454 A 150 150 0 0 1 260.0801307816387 337.4422711004922 L 236.04807846898322 282.46536266029534 A 90 90 0 0 0 274.40626750064024 250.6330658426207 Z" fill="#f28e2b" /><path d="M 260.0801307816387 337.4422711004922 A 150 150 0 0 1 181.13046295489352 348.80840222145844 L 188.6782777729361 289.28504133287504 A 90 90 0 0 0 236.04807846898322 282.46536266029534 Z" fill="#e15759" /><path d="M 181.13046295489352 348.80840222145844 A 150 150 0 0 1 108.46712795495036 318.83489948320977 L 145.08027677297022 271.3009396899258 A 90 90 0 0 0 188.6782777729361 289.28504133287504 Z" fill="#76b7b2" /><path d="M 108.46712795495036 318.83489948320977 A 150 150 0 0 1 66.50090594439527 268.395846996238 L 119.90054356663715 241.0375081977428 A 90 90 0 0 0 145.08027677297022 271.3009396899258 Z" fill="#59a14f" /><path d="M 66.50090594439527 268.395846996238 A 150 150 0 0 1 50.57485590109124 213.11969172733706 L 110.34491354065474 207.87181503640224 A 90 90 0 0 0 119.90054356663715 241.0375081977428 Z" fill="#edc948" /><path d="M 50.57485590109124 213.11969172733706 A 150 150 0 0 1 54.00200623187209 165.58218752329424 L 112.40120373912326 179.34931251397654 A 90 90 0 0 0 110.34491354065474 207.87181503640224 Z" fill="#b07aa1" /><path d="M 54.00200623187209 165.58218752329424 A 150 150 0 0 1 68.23059177064562 128.32836645585817 L 120.93835506238737 156.99701987351492 A 90 90 0 0 0 112.40120373912326 179.34931251397654 Z" fill="#ff9da7" /><path d="M 68.23059177064562 128.32836645585817 A 150 150 0 0 1 87.71103961220335 100.54554120087006 L 132.62662376732203 140.32732472052203 A 90 90 0 0 0 120.93835506238737 156.99701987351492 Z" fill="#9c755f" /><path d="M 87.71103961220335 100.54554120087006 A 150 150 0 0 1 107.46462142916688 81.94406532176116 L 144.47877285750013 129.1664391930567 A 90 90 0 0 0 132.62662376732203 140.32732472052203 Z" fill="#bab0ac" /><path d="M 107.46462142916688 81.94406532176116 A 150 150 0 0 1 127.99238413623821 68.41389413157285 L 156.79543048174293 121.0483364789437 A 90 90 0 0 0 144.47877285750013 129.1664391930567 Z" fill="#af7aa1" /><path d="M 127.99238413623821 68.41389413157285 A 150 150 0 0 1 149.73476182732787 58.67269962443723 L 169.84085709639672 115.20361977466233 A 90 90 0 0 0 156.79543048174293 121.0483364789437 Z" fill="#86bcb6" /><path d="M 149.73476182732787 58.67269962443723 A 150 150 0 0 1 172.18476860953692 52.601516620098835 L 183.31086116572214 111.5609099720593 A 90 90 0 0 0 169.84085709639672 115.20361977466233 Z" fill="#b82e2e" /><path d="M 172.18476860953692 52.601516620098835 A 150 150 0 0 1 183.0181745181282 50.96437471764261 L 189.8109047108769 110.57862483058557 A 90 90 0 0 0 183.31086116572214 111.5609099720593 Z" fill="#3f7f4f" /><path d="M 183.0181745181282 50.96437471764261 A 150 150 0 0 1 191.7411549283808 50.22753431260139 L 195.04469295702847 110.13652058756084 A 90 90 0 0 0 189.8109047108769 110.57862483058557 Z" fill="#d37249" /><path d="M 191.7411549283808 50.22753431260139 A 150 150 0 0 1 199.99999999999997 50.0 L 199.99999999999997 110.0 A 90 90 0 0 0 195.04469295702847 110.13652058756084 Z" fill="#4e79a7" /><text x="200" y="190" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">589.688,53</text><text x="200" y="215" text-anchor="middle" font-size="13" fill="#666">celkem Kč</text></svg>
+  </div>
+  <div class="legend" id="legend">
+<div class="legend-item" data-cat="Hypotéka"><span class="legend-color" style="background:#4e79a7"></span><span>Hypotéka</span><span class="legend-val">203.500,00 Kč (34.5%)</span></div><div class="legend-item" data-cat="Převody na osoby"><span class="legend-color" style="background:#f28e2b"></span><span>Převody na osoby</span><span class="legend-val">52.667,94 Kč (8.9%)</span></div><div class="legend-item" data-cat="Restaurace"><span class="legend-color" style="background:#e15759"></span><span>Restaurace</span><span class="legend-val">50.513,96 Kč (8.6%)</span></div><div class="legend-item" data-cat="Potraviny"><span class="legend-color" style="background:#76b7b2"></span><span>Potraviny</span><span class="legend-val">49.760,82 Kč (8.4%)</span></div><div class="legend-item" data-cat="Provoz domácnosti"><span class="legend-color" style="background:#59a14f"></span><span>Provoz domácnosti</span><span class="legend-val">41.388,17 Kč (7.0%)</span></div><div class="legend-item" data-cat="Tankování"><span class="legend-color" style="background:#edc948"></span><span>Tankování</span><span class="legend-val">36.216,29 Kč (6.1%)</span></div><div class="legend-item" data-cat="Nákupy a služby"><span class="legend-color" style="background:#b07aa1"></span><span>Nákupy a služby</span><span class="legend-val">29.947,30 Kč (5.1%)</span></div><div class="legend-item" data-cat="Zdraví"><span class="legend-color" style="background:#ff9da7"></span><span>Zdraví</span><span class="legend-val">25.025,25 Kč (4.2%)</span></div><div class="legend-item" data-cat="Dovolená"><span class="legend-color" style="background:#9c755f"></span><span>Dovolená</span><span class="legend-val">21.276,00 Kč (3.6%)</span></div><div class="legend-item" data-cat="Hotovost"><span class="legend-color" style="background:#bab0ac"></span><span>Hotovost</span><span class="legend-val">17.000,00 Kč (2.9%)</span></div><div class="legend-item" data-cat="Pojištění"><span class="legend-color" style="background:#af7aa1"></span><span>Pojištění</span><span class="legend-val">15.400,00 Kč (2.6%)</span></div><div class="legend-item" data-cat="Sport a výbava"><span class="legend-color" style="background:#86bcb6"></span><span>Sport a výbava</span><span class="legend-val">14.922,40 Kč (2.5%)</span></div><div class="legend-item" data-cat="Volný čas a zábava"><span class="legend-color" style="background:#b82e2e"></span><span>Volný čas a zábava</span><span class="legend-val">14.565,68 Kč (2.5%)</span></div><div class="legend-item" data-cat="Oblečení a obuv"><span class="legend-color" style="background:#3f7f4f"></span><span>Oblečení a obuv</span><span class="legend-val">6.856,72 Kč (1.2%)</span></div><div class="legend-item" data-cat="Předplatné a software"><span class="legend-color" style="background:#4e79a7"></span><span>Předplatné a software</span><span class="legend-val">5.478,00 Kč (0.9%)</span></div><div class="legend-item" data-cat="Neznámý příjem"><span class="legend-color" style="background:#f28e2b"></span><span>Neznámý příjem</span><span class="legend-val">5.170,00 Kč (0.9%)</span></div>
+  </div>
+</div>
+
+<!-- Category table -->
+<h3>Tabulka kategorií</h3>
+<table>
+<thead><tr><th>Kategorie</th><th>Celkem</th><th>Podíl</th></tr></thead>
+<tbody>
+<tr><td>Hypotéka</td><td>203.500,00 Kč</td><td>34.5 %</td></tr><tr><td>Převody na osoby</td><td>52.667,94 Kč</td><td>8.9 %</td></tr><tr><td>Restaurace</td><td>50.513,96 Kč</td><td>8.6 %</td></tr><tr><td>Potraviny</td><td>49.760,82 Kč</td><td>8.4 %</td></tr><tr><td>Provoz domácnosti</td><td>41.388,17 Kč</td><td>7.0 %</td></tr><tr><td>Tankování</td><td>36.216,29 Kč</td><td>6.1 %</td></tr><tr><td>Nákupy a služby</td><td>29.947,30 Kč</td><td>5.1 %</td></tr><tr><td>Zdraví</td><td>25.025,25 Kč</td><td>4.2 %</td></tr><tr><td>Dovolená</td><td>21.276,00 Kč</td><td>3.6 %</td></tr><tr><td>Hotovost</td><td>17.000,00 Kč</td><td>2.9 %</td></tr><tr><td>Pojištění</td><td>15.400,00 Kč</td><td>2.6 %</td></tr><tr><td>Sport a výbava</td><td>14.922,40 Kč</td><td>2.5 %</td></tr><tr><td>Volný čas a zábava</td><td>14.565,68 Kč</td><td>2.5 %</td></tr><tr><td>Oblečení a obuv</td><td>6.856,72 Kč</td><td>1.2 %</td></tr><tr><td>Předplatné a software</td><td>5.478,00 Kč</td><td>0.9 %</td></tr><tr><td>Neznámý příjem</td><td>5.170,00 Kč</td><td>0.9 %</td></tr>
+</tbody>
+</table>
+
+<!-- Month × category matrix -->
+<h2>Měsíc × Kategorie</h2>
+<div style="overflow-x:auto;">
+<table class="matrix-table"><thead><tr><th>Měsíc</th><th>Dovolená</th><th>Hotovost</th><th>Hypotéka</th><th>Neznámý příjem</th><th>Nákupy a služby</th><th>Oblečení a obuv</th><th>Pojištění</th><th>Potraviny</th><th>Provoz domácnosti</th><th>Předplatné a software</th><th>Převody na osoby</th><th>Restaurace</th><th>Sport a výbava</th><th>Tankování</th><th>Volný čas a zábava</th><th>Zdraví</th><th>Celkem</th></tr></thead><tbody><tr><td>Leden 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.500,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">2.637,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">5.664,25 Kč</td><td class="matrix-cell">3.979,28 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">3.067,30 Kč</td><td class="matrix-cell">3.683,46 Kč</td><td class="matrix-cell">725,32 Kč</td><td class="matrix-cell">1.698,00 Kč</td><td class="matrix-cell">900,00 Kč</td><td class="matrix-cell">1.883,39 Kč</td><td class="matrix-total">46.136,00 Kč</td></tr><tr><td>Únor 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">2.000,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">1.850,00 Kč</td><td class="matrix-cell">4.221,76 Kč</td><td class="matrix-cell">1.383,14 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">3.820,00 Kč</td><td class="matrix-cell">3.759,06 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">5.707,95 Kč</td><td class="matrix-cell">3.473,84 Kč</td><td class="matrix-cell">1.253,00 Kč</td><td class="matrix-cell">3.700,00 Kč</td><td class="matrix-cell">1.290,43 Kč</td><td class="matrix-cell">3.285,00 Kč</td><td class="matrix-total">56.142,18 Kč</td></tr><tr><td>Březen 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.500,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">2.718,87 Kč</td><td class="matrix-cell">1.449,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">6.957,37 Kč</td><td class="matrix-cell">3.844,37 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">3.341,62 Kč</td><td class="matrix-cell">4.792,17 Kč</td><td class="matrix-cell">1.207,00 Kč</td><td class="matrix-cell">2.333,37 Kč</td><td class="matrix-cell">1.401,00 Kč</td><td class="matrix-cell">2.694,27 Kč</td><td class="matrix-total">52.637,04 Kč</td></tr><tr><td>Duben 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">3.000,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">3.616,68 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">2.742,42 Kč</td><td class="matrix-cell">3.430,42 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">6.359,38 Kč</td><td class="matrix-cell">4.893,94 Kč</td><td class="matrix-cell">2.286,07 Kč</td><td class="matrix-cell">4.083,23 Kč</td><td class="matrix-cell">2.396,35 Kč</td><td class="matrix-cell">1.302,00 Kč</td><td class="matrix-total">54.508,49 Kč</td></tr><tr><td>Květen 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.500,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">940,00 Kč</td><td class="matrix-cell">1.666,39 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">3.535,00 Kč</td><td class="matrix-cell">3.749,24 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">3.294,91 Kč</td><td class="matrix-cell">3.211,46 Kč</td><td class="matrix-cell">2.098,97 Kč</td><td class="matrix-cell">5.394,29 Kč</td><td class="matrix-cell">2.077,03 Kč</td><td class="matrix-cell">1.683,00 Kč</td><td class="matrix-total">49.548,29 Kč</td></tr><tr><td>Červen 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.000,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">5.432,00 Kč</td><td class="matrix-cell">591,58 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">5.594,17 Kč</td><td class="matrix-cell">3.887,73 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">5.528,18 Kč</td><td class="matrix-cell">5.656,63 Kč</td><td class="matrix-cell">1.789,87 Kč</td><td class="matrix-cell">5.475,81 Kč</td><td class="matrix-cell">931,00 Kč</td><td class="matrix-cell">3.089,00 Kč</td><td class="matrix-total">59.373,97 Kč</td></tr><tr><td>Červenec 2026</td><td class="matrix-cell">17.103,00 Kč</td><td class="matrix-cell">1.500,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">635,58 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">7.242,00 Kč</td><td class="matrix-cell">3.808,24 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">4.165,03 Kč</td><td class="matrix-cell">4.349,75 Kč</td><td class="matrix-cell">826,00 Kč</td><td class="matrix-cell">4.742,82 Kč</td><td class="matrix-cell">290,00 Kč</td><td class="matrix-cell">2.067,00 Kč</td><td class="matrix-total">67.127,42 Kč</td></tr><tr><td>Srpen 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.000,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">3.252,88 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">1.819,00 Kč</td><td class="matrix-cell">3.838,90 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">1.384,70 Kč</td><td class="matrix-cell">6.381,76 Kč</td><td class="matrix-cell">1.203,00 Kč</td><td class="matrix-cell">1.707,77 Kč</td><td class="matrix-cell">1.523,00 Kč</td><td class="matrix-cell">3.381,00 Kč</td><td class="matrix-total">45.890,01 Kč</td></tr><tr><td>Září 2026</td><td class="matrix-cell">4.173,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">566,51 Kč</td><td class="matrix-cell">608,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">5.579,61 Kč</td><td class="matrix-cell">3.135,76 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">6.018,23 Kč</td><td class="matrix-cell">3.170,74 Kč</td><td class="matrix-cell">1.406,17 Kč</td><td class="matrix-cell">2.650,00 Kč</td><td class="matrix-cell">1.852,21 Kč</td><td class="matrix-cell">2.364,11 Kč</td><td class="matrix-total">51.922,34 Kč</td></tr><tr><td>Říjen 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">2.500,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">2.380,00 Kč</td><td class="matrix-cell">3.260,63 Kč</td><td class="matrix-cell">1.366,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">2.970,00 Kč</td><td class="matrix-cell">4.162,03 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">6.589,00 Kč</td><td class="matrix-cell">6.480,21 Kč</td><td class="matrix-cell">486,00 Kč</td><td class="matrix-cell">558,00 Kč</td><td class="matrix-cell">1.169,66 Kč</td><td class="matrix-cell">1.357,48 Kč</td><td class="matrix-total">53.677,01 Kč</td></tr><tr><td>Listopad 2026</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.500,00 Kč</td><td class="matrix-cell">18.500,00 Kč</td><td class="matrix-cell">0,00 Kč</td><td class="matrix-cell">1.939,00 Kč</td><td class="matrix-cell">1.459,00 Kč</td><td class="matrix-cell">1.400,00 Kč</td><td class="matrix-cell">3.837,00 Kč</td><td class="matrix-cell">3.793,14 Kč</td><td class="matrix-cell">498,00 Kč</td><td class="matrix-cell">7.211,64 Kč</td><td class="matrix-cell">4.420,00 Kč</td><td class="matrix-cell">1.641,00 Kč</td><td class="matrix-cell">3.873,00 Kč</td><td class="matrix-cell">735,00 Kč</td><td class="matrix-cell">1.919,00 Kč</td><td class="matrix-total">52.725,78 Kč</td></tr></tbody><tfoot><tr><th>Celkem</th><th>21.276,00 Kč</th><th>17.000,00 Kč</th><th>203.500,00 Kč</th><th>5.170,00 Kč</th><th>29.947,30 Kč</th><th>6.856,72 Kč</th><th>15.400,00 Kč</th><th>49.760,82 Kč</th><th>41.388,17 Kč</th><th>5.478,00 Kč</th><th>52.667,94 Kč</th><th>50.513,96 Kč</th><th>14.922,40 Kč</th><th>36.216,29 Kč</th><th>14.565,68 Kč</th><th>25.025,25 Kč</th><th>589.688,53 Kč</th></tr></tfoot></table>
+</div>
+
+<!-- Transfers to individuals -->
+<h2>Převody na osoby</h2>
+<div class="person-block"><h4>NOVÁK JANA — 21.453,44 Kč</h4><table class="small-table"><thead><tr><th>Datum</th><th>Částka</th></tr></thead><tbody><tr><td>07.07.2026</td><td>1 918 Kč</td></tr><tr><td>16.07.2026</td><td>2 247 Kč</td></tr><tr><td>13.10.2026</td><td>2 406 Kč</td></tr><tr><td>16.11.2026</td><td>3 449 Kč</td></tr><tr><td>14.04.2026</td><td>3 660 Kč</td></tr><tr><td>24.11.2026</td><td>3 763 Kč</td></tr><tr><td>06.06.2026</td><td>4 010 Kč</td></tr></tbody></table></div><div class="person-block"><h4>LUCIE BENEŠOVÁ — 15.138,84 Kč</h4><table class="small-table"><thead><tr><th>Datum</th><th>Částka</th></tr></thead><tbody><tr><td>18.01.2026</td><td>3 067 Kč</td></tr><tr><td>16.09.2026</td><td>3 648 Kč</td></tr><tr><td>08.10.2026</td><td>4 183 Kč</td></tr><tr><td>05.02.2026</td><td>4 241 Kč</td></tr></tbody></table></div><div class="person-block"><h4>DAVID HORÁK — 8.978,86 Kč</h4><table class="small-table"><thead><tr><th>Datum</th><th>Částka</th></tr></thead><tbody><tr><td>26.02.2026</td><td>1 467 Kč</td></tr><tr><td>12.06.2026</td><td>1 518 Kč</td></tr><tr><td>14.04.2026</td><td>2 699 Kč</td></tr><tr><td>09.05.2026</td><td>3 295 Kč</td></tr></tbody></table></div><div class="person-block"><h4>MARKÉTA KREJČÍ — 7.096,80 Kč</h4><table class="small-table"><thead><tr><th>Datum</th><th>Částka</th></tr></thead><tbody><tr><td>05.08.2026</td><td>1 385 Kč</td></tr><tr><td>08.09.2026</td><td>2 370 Kč</td></tr><tr><td>14.03.2026</td><td>3 342 Kč</td></tr></tbody></table></div>
+
+<!-- Unknown payees -->
+<h2>Neznámí příjemci</h2>
+<table><thead><tr><th>Datum</th><th>Částka (CZK)</th></tr></thead><tbody><tr><td>24.05.2026</td><td>940 Kč</td></tr><tr><td>17.02.2026</td><td>1 850 Kč</td></tr><tr><td>11.10.2026</td><td>2 380 Kč</td></tr></tbody></table>
+
+<!-- Methodology -->
+<h2>Metodika</h2>
+<div class="methodology">
+<ul>
+  <li><strong>Rozsah dat:</strong> Transakce z ledna do listopadu 2026 ze tří účtů ČSOB (kreditní karta, osobní účet, spořicí účet).</li>
+  <li><strong>Vlastní převody:</strong> Převody mezi vlastními účty (včetně splátek kreditní karty z osobního účtu na kreditní kartu a převodů na spořicí účet) jsou <em>vyřazeny</em> z výdajů — jde pouze o přesuny peněz v rámci domácnosti.</li>
+  <li><strong>Příjmy:</strong> Měsíční plat od TECHNOSYS BRNO S.R.O. (58 000 Kč) a zúčtování úroků na spořicím účtu jsou klasifikovány jako příjem a nejsou zahrnuty do výdajů.</li>
+  <li><strong>Vrácení zboží:</strong> Kladné částky s popiskem "Vrácení" jsou považovány za vrácení výdaje a <em>snížují</em> celkový součet výdajů (nikoliv jako příjem).</li>
+  <li><strong>Neznámí příjemci:</strong> Transakce bez protistrany, poznámky ani zprávy jsou uvedeny v sekci "Neznámí příjemci" a klasifikovány jako výdaj.</li>
+  <li><strong>Kategorie:</strong> U nákupů na kartě je použita kategorie od banky. U nezařazených výdajů z osobního účtu byla klasifikace provedena na základě protistrany a poznámky (např. MBANK → Hypotéka, GENERALI → Pojištění).</li>
+</ul>
+</div>
+
+</div>
+<footer>
+  Vytvořeno automatickou analýzou &middot; Data z ČSOB &middot; 2026
+</footer>
+
+<script>
+// Category filtering
+document.addEventListener("DOMContentLoaded", function() {
+  const legend = document.getElementById("legend");
+  if (!legend) return;
+  const items = legend.querySelectorAll(".legend-item");
+  items.forEach(item => {
+    item.addEventListener("click", function() {
+      const cat = this.dataset.cat;
+      const isDimmed = this.classList.contains("dimmed");
+      items.forEach(i => {
+        if (isDimmed) {
+          i.classList.remove("dimmed");
+        } else {
+          i.classList.toggle("dimmed", i.dataset.cat !== cat);
+        }
+      });
+    });
+  });
+});
+</script>
+
+</body>
+</html>

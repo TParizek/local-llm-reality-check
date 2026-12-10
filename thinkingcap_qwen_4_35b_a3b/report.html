@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přehled osobních financí — Petr Svoboda, I–XI 2026</title>
+<style>
+  :root{
+    --bg:#f4f5fa; --card:#ffffff; --ink:#1c2333; --muted:#68718a;
+    --line:#e4e7f0; --accent:#4e79a7; --neg:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  header h1{margin:0 0 4px;font-size:26px;letter-spacing:-.3px}
+  header p{margin:0;color:var(--muted)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+          padding:22px 24px;margin-top:22px;box-shadow:0 1px 2px rgba(28,35,51,.04)}
+  h2{margin:0 0 16px;font-size:18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+        box-shadow:0 1px 2px rgba(28,35,51,.04)}
+  .card .label{color:var(--muted);font-size:13px;margin-bottom:6px}
+  .card .value{font-size:24px;font-weight:700;letter-spacing:-.3px}
+  .card .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  svg text{font-family:inherit}
+  .bar{transition:opacity .15s}.bar:hover{opacity:.75}
+  .seg{cursor:pointer;transition:opacity .15s}
+  .dim{opacity:.25}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+  tfoot td,tfoot th{font-weight:700;border-top:2px solid var(--ink);border-bottom:none}
+  .neg{color:var(--neg)}
+  .swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .scroll{overflow-x:auto}
+  tbody tr:hover{background:#f7f8fc}
+  .legend-row{cursor:pointer}
+  .note{color:var(--muted);font-size:13.5px}
+  ul.method{margin:0;padding-left:20px}
+  ul.method li{margin-bottom:8px}
+  footer{color:var(--muted);font-size:13px;margin-top:26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Přehled osobních financí</h1>
+    <p>Petr Svoboda &nbsp;·&nbsp; leden – listopad 2026 &nbsp;·&nbsp; zdroj: exporty ČSOB (kreditní karta, osobní účet, spořicí účet)</p>
+  </header>
+
+  <div class="cards" id="summary"></div>
+
+  <section>
+    <h2>Měsíční výdaje</h2>
+    <div id="trend"></div>
+  </section>
+
+  <section>
+    <h2>Struktura výdajů podle kategorií</h2>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+      <div id="donut"></div>
+      <div class="scroll" style="flex:1;min-width:340px"><table id="cattable"></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Matice měsíc × kategorie</h2>
+    <div class="scroll"><table id="matrix"></table></div>
+    <p class="note">Záporné hodnoty v buňkách odrážejí refundace (vrácení zboží), které snižují výdaje daného měsíce a kategorie.</p>
+  </section>
+
+  <section>
+    <h2>Převody na osoby</h2>
+    <div id="persons"></div>
+  </section>
+
+  <section>
+    <h2>Neznámí příjemci</h2>
+    <p class="note">Následující platby z osobního účtu nemají uvedenu protistranu ani poznámku — jsou zařazeny do kategorie „Neznámí příjemci“ a promítnuty do celkových výdajů.</p>
+    <div id="unknowns"></div>
+  </section>
+
+  <section>
+    <h2>Metodika</h2>
+    <ul class="method" id="method"></ul>
+  </section>
+
+  <footer>Report generován ze tří exportů účtů ČSOB · všechny částky v CZK · data za období 1.&nbsp;1.–30.&nbsp;11.&nbsp;2026</footer>
+</div>
+
+<script>
+"use strict";
+const DATA = {"months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "monthLabels": ["led", "úno", "bře", "dub", "kvě", "čvn", "srp", "zář", "říj", "lis", "pro"], "totals": {"expenses": 585410.53, "avgMonthly": 53219.14, "income": 649647.61, "ownTransfers": 722579.14, "refunds": 2139.0}, "counts": {"total": 480, "expense": 416, "income": 22, "own_transfer": 42, "refunds": 2}, "categories": [{"name": "Hypotéka", "total": 203500.0, "pct": 34.8, "byMonth": [18500.0, 18500.0, 18500.0, 18500.0, 18500.0, 18500.0, 18500.0, 18500.0, 18500.0, 18500.0, 18500.0]}, {"name": "Převody na osoby", "total": 52667.94, "pct": 9.0, "byMonth": [3067.3, 5707.95, 3341.62, 6359.38, 3294.91, 5528.18, 4165.03, 1384.7, 6018.23, 6589.0, 7211.64]}, {"name": "Restaurace", "total": 50513.96, "pct": 8.6, "byMonth": [3683.46, 3473.84, 4792.17, 4893.94, 3211.46, 5656.63, 4349.75, 6381.76, 3170.74, 6480.21, 4420.0]}, {"name": "Potraviny", "total": 49760.82, "pct": 8.5, "byMonth": [5664.25, 3820.0, 6957.37, 2742.42, 3535.0, 5594.17, 7242.0, 1819.0, 5579.61, 2970.0, 3837.0]}, {"name": "Provoz domácnosti", "total": 41388.17, "pct": 7.1, "byMonth": [3979.28, 3759.06, 3844.37, 3430.42, 3749.24, 3887.73, 3808.24, 3838.9, 3135.76, 4162.03, 3793.14]}, {"name": "Tankování", "total": 36216.29, "pct": 6.2, "byMonth": [1698.0, 3700.0, 2333.37, 4083.23, 5394.29, 5475.81, 4742.82, 1707.77, 2650.0, 558.0, 3873.0]}, {"name": "Nákupy a služby", "total": 25669.3, "pct": 4.4, "byMonth": [2637.0, 4221.76, 138.87, 3616.68, 1666.39, 3734.0, 635.58, 3252.88, 566.51, 3260.63, 1939.0]}, {"name": "Zdraví", "total": 25025.25, "pct": 4.3, "byMonth": [1883.39, 3285.0, 2694.27, 1302.0, 1683.0, 3089.0, 2067.0, 3381.0, 2364.11, 1357.48, 1919.0]}, {"name": "Dovolená", "total": 21276.0, "pct": 3.6, "byMonth": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 17103.0, 0.0, 4173.0, 0.0, 0.0]}, {"name": "Hotovost", "total": 17000.0, "pct": 2.9, "byMonth": [1500.0, 2000.0, 1500.0, 3000.0, 1500.0, 1000.0, 1500.0, 1000.0, 0.0, 2500.0, 1500.0]}, {"name": "Pojištění auta", "total": 15400.0, "pct": 2.6, "byMonth": [1400.0, 1400.0, 1400.0, 1400.0, 1400.0, 1400.0, 1400.0, 1400.0, 1400.0, 1400.0, 1400.0]}, {"name": "Sport a výbava", "total": 14922.4, "pct": 2.5, "byMonth": [725.32, 1253.0, 1207.0, 2286.07, 2098.97, 1789.87, 826.0, 1203.0, 1406.17, 486.0, 1641.0]}, {"name": "Volný čas a zábava", "total": 14565.68, "pct": 2.5, "byMonth": [900.0, 1290.43, 1401.0, 2396.35, 2077.03, 931.0, 290.0, 1523.0, 1852.21, 1169.66, 735.0]}, {"name": "Oblečení a obuv", "total": 6856.72, "pct": 1.2, "byMonth": [0.0, 1383.14, 1449.0, 0.0, 0.0, 591.58, 0.0, 0.0, 608.0, 1366.0, 1459.0]}, {"name": "Předplatné a software", "total": 5478.0, "pct": 0.9, "byMonth": [498.0, 498.0, 498.0, 498.0, 498.0, 498.0, 498.0, 498.0, 498.0, 498.0, 498.0]}, {"name": "Neznámí příjemci", "total": 5170.0, "pct": 0.9, "byMonth": [0.0, 1850.0, 0.0, 0.0, 940.0, 0.0, 0.0, 0.0, 0.0, 2380.0, 0.0]}], "matrix": {"2026-01": {"Hypotéka": 18500.0, "Převody na osoby": 3067.3, "Restaurace": 3683.46, "Potraviny": 5664.25, "Provoz domácnosti": 3979.28, "Tankování": 1698.0, "Nákupy a služby": 2637.0, "Zdraví": 1883.39, "Dovolená": 0.0, "Hotovost": 1500.0, "Pojištění auta": 1400.0, "Sport a výbava": 725.32, "Volný čas a zábava": 900.0, "Oblečení a obuv": 0.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-02": {"Hypotéka": 18500.0, "Převody na osoby": 5707.95, "Restaurace": 3473.84, "Potraviny": 3820.0, "Provoz domácnosti": 3759.06, "Tankování": 3700.0, "Nákupy a služby": 4221.76, "Zdraví": 3285.0, "Dovolená": 0.0, "Hotovost": 2000.0, "Pojištění auta": 1400.0, "Sport a výbava": 1253.0, "Volný čas a zábava": 1290.43, "Oblečení a obuv": 1383.14, "Předplatné a software": 498.0, "Neznámí příjemci": 1850.0}, "2026-03": {"Hypotéka": 18500.0, "Převody na osoby": 3341.62, "Restaurace": 4792.17, "Potraviny": 6957.37, "Provoz domácnosti": 3844.37, "Tankování": 2333.37, "Nákupy a služby": 138.87, "Zdraví": 2694.27, "Dovolená": 0.0, "Hotovost": 1500.0, "Pojištění auta": 1400.0, "Sport a výbava": 1207.0, "Volný čas a zábava": 1401.0, "Oblečení a obuv": 1449.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-04": {"Hypotéka": 18500.0, "Převody na osoby": 6359.38, "Restaurace": 4893.94, "Potraviny": 2742.42, "Provoz domácnosti": 3430.42, "Tankování": 4083.23, "Nákupy a služby": 3616.68, "Zdraví": 1302.0, "Dovolená": 0.0, "Hotovost": 3000.0, "Pojištění auta": 1400.0, "Sport a výbava": 2286.07, "Volný čas a zábava": 2396.35, "Oblečení a obuv": 0.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-05": {"Hypotéka": 18500.0, "Převody na osoby": 3294.91, "Restaurace": 3211.46, "Potraviny": 3535.0, "Provoz domácnosti": 3749.24, "Tankování": 5394.29, "Nákupy a služby": 1666.39, "Zdraví": 1683.0, "Dovolená": 0.0, "Hotovost": 1500.0, "Pojištění auta": 1400.0, "Sport a výbava": 2098.97, "Volný čas a zábava": 2077.03, "Oblečení a obuv": 0.0, "Předplatné a software": 498.0, "Neznámí příjemci": 940.0}, "2026-06": {"Hypotéka": 18500.0, "Převody na osoby": 5528.18, "Restaurace": 5656.63, "Potraviny": 5594.17, "Provoz domácnosti": 3887.73, "Tankování": 5475.81, "Nákupy a služby": 3734.0, "Zdraví": 3089.0, "Dovolená": 0.0, "Hotovost": 1000.0, "Pojištění auta": 1400.0, "Sport a výbava": 1789.87, "Volný čas a zábava": 931.0, "Oblečení a obuv": 591.58, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-07": {"Hypotéka": 18500.0, "Převody na osoby": 4165.03, "Restaurace": 4349.75, "Potraviny": 7242.0, "Provoz domácnosti": 3808.24, "Tankování": 4742.82, "Nákupy a služby": 635.58, "Zdraví": 2067.0, "Dovolená": 17103.0, "Hotovost": 1500.0, "Pojištění auta": 1400.0, "Sport a výbava": 826.0, "Volný čas a zábava": 290.0, "Oblečení a obuv": 0.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-08": {"Hypotéka": 18500.0, "Převody na osoby": 1384.7, "Restaurace": 6381.76, "Potraviny": 1819.0, "Provoz domácnosti": 3838.9, "Tankování": 1707.77, "Nákupy a služby": 3252.88, "Zdraví": 3381.0, "Dovolená": 0.0, "Hotovost": 1000.0, "Pojištění auta": 1400.0, "Sport a výbava": 1203.0, "Volný čas a zábava": 1523.0, "Oblečení a obuv": 0.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-09": {"Hypotéka": 18500.0, "Převody na osoby": 6018.23, "Restaurace": 3170.74, "Potraviny": 5579.61, "Provoz domácnosti": 3135.76, "Tankování": 2650.0, "Nákupy a služby": 566.51, "Zdraví": 2364.11, "Dovolená": 4173.0, "Hotovost": 0.0, "Pojištění auta": 1400.0, "Sport a výbava": 1406.17, "Volný čas a zábava": 1852.21, "Oblečení a obuv": 608.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}, "2026-10": {"Hypotéka": 18500.0, "Převody na osoby": 6589.0, "Restaurace": 6480.21, "Potraviny": 2970.0, "Provoz domácnosti": 4162.03, "Tankování": 558.0, "Nákupy a služby": 3260.63, "Zdraví": 1357.48, "Dovolená": 0.0, "Hotovost": 2500.0, "Pojištění auta": 1400.0, "Sport a výbava": 486.0, "Volný čas a zábava": 1169.66, "Oblečení a obuv": 1366.0, "Předplatné a software": 498.0, "Neznámí příjemci": 2380.0}, "2026-11": {"Hypotéka": 18500.0, "Převody na osoby": 7211.64, "Restaurace": 4420.0, "Potraviny": 3837.0, "Provoz domácnosti": 3793.14, "Tankování": 3873.0, "Nákupy a služby": 1939.0, "Zdraví": 1919.0, "Dovolená": 0.0, "Hotovost": 1500.0, "Pojištění auta": 1400.0, "Sport a výbava": 1641.0, "Volný čas a zábava": 735.0, "Oblečení a obuv": 1459.0, "Předplatné a software": 498.0, "Neznámí příjemci": 0.0}}, "persons": [{"name": "NOVÁK JANA", "count": 7, "total": 21453.44}, {"name": "LUCIE BENEŠOVÁ", "count": 4, "total": 15138.84}, {"name": "DAVID HORÁK", "count": 4, "total": 8978.86}, {"name": "MARKÉTA KREJČÍ", "count": 3, "total": 7096.8}], "unknowns": [{"date": "17.02.2026", "amount": -1850.0, "account": "osobní účet"}, {"date": "24.05.2026", "amount": -940.0, "account": "osobní účet"}, {"date": "11.10.2026", "amount": -2380.0, "account": "osobní účet"}], "checks": {"cardRepayment": 245463.42, "savingsTransfer": 115826.15}};
+
+const PALETTE = ["#4e79a7","#f28e2b","#e15759","#76b7b2","#59a14f","#edc948",
+                 "#b07aa1","#ff9da7","#9c755f","#bab0ac","#86bcb6","#d37295",
+                 "#fabfd2","#8cd17d","#b6992d","#499894","#79706e","#d67195"];
+const NBSP = "\u00a0";
+
+function fmt(n){ // 123\u00a0456,78 (bez měny)
+  const s = n < 0 ? "-" : "";
+  const [w,f] = Math.abs(n).toFixed(2).split(".");
+  return s + w.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + "," + f;
+}
+function fmt0(n){ // celá čísla: 123\u00a0456
+  const s = n < 0 ? "-" : "";
+  return s + String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+}
+function czk(n){ return fmt(n) + NBSP + "Kč"; }
+
+const catColor = i => PALETTE[i % PALETTE.length];
+const topCat = DATA.categories[0];
+
+/* ---- 1. summary cards ---- */
+document.getElementById("summary").innerHTML = `
+  <div class="card"><div class="label">Celkové výdaje (I–XI 2026)</div>
+    <div class="value">${czk(DATA.totals.expenses)}</div>
+    <div class="sub">po započtení refundací ${czk(DATA.totals.refunds)}</div></div>
+  <div class="card"><div class="label">Průměrné měsíční výdaje</div>
+    <div class="value">${czk(DATA.totals.avgMonthly)}</div>
+    <div class="sub">za 11 měsíců</div></div>
+  <div class="card"><div class="label">Největší kategorie</div>
+    <div class="value">${topCat.name}</div>
+    <div class="sub">${czk(topCat.total)} · ${String(topCat.pct).replace(".",",")}&nbsp;% výdajů</div></div>`;
+
+/* ---- 2. monthly trend (hand-rolled SVG bars) ---- */
+(function(){
+  const W=960,H=330,L=86,R=16,T=24,B=36, pw=W-L-R, ph=H-T-B;
+  const vals = DATA.months.map((m,i)=>DATA.categories.reduce((s,c)=>s+c.byMonth[i],0));
+  const maxV = Math.max(...vals);
+  // ~5 ticks with a "nice" step (1/2/2.5/5 × 10^k)
+  const raw = maxV/5, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw/mag;
+  const step = (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*mag;
+  const yMax = Math.ceil(maxV/step)*step;
+  const y = v => T + ph - (v/yMax)*ph;
+  let g = "";
+  for(let t=0;t<=yMax+1e-9;t+=step){
+    g += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#e4e7f0"/>` +
+         `<text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11.5" fill="#68718a">${fmt0(t)}</text>`;
+  }
+  const slot = pw/DATA.months.length, bw = slot*0.6;
+  let bars = "";
+  vals.forEach((v,i)=>{
+    const x = L + slot*i + (slot-bw)/2;
+    bars += `<rect class="bar" x="${x}" y="${y(v)}" width="${bw}" height="${T+ph-y(v)}" rx="4" fill="#4e79a7">` +
+            `<title>${DATA.monthLabels[i]} 2026: ${czk(v)}</title></rect>` +
+            `<text x="${x+bw/2}" y="${y(v)-7}" text-anchor="middle" font-size="11" fill="#1c2333">${fmt0(v)}</text>` +
+            `<text x="${L+slot*i+slot/2}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="#68718a">${DATA.monthLabels[i]}</text>`;
+  });
+  document.getElementById("trend").innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Sloupcový graf měsíčních výdajů">${g}${bars}</svg>`;
+})();
+
+/* ---- 3. donut + category table (hover sync) ---- */
+(function(){
+  const S=230, r=78, sw=36, C=2*Math.PI*r;
+  let off=0, segs="";
+  DATA.categories.forEach((c,i)=>{
+    const len = c.total/DATA.totals.expenses*C;
+    segs += `<circle class="seg" data-i="${i}" cx="${S/2}" cy="${S/2}" r="${r}" fill="none"
+      stroke="${catColor(i)}" stroke-width="${sw}" stroke-dasharray="${len} ${C-len}"
+      stroke-dashoffset="${-off}" transform="rotate(-90 ${S/2} ${S/2})">
+      <title>${c.name}: ${czk(c.total)} (${String(c.pct).replace(".",",")} %)</title></circle>`;
+    off += len;
+  });
+  document.getElementById("donut").innerHTML =
+    `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="Kruhový graf kategorií">
+      ${segs}
+      <text x="${S/2}" y="${S/2-4}" text-anchor="middle" font-size="17" font-weight="700">${czk(DATA.totals.expenses)}</text>
+      <text x="${S/2}" y="${S/2+16}" text-anchor="middle" font-size="12" fill="#68718a">celkem výdaje</text></svg>`;
+
+  let rows = DATA.categories.map((c,i)=>`
+    <tr class="legend-row" data-i="${i}">
+      <td><span class="swatch" style="background:${catColor(i)}"></span>${c.name}</td>
+      <td>${czk(c.total)}</td><td>${String(c.pct).replace(".",",")}&nbsp;%</td></tr>`).join("");
+  rows += `<tfoot><tr><td>Celkem</td><td>${czk(DATA.totals.expenses)}</td><td>100&nbsp;%</td></tr></tfoot>`;
+  document.getElementById("cattable").innerHTML =
+    `<thead><tr><th>Kategorie</th><td>Celkem</td><td>Podíl</td></tr></thead><tbody>${rows}</tbody>`;
+
+  const sync = (i,on)=>document.querySelectorAll(`[data-i="${i}"]`).forEach(e=>e.classList.toggle("dim",on));
+  document.querySelectorAll(".legend-row,.seg").forEach(e=>{
+    e.addEventListener("mouseenter",()=>sync(e.dataset.i,true));
+    e.addEventListener("mouseleave",()=>sync(e.dataset.i,false));
+  });
+})();
+
+/* ---- 4. month × category matrix ---- */
+(function(){
+  const cats = DATA.categories;
+  let head = `<thead><tr><th>Měsíc</th>${cats.map(c=>`<td>${c.name}</td>`).join("")}<td>Celkem</td></tr></thead>`;
+  let body="", colTot = cats.map(()=>0), grand=0;
+  DATA.months.forEach((m,i)=>{
+    let row=`<tr><td>${DATA.monthLabels[i]}&nbsp;2026</td>`, rt=0;
+    cats.forEach((c,j)=>{
+      const v=c.byMonth[i]; colTot[j]+=v; rt+=v;
+      row += `<td class="${v<0?"neg":""}">${v?fmt(v):"—"}</td>`;
+    });
+    grand+=rt;
+    row += `<td><b>${fmt(rt)}</b></td></tr>`;
+    body+=row;
+  });
+  const foot = `<tfoot><tr><th>Celkem</th>${colTot.map(v=>`<td>${fmt(v)}</td>`).join("")}<td>${fmt(grand)}</td></tr></tfoot>`;
+  document.getElementById("matrix").innerHTML = head+`<tbody>${body}</tbody>`+foot;
+})();
+
+/* ---- 5. transfers to persons ---- */
+(function(){
+  const max = Math.max(...DATA.persons.map(p=>p.total));
+  document.getElementById("persons").innerHTML = DATA.persons.map((p,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div style="width:170px;font-weight:600">${p.name}</div>
+      <div style="flex:1;background:#eef0f6;border-radius:6px;height:22px">
+        <div title="${czk(p.total)} · ${p.count} plateb" style="width:${(p.total/max*100).toFixed(1)}%;height:100%;
+             border-radius:6px;background:${catColor(i+4)}"></div></div>
+      <div style="width:230px;text-align:right">${czk(p.total)}<span class="note"> · ${p.count}&nbsp;plateb</span></div>
+    </div>`).join("") +
+    `<p class="note">Celkem: ${czk(DATA.persons.reduce((s,p)=>s+p.total,0))} — převody mezi členy domácnosti a komukoli jinému jsou vnímány jako výdaj (peníze opouštějí domácnost).</p>`;
+})();
+
+/* ---- 6. unknown recipients ---- */
+(function(){
+  const rows = DATA.unknowns.map(u=>`<tr><td>${u.date}</td><td>${u.account}</td>
+    <td class="neg">${czk(u.amount)}</td></tr>`).join("");
+  document.getElementById("unknowns").innerHTML =
+    `<table><thead><tr><th>Datum</th><td>Účet</td><td>Částka</td></tr></thead><tbody>${rows}</tbody>
+     <tfoot><tr><th colspan="2">Celkem</th><td>${czk(DATA.unknowns.reduce((s,u)=>s-u.amount,0))}</td></tr></tfoot></table>`;
+})();
+
+/* ---- 7. methodology ---- */
+document.getElementById("method").innerHTML = `
+  <li>Zdrojem jsou exporty tří účtů ČSOB téže osoby; analyzováno je období leden–listopad&nbsp;2026 (${DATA.counts.total} transakcí, každá přiřazena právě jednou do jedné kategorie).</li>
+  <li><b>Vyloučeny z výdajů jsou vlastní převody</b> mezi účty osoby — splátky kreditní karty a měsíční převody na spořicí účet (celkem ${czk(DATA.totals.ownTransfers)}). Splátka karty sama o sobě není spotřebou; tou je až platba kartou.</li>
+  <li><b>Refundace</b> (vrácení zboží, ${DATA.counts.refunds} položky za ${czk(DATA.totals.refunds)}) snižují výdaje v příslušné kategorii a měsíci, nejsou vykazovány jako příjem.</li>
+  <li>Výběry z bankomatu jsou samostatná kategorie „Hotovost“. U plateb kartou zachovává kategorie banky; u nezatříděných odchozích plateb na osobním účtu byly kategorie dovozeny z protistrany a poznámek (hypotéka MBANK, pojištění GENERALI, převody na osoby).</li>
+  <li><b>Příjmy nejsou výdajem:</b> mzda TECHNOSYS BRNO a úroky ze spořicího účtu dohromady ${czk(DATA.totals.income)}.</li>
+  <li>Transakce bez protistrany, poznámky ani zprávy jsou uvedeny v sekci „Neznámí příjemci“ a v celcích zůstávají zachovány.</li>
+  <li>Zůstatky na účtech nebyly pro výpočty použity — pracuje se pouze s částkami transakcí. Kontrolní součty: splátky karty ${czk(DATA.checks.cardRepayment)} a převody na spoření ${czk(DATA.checks.savingsTransfer)} odpovídají tokům na protějších účtech.</li>`;
+</script>
+</body>
+</html>

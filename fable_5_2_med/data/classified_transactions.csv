@@ -1,0 +1,481 @@
+id,account,date,amount,kind,category,counterparty,operation,note,message
+transhist-v-2026-01_64e87e6b8def19afb3f88e474029287839b4951e,personal,2026-01-01,-11444.70,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-01_de3b8dab56b4a8b235412a4f8fe450feaee792a1,savings,2026-01-01,11444.70,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-01_be443091d8c59a18ba83dc5ebebd36409378ee75,personal,2026-01-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-01_69cbdb0c22415a0601dbaeb1a193f8498034f429,card,2026-01-05,-900.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 900,00 CZK 05.01.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-01_eb68e95e06b7015d35f6b3fc118b33d52d9f797a,card,2026-01-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 05.01.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-01_ecc3a8d33e6fc5e96dc4ccce8623966365d18722,card,2026-01-05,-1192.94,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1192,94 CZK 04.01.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-01_d87d17d748321b2235e830f234004fbd0d756b6b,card,2026-01-06,-1332.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1332,00 CZK 06.01.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-01_3a6e22fb0e2f1e23294946f54a5d128b0bfb4ff9,card,2026-01-08,-422.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 422,00 CZK 07.01.2026, Místo: MASO A UZENINY SVĚTLÁ"
+transhist-v-2026-01_c903593ff396703a52435ab5345e695201d7d63c,personal,2026-01-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-01_5b7096ae794f67cf7111fcb75c9a52ce4f179404,card,2026-01-09,-388.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 388,00 CZK 09.01.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-01_88fd7b57bbb708be4656a2cb372ffe7209fe7c44,card,2026-01-10,-410.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 410,00 CZK 08.01.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-01_a53e090a0fc81bdf47198a11da05c418f41c8788,card,2026-01-10,-828.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 828,00 CZK 08.01.2026, Místo: MASO A UZENINY SVĚTLÁ"
+transhist-v-2026-01_4fb590b3085d265676049503ee31913d662d4461,card,2026-01-11,-863.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 863,00 CZK 10.01.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-01_fe603bdca0fb90c8d8d15aa8bfdf78224b8a3ab1,card,2026-01-11,-847.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 847,00 CZK 09.01.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-01_f5cf3312c211b209050084dae46d4953a04f9c4f,card,2026-01-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 11.01.2026, Místo: GOOGLE ONE"
+transhist-v-2026-01_f357505a5860ea26404e245d088fe577936cd8a8,card,2026-01-13,-386.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 386,00 CZK 12.01.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-01_7a8975767284294d31cd15d5cd7c66cd724c1ec4,personal,2026-01-14,-432.66,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-01_2749378b475230d1194c2b8b7aca5d4565157ed5,card,2026-01-15,-533.39,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 533,39 CZK 15.01.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-01_1f93c52991ac5d85d0bc638e43fcf8b75cb5de8a,card,2026-01-16,-2357.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 2357,00 CZK 15.01.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-01_3bbb6792ddf61f5cad7b3195231c2f8f6fb691fd,card,2026-01-18,-369.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 369,00 CZK 18.01.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-01_e3c85946fd254b90daf559bcec04b0939fb17713,personal,2026-01-18,-3067.30,expense,Převody na osoby,LUCIE BENEŠOVÁ,Odchozí úhrada okamžitá,,
+transhist-v-2026-01_04046128b9c85199b84ab9c7ba34b5edca3b361d,card,2026-01-19,-268.57,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 268,57 CZK 17.01.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-01_0b70b0a802ade4fe4d3258d97df28b2024efd0d6,personal,2026-01-19,-1341.93,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-01_992ed882bea105d1f957c77dcd8b1e5957619338,personal,2026-01-19,-1514.69,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-01_577264f86a5ded78d363c8952b780666e7e1494c,personal,2026-01-20,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-01_7dfce430fef9c374e14c873ff67101afe7f7ef57,card,2026-01-20,-1500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1500,00 CZK 20.01.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-01_e693a5cee2a3288cb9cd4f4f85a3f66942c8556b,card,2026-01-21,-508.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 508,00 CZK 20.01.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-01_fce83b7abbd3ae89e5fa8093555b5907e9543f37,card,2026-01-22,-454.31,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 454,31 CZK 20.01.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-01_6d595ca238413d9e437d98489473e410ec65205b,card,2026-01-24,-981.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 981,00 CZK 22.01.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-01_e818f4896783749dd792e1b36750ba0239e6ffc3,card,2026-01-24,-556.89,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 556,89 CZK 22.01.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-01_2ce733e1207b2fb7eb21527f3933fef985a0a5dc,card,2026-01-25,-1598.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1598,00 CZK 25.01.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-01_7b1badc0809d515d6720f27b8e26c8bea7bfaaf9,card,2026-01-26,-366.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 366,00 CZK 24.01.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-01_a5133882b937768ab4a9123d5e4414d501b8b2ad,personal,2026-01-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-01_7701d5d1097a5e6a4d68477e4055a83114cf9f9b,card,2026-01-30,-252.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 252,00 CZK 28.01.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-01_79a1be34c2bab098dc3dbc4f7e352a121c512a8c,card,2026-01-30,-339.32,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 339,32 CZK 29.01.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-01_28cdf53e6527c0258c460330f35dc3936b003fc1,savings,2026-01-31,1051.42,income,,,Zúčtování kladných úroků,,"Celková částka: 1209,13, Jistina: 1051,42, Daň z úroků: 157,71"
+transhist-v-2026-01_967edf838caf46a690415196abc073d6d59e9850,card,2026-01-31,-1039.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1039,00 CZK 30.01.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-02_3e8423f4f92c32a8b2aa86b3abd466f3726fa9b4,savings,2026-02-01,9417.59,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-02_4017cff1883e98ad1512acaccf5d5477d8031294,personal,2026-02-01,-9417.59,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-02_16dcb048b3bc17b34c6add86f27b622fcefbfe25,card,2026-02-03,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 03.02.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-02_4858ea2c4ab1c632cbb9048f857c91220e640195,card,2026-02-03,-162.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 162,00 CZK 01.02.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-02_ae3a48d14b8118be04e60321d277086425f95c63,card,2026-02-03,-446.76,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 446,76 CZK 01.02.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-02_b9730b97dcaac2a6d82c507e8aab936ecf9e5c21,personal,2026-02-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-02_e3fc6a8fa7945eba19735975429b0995c7da7631,card,2026-02-03,-1000.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1000,00 CZK 01.02.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-02_e5e6636ceea375f31ef532fd7f52396d75372429,card,2026-02-04,-484.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 484,00 CZK 03.02.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-02_ed75bcf94f5cf214c6bef9e75ccd26ae0511ae52,card,2026-02-04,-820.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 820,00 CZK 02.02.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-02_8fbcf3ec14dbb44a73b7f7d854e51a6b5e84ca97,card,2026-02-05,-942.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 942,00 CZK 03.02.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-02_babdb290b343bf5f4676beea10fcf6e683d57b46,card,2026-02-05,-593.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 593,00 CZK 04.02.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-02_f5ad5d436bbfa033b8a42a525730b8fb5d483d1c,personal,2026-02-05,-4241.21,expense,Převody na osoby,LUCIE BENEŠOVÁ,Odchozí úhrada okamžitá,,
+transhist-v-2026-02_f694cd0204ba3c98a11948e8ae2289ac6d7fcb94,card,2026-02-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 05.02.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-02_5829cb50d56f47c99b2d538955dff576de9c926b,card,2026-02-06,-214.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 214,00 CZK 06.02.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-02_93f5dc9ce707006ae4df7ba288b4217588f18c1c,card,2026-02-06,-1440.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1440,00 CZK 04.02.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-02_efc56f5f2fe155ab7be414417901cca73804b849,card,2026-02-06,-555.38,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 555,38 CZK 05.02.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-02_7fd23658baa76fe91b26eb6f616fcc4a127993b4,card,2026-02-07,-1007.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1007,00 CZK 07.02.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-02_b2f60f9b58089a6cfc81064b32bafcaaf07657fa,personal,2026-02-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-02_e6190579a5c7524c68006b564534c4529b915708,card,2026-02-08,-525.27,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 525,27 CZK 06.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-02_acaf0092d6c4c2d238ce2e81ff6c8be462b8af69,personal,2026-02-10,-420.97,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-02_c24125ce5544d8c8d48a9ca0e1d89eed2b1298b9,personal,2026-02-10,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-02_e1cd0331824529e67062240b535debcb8569bbe9,card,2026-02-10,-552.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 552,00 CZK 09.02.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-02_2f7cbd6e93628a30f6730b49b8b0f76925d8823a,card,2026-02-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 12.02.2026, Místo: GOOGLE ONE"
+transhist-v-2026-02_01abf78f989a9da4db7a81d650102605f321a561,card,2026-02-13,-1890.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 1890,00 CZK 11.02.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-02_38c651fee174046417a23f30e6e04b1d5fce90d9,personal,2026-02-13,-1626.93,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-02_800a63101726d561cd7c0ce34ea455e2b39bf876,card,2026-02-14,-297.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 297,00 CZK 13.02.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-02_df9abb15559db2bf506e5c35bc9bfd8c18332153,card,2026-02-14,-1383.14,expense,Oblečení a obuv,,Čerpání úvěru platební kartou,,"Částka: 1383,14 CZK 13.02.2026, Místo: OXYGEN BRNO"
+transhist-v-2026-02_21a4584e6fdbca1675e616184885adb5b0731792,personal,2026-02-15,-1021.16,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-02_6f35b044d85dbb3babc08b8042059087df0cdc56,card,2026-02-15,-1682.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1682,00 CZK 15.02.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-02_d727e61c4a80fbb6f6f8429d418a3e0a7693eef0,card,2026-02-15,-1223.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1223,00 CZK 14.02.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-02_14071cd50a693f4a0dd83ce645275a579c46d5d6,personal,2026-02-17,-1850.00,expense,Neznámí příjemci,,Odchozí úhrada okamžitá,,
+transhist-v-2026-02_4150e80b700722619c07c3446c6ab1f62a379db1,card,2026-02-17,-1783.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1783,00 CZK 15.02.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-02_afe80c7b76843cf107c5b68b6b2037b076e0629a,card,2026-02-18,-1256.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1256,00 CZK 17.02.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-02_73e33ea2b3c9a729e7ad919b90b022ca92d23f1d,card,2026-02-20,-669.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 669,00 CZK 18.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-02_b32903189861d8fc8e0fc03d914461096f253ca3,card,2026-02-20,-492.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 492,00 CZK 20.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-02_6a188a347bcf54d95d0c1399fdeeaa4a9e3b0bae,card,2026-02-21,-381.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 381,00 CZK 21.02.2026, Místo: KINO PONTE BRNO"
+transhist-v-2026-02_1eebc100372a4c0a476c03a522690a3956608ba5,card,2026-02-23,-909.43,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 909,43 CZK 23.02.2026, Místo: ESCAPE ROOM BRNO"
+transhist-v-2026-02_167069fde6cf1e7847eb5b465e13dee556c4b464,card,2026-02-24,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 23.02.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-02_3f505f9b78cfe01624335a663c32a49508f67bf4,personal,2026-02-24,-19189.42,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-02_5d97c4ce2162e1b01b317bfd2ac955314f7494e8,card,2026-02-24,19189.42,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 19189,42"
+transhist-v-2026-02_6b94122e4f1efb81ad27351ba5bac55b1596da4b,card,2026-02-24,-575.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 575,00 CZK 22.02.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-02_3b3530f9b9e32237ef44801470af04064baf674a,card,2026-02-25,-586.19,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 586,19 CZK 24.02.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-02_41f082f793db5ab99dd2eb83645b687a0b574f57,personal,2026-02-26,-1466.74,expense,Převody na osoby,DAVID HORÁK,Odchozí úhrada okamžitá,,
+transhist-v-2026-02_950733f99bdebb100c5767e8af2dc9cc13dd49e1,card,2026-02-26,-1253.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 1253,00 CZK 25.02.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-02_492a72af731ed32f11d016c541bf8055a6271a3e,personal,2026-02-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-02_ef379492b5eeca219e186f2a28337f1c674b9df1,card,2026-02-27,-306.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 306,00 CZK 25.02.2026, Místo: MASO A UZENINY SVĚTLÁ"
+transhist-v-2026-02_ca1ed5b271e7b584b3af94daec797720b501469c,savings,2026-02-28,959.35,income,,,Zúčtování kladných úroků,,"Celková částka: 1103,25, Jistina: 959,35, Daň z úroků: 143,90"
+transhist-v-2026-03_04b047dfd24d33a115db359a23540dcf80bddaf0,savings,2026-03-01,11018.45,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-03_17f9f7dfd1087df8d89c83bd07075cb38803c0ce,personal,2026-03-01,-11018.45,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-03_52dd5b9d13c363d4ad99f888a406d3f2bc3a6b9a,card,2026-03-01,-520.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 520,00 CZK 01.03.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-03_ff7e99e7f125692cffc024c7697e00b3359074cc,card,2026-03-01,-1207.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 1207,00 CZK 27.02.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-03_53d1e38e47e8059a4027823ef1eb45eae74d1df8,card,2026-03-02,-684.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 684,00 CZK 02.03.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-03_8319e0bac2896f00b856b996f35e495b06736e64,card,2026-03-02,-417.17,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 417,17 CZK 28.02.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-03_694a0cd8b91540e24c35d39cfe3504fb3eb2fc5e,card,2026-03-03,-313.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 313,00 CZK 02.03.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-03_be3e20f1413e9721c97b1b2597c9edfbc394a337,personal,2026-03-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-03_34178ba5b0aa3ce10ab1fadcb9ad370496112a39,card,2026-03-04,-811.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 811,00 CZK 03.03.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-03_d722b2d84411be78a9b17badadb531ba846f692b,card,2026-03-04,-906.90,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 906,90 CZK 03.03.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-03_d867e9c53bd55dbaf8dbc6fdc8a6b5aa04c8e107,card,2026-03-04,-594.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 594,00 CZK 04.03.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-03_719853f4640e8c4958e901458637965c415a7651,card,2026-03-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 05.03.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-03_d216a601e4a04ae2aa42515bf7d612a955982186,card,2026-03-05,-587.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 587,00 CZK 04.03.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-03_865b79e0d28977a7fb1a9f68fd87664496e06988,card,2026-03-06,-286.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 286,00 CZK 06.03.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-03_8e2265c8890a5a2129c1b0027f67cc126634eacf,card,2026-03-06,-2259.47,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 2259,47 CZK 04.03.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-03_62b182e3e2def67d3b942971ac5389a502aa88a7,card,2026-03-07,-1449.00,expense,Oblečení a obuv,,Čerpání úvěru platební kartou,,"Částka: 1449,00 CZK 05.03.2026, Místo: OXYGEN BRNO"
+transhist-v-2026-03_148ce6e25f8ccbdcdf49dd5b996df8bb076820dd,personal,2026-03-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-03_da3405ce61f302433e708cc008a1cf1f0994d925,card,2026-03-09,-815.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 815,00 CZK 09.03.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-03_3f4756496683241da2f90cd72dd8f623402ab36b,card,2026-03-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 11.03.2026, Místo: GOOGLE ONE"
+transhist-v-2026-03_4be06cac36c241e6f8c7dbda5d88079cf730ad84,personal,2026-03-14,-1507.54,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-03_d46b7e21aecba407e4243b0fbdb59e4850104adb,personal,2026-03-14,-3341.62,expense,Převody na osoby,MARKÉTA KREJČÍ,Odchozí úhrada okamžitá,,
+transhist-v-2026-03_5ad34f025edbbcd7a73969646f0f43f3b6097eaf,personal,2026-03-17,-1254.96,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-03_a105714c7ee5b53714ba9f6dba05a06169c4bb61,card,2026-03-18,1290.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Vrácení zboží, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-03_4f3667a4953e152de16755ce787b4102f70ad4f5,personal,2026-03-19,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-03_8ce1c7def35cfd5307f7de62f2dc75aadadb0dc4,card,2026-03-19,-459.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 459,00 CZK 17.03.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-03_ce7fdb5f0e61b2dc3d5fc7f6a2f1c811ad7df303,card,2026-03-19,-1380.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1380,00 CZK 19.03.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-03_dc7786acc9c3a5a6c2641f657bbf974d66eac365,personal,2026-03-19,-391.87,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-03_bc2e6b3ce982668118c0aa41515da4131ea3b28a,card,2026-03-20,-388.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 388,00 CZK 18.03.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-03_dbe0fa33751b528850a353ecf8526e854672d2db,card,2026-03-20,-1130.37,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1130,37 CZK 20.03.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-03_50e49bc8d3ca04211088b474879ab66c24e27ac6,card,2026-03-22,-946.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 946,00 CZK 22.03.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-03_932e5e47ec02987a80fc01736964f62a88da1b7e,card,2026-03-22,-575.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 575,00 CZK 20.03.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-03_a44c4497a499fb8f1e821bdd98311a0df28b90bc,card,2026-03-22,-1922.27,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 1922,27 CZK 20.03.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-03_1ff47da06d06b8066535904e786a100d7d28470d,personal,2026-03-24,-24925.17,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-03_679466d58461453ebcdf826444941775bcce452a,card,2026-03-24,24925.17,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 24925,17"
+transhist-v-2026-03_8b8544d12a9bffb5c33e9c872dafc6c5879071ae,card,2026-03-25,-823.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 823,00 CZK 25.03.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-03_b379c285390a40d1028772d273d53cfff419d98b,card,2026-03-25,-1013.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1013,00 CZK 24.03.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-03_9098df2cfa089404ca11abe8de9acd4a6011234d,personal,2026-03-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-03_ac347bfb7156b5e7dab1e0e0facf99286a6826bb,card,2026-03-27,-482.87,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 482,87 CZK 25.03.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-03_d00a8a505f1c5a5d6fa4b05dc59cfc26cb8bfa25,card,2026-03-27,-215.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 215,00 CZK 26.03.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-03_91711965c9bb08727c55c9eeccba8a819678941a,card,2026-03-28,-717.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 717,00 CZK 26.03.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-03_2cfe8856c9f27205ae53a524f4bc2e8b78a9154b,card,2026-03-29,-686.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 686,00 CZK 29.03.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-03_dd9de68d41b2ef6f2d8d9025038f7ad4a9bef337,card,2026-03-30,-1000.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1000,00 CZK 29.03.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-03_0dfeefe53873a43eb4b4a78d689ff23bf2e39467,card,2026-03-31,-676.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 676,00 CZK 29.03.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-03_22e4c331995e75af9ee8b00d95aa31c5aff88219,card,2026-03-31,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 29.03.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-03_f51b941bc6a64253ee12507385c6267dab6c6cb7,savings,2026-03-31,1126.13,income,,,Zúčtování kladných úroků,,"Celková částka: 1295,05, Jistina: 1126,13, Daň z úroků: 168,92"
+transhist-v-2026-04_07f4aa35673fc220e4dd0ce7c6ea02bd647a2777,personal,2026-04-01,-9746.42,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-04_81d36e4ba94689ac818ff78be4a62c011fde106e,card,2026-04-01,-328.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 328,00 CZK 31.03.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-04_9d6831c9882ba1f7059e24c6a8458bcd254d0c35,card,2026-04-01,-160.65,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 160,65 CZK 30.03.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-04_ae9b0d6cf397fd9cd72a4df034daf03492b9d75a,savings,2026-04-01,9746.42,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-04_4a23dec4126b30a40c32946f6542247c02497aa8,card,2026-04-03,-517.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 517,00 CZK 02.04.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-04_52a2f68b60a5eb5606b3e50f67402b85715f40cd,personal,2026-04-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-04_38fa2e574c1b61fbc12cf41fff5125bdc86b1e39,card,2026-04-04,-1275.20,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1275,20 CZK 02.04.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-04_35b6d79d9df28648a0e98402ddbe29ed58890d29,card,2026-04-05,-791.40,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 791,40 CZK 03.04.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-04_e45f0a3e5992a89865ec652ff8bddc88f12388d0,card,2026-04-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 03.04.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-04_29c69406057ed3587906e7d76eaa857459a074dd,card,2026-04-06,-592.07,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 592,07 CZK 06.04.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-04_63c3a67e5ee885ff83e9c4820f78ecbe498858c5,card,2026-04-06,-796.34,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 796,34 CZK 06.04.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-04_b84e90d59cc5295360bdf77703ab3e791d384541,card,2026-04-06,-497.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 497,00 CZK 04.04.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-04_195d9328558e0a0243bb78f0ee1cc028e8ab01c9,card,2026-04-07,-849.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 849,00 CZK 07.04.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-04_6ddfe31cbde456aba5bb7cb6c675a90dd3f83c87,card,2026-04-07,-546.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 546,00 CZK 07.04.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-04_4b4ff70ce7538bc939fa74e5c92a7c31bf9810f2,card,2026-04-08,-219.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 219,00 CZK 08.04.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-04_e3ea2b208537577e8f7eb65693f39a7d213c960e,personal,2026-04-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-04_a1cacff0dd423e5f468b03c4ea6929f7da45b3ce,card,2026-04-09,-1500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1500,00 CZK 08.04.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-04_0aae8b016af874b7a928f17a7b689dd25281719f,card,2026-04-10,-598.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 598,00 CZK 10.04.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-04_28f091fd30c06b0fc26e1b65a65f61e1343056f0,personal,2026-04-10,-820.63,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-04_419d91fea6d9d0ea50a5670172ede14ee9813ffe,card,2026-04-11,-1155.42,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1155,42 CZK 11.04.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-04_cc527a4e21325cd37ee394a8acd70c0403bb75d4,card,2026-04-11,-1116.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1116,00 CZK 10.04.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-04_ba3fe9fbe547925a01f83de65dc4a55b6162f785,card,2026-04-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 10.04.2026, Místo: GOOGLE ONE"
+transhist-v-2026-04_d9788fb4ab675d87d74a2225ac68d69ffea8cb2f,personal,2026-04-13,-1439.60,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-04_607ea8b9a8d2a6ccf0490c98d9d9dd995214548b,personal,2026-04-14,-2699.43,expense,Převody na osoby,DAVID HORÁK,Odchozí úhrada okamžitá,,
+transhist-v-2026-04_74b85190e7dd940eb5181351befe0e8a11a78beb,personal,2026-04-14,-3659.95,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-04_78787f915245b9a33bad23b406effe1b88573a0e,personal,2026-04-14,-480.19,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-04_55badc24f608b244ecb486baa86ee7068c573d0f,card,2026-04-15,-1148.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 1148,00 CZK 14.04.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-04_be0a689e617a76fbc2d02e1d5b75dc48fffd9df2,card,2026-04-15,-616.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 616,00 CZK 13.04.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-04_ab4da939bb1ec58e8c67f92eb9392f4fc73c7066,card,2026-04-16,-825.91,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 825,91 CZK 15.04.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-04_641765c0ebb19a7b44d9b61e55de4a771c1a6042,card,2026-04-17,-962.18,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 962,18 CZK 17.04.2026, Místo: ESCAPE ROOM BRNO"
+transhist-v-2026-04_a143207b7fbace987100e9b538fa7bb0079626ee,personal,2026-04-17,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-04_10d6aa16234167c4ba36beafbe6c910dc7bdd0ba,card,2026-04-18,-475.08,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 475,08 CZK 16.04.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-04_9156188a9dd14a7a384fe30883e3d2a5d7f2a7e6,card,2026-04-18,-1152.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1152,00 CZK 17.04.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-04_2bbc19c184ac51e98607371289021783924b6e12,card,2026-04-19,-1500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1500,00 CZK 18.04.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-04_358dc725b3052504bb291afee6fdd153ca01522f,card,2026-04-19,-883.04,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 883,04 CZK 19.04.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-04_65725ba5e95f833daf49d72671b3eae5bb441c98,card,2026-04-19,-1075.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1075,00 CZK 18.04.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-04_60d4b22965e55719f93e8af45236fddf5108db0e,card,2026-04-22,-252.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 252,00 CZK 21.04.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-04_5e8ed703016c8de24717e1d0772ec4725313887c,card,2026-04-23,-1112.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1112,00 CZK 23.04.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-04_16157f29236815fd65d46f116657064b4f419117,personal,2026-04-24,-22971.05,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-04_367aec966600594c672c3a08e4118e237c10b073,card,2026-04-24,-1491.23,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1491,23 CZK 24.04.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-04_6f914eb1ceccc59e692dcdac2b0cd7bdca917cd4,card,2026-04-24,-453.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 453,00 CZK 24.04.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-04_fadf6e1670208b1853a18e5d9e041f176e81d958,card,2026-04-24,22971.05,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 22971,05"
+transhist-v-2026-04_2e11be3ef7f58d8a0fe2bcdba05d526f0273ec0d,personal,2026-04-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-04_95f86a14ea6e8adc21d63b6017b562df598121b9,card,2026-04-27,-817.17,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 817,17 CZK 25.04.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-04_6b4de0f20038012248406e9617fda013d0b5d5c9,card,2026-04-28,-617.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 617,00 CZK 27.04.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-04_ffe31294966e46c623eb67d8fc81f97e9e403ac3,savings,2026-04-30,1131.43,income,,,Zúčtování kladných úroků,,"Celková částka: 1301,14, Jistina: 1131,43, Daň z úroků: 169,71"
+transhist-v-2026-05_1fb42865f01801c18ed291824f974166c39a686c,card,2026-05-01,-306.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 306,00 CZK 30.04.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-05_4aa9b5447344d916277e9ba1d4dd13310c467e09,personal,2026-05-01,-9989.70,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-05_e0232d84e21bf4af60bf10993d20e69fe9abb15a,savings,2026-05-01,9989.70,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-05_4e69b2bc2355ffb831c1b2e38e32b0d00ea023f6,card,2026-05-02,-437.39,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 437,39 CZK 01.05.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-05_03ea771c4ad54930930f1fe5a82e07e581b08356,card,2026-05-03,-852.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 852,00 CZK 02.05.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-05_95b6a27d5c0bce23b09caac99d6fd39b92985a5c,card,2026-05-03,-561.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 561,00 CZK 02.05.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-05_9d70736dfb65cccdcd789d8f7d887ffe9ca2c81d,card,2026-05-03,-857.03,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 857,03 CZK 02.05.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-05_c82d5968e0f41c139c82362fc3217a3638e83a34,personal,2026-05-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-05_04c02103cc9eb63865805f3386f8a68128c4bf35,card,2026-05-04,-1571.24,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1571,24 CZK 03.05.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-05_15a81533463d7bbd8e1016c5c56d4a5e531b7b09,card,2026-05-04,-999.11,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 999,11 CZK 04.05.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-05_5015dc52072bf0ab9941b6e597da198a216fb75a,card,2026-05-04,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 04.05.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-05_6ca96726d49ae2577701fa2024669e3f967452f8,card,2026-05-04,-531.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 531,00 CZK 03.05.2026, Místo: MASO A UZENINY SVĚTLÁ"
+transhist-v-2026-05_0b0e91b777ae7cb8bbf4c2df8d413a2a3ab1bc4e,card,2026-05-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 04.05.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-05_ad9b8a4a222e9232a27c1700fbf1b00c8374d1b5,card,2026-05-06,-406.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 406,00 CZK 04.05.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-05_587175dbf01f078eae87523e2f37ac2ea06d8f21,card,2026-05-08,-1294.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 1294,00 CZK 07.05.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-05_d09faf48fb3d206de96085fb64b8dab88f61c4ac,personal,2026-05-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-05_eac0917caf2c63d03384a92b01372d428f900a1b,card,2026-05-08,-1000.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1000,00 CZK 06.05.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-05_30f2d33a9c2965c14006198a1a1d4efc33138eba,card,2026-05-09,-827.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 827,00 CZK 07.05.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-05_9bcaba521bff2b5f39b0869afc9e6c09dfd27d2c,personal,2026-05-09,-3294.91,expense,Převody na osoby,DAVID HORÁK,Odchozí úhrada okamžitá,,
+transhist-v-2026-05_388b955e2e40ff925d4c429dc548a3adf8cfc668,personal,2026-05-10,-484.27,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-05_2e7de8c5fd4554a81ead2f797b84f2a6fd52e0c4,card,2026-05-11,-1590.94,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1590,94 CZK 09.05.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-05_6d269140b6922d97a4c90f437730ee197600dc07,card,2026-05-11,-1278.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1278,00 CZK 09.05.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-05_6f66a737b5632988527f30afe0a0a01bcb8ca364,personal,2026-05-11,-899.94,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-05_d0f2553c939a299a91b735e12ada36f15ec6b93f,card,2026-05-11,-196.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 196,00 CZK 09.05.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-05_d2df6f2a17c97f1aaa2d91fdd1cfdc22b2d55fd9,card,2026-05-11,-1294.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 1294,00 CZK 09.05.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-05_96a4d457948972050db242a7328cb22a51e8441f,card,2026-05-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 11.05.2026, Místo: GOOGLE ONE"
+transhist-v-2026-05_d9b58a938823cd59a78bf0e32cf0dfc3211af754,personal,2026-05-13,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-05_3736491a188c05ecb94bdfcfe7d0006c9ef2f250,card,2026-05-16,-368.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 368,00 CZK 15.05.2026, Místo: KINO PONTE BRNO"
+transhist-v-2026-05_452ad887726bb025a0950d7f1a69f2ba20fc33bb,card,2026-05-16,-872.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 872,00 CZK 14.05.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-05_9c1f3424670670fceed7f90796967176a06f307f,card,2026-05-17,-911.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 911,00 CZK 16.05.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-05_22d534cc437fa671bf737f50ca78cc31a3a455eb,card,2026-05-18,-321.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 321,00 CZK 16.05.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-05_fa160d1a3b0fc95cc49df983bde1de0a82e1fe7b,card,2026-05-18,-850.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 850,00 CZK 18.05.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-05_2a2ce4fbab42856cbdcefb75b38a795325660f51,personal,2026-05-20,-1675.03,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-05_f5d458d75933916b2fcfdea27b046a28445e7214,card,2026-05-20,-254.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 254,00 CZK 18.05.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-05_34267148cd8b8be137b28ee48155c9ea89189c95,card,2026-05-23,-193.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 193,00 CZK 21.05.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-05_a9caaf1006dd3a16fc775906c773c1254d1f1959,card,2026-05-23,-311.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 311,00 CZK 23.05.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-05_5a263a31573749ee6b3dec2f6743d533e6f2413a,card,2026-05-24,-1229.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1229,00 CZK 23.05.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-05_cd320904ce6bfaed45bf731ac544cafb4a6b909c,personal,2026-05-24,-940.00,expense,Neznámí příjemci,,Odchozí úhrada okamžitá,,
+transhist-v-2026-05_e8e2a01c8df4fba70a40c8458de55748d0f6bda5,card,2026-05-24,24818.69,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 24818,69"
+transhist-v-2026-05_e900d73c7f7298469c25899086449ee7197db9c3,personal,2026-05-24,-24818.69,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-05_90e005b79c634932a0b9d90b92dd01670593ddbc,personal,2026-05-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-05_6a154c359cb631912f5c6d5e7b48d54ad7976891,card,2026-05-30,-804.97,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 804,97 CZK 28.05.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-05_72cc807c5192a51f2a81eb5d856ec615a30207cc,card,2026-05-30,-551.46,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 551,46 CZK 28.05.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-05_f7fc36d332098706b03c53612177b808834c9e4d,savings,2026-05-31,1001.21,income,,,Zúčtování kladných úroků,,"Celková částka: 1151,39, Jistina: 1001,21, Daň z úroků: 150,18"
+transhist-v-2026-06_2a0f749ac069048fc88b1868cb596b1d32b75331,savings,2026-06-01,10487.33,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-06_c12ff30c7778aea1fb06f48d3039d0d2ad7820f2,personal,2026-06-01,-10487.33,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-06_d8e22c6c7a8ebbca2980a9e74939b1ac72df4a40,card,2026-06-01,-510.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 510,00 CZK 31.05.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-06_e413c1b8b21e17aa1f7307264e668d59d40e7c80,card,2026-06-01,-479.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 479,00 CZK 01.06.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-06_394b606aef503140ef73e1afce43bdc6a7434e10,card,2026-06-02,-226.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 226,00 CZK 02.06.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-06_df3894ef242b6ea45548736ac3e730ae0ec83f46,card,2026-06-02,849.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Vrácení zboží, Místo: SPORTISIMO BRNO"
+transhist-v-2026-06_236a8714371d987fd89f310d6ea4fc8171121d9f,personal,2026-06-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-06_a9f73ff0a6c304cc2a1db386a905562f537b5955,card,2026-06-03,-847.88,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 847,88 CZK 02.06.2026, Místo: MASO A UZENINY SVĚTLÁ"
+transhist-v-2026-06_e90000ff225f9bf8875b83ec4f5990313326d2c7,card,2026-06-03,-530.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 530,00 CZK 01.06.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-06_dc12eb000445751da48a4e84b5e1f366aa5b8817,card,2026-06-04,-671.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 671,00 CZK 04.06.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-06_4aae68a256ad8e50101a8f41a4781bec52392ff2,card,2026-06-05,-1000.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1000,00 CZK 04.06.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-06_80a4d002c41cb9f2572af0b0c2e578e9e5fc1b11,card,2026-06-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 03.06.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-06_3cf1bc70d23b524cc0fb04a2db8bf257d035349d,card,2026-06-06,-582.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 582,00 CZK 05.06.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-06_87ee85e726b10dc609a7157405dc9ece7939d29e,personal,2026-06-06,-4010.40,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-06_1852992d00a9c8b1d2b19d4403d875245172ee0a,card,2026-06-07,-1787.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1787,00 CZK 07.06.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-06_bc2367ea472d074f9c80994cff2536cc3c0b4f5f,card,2026-06-07,-1454.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1454,00 CZK 06.06.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-06_9b2e2c192fe7732e8ba11f3beb5b908c51973d26,personal,2026-06-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-06_73c71db30050c4e45287091be318b9b06646dd5c,card,2026-06-09,-571.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 571,00 CZK 09.06.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-06_fcda83655a3019d1e006f9a7c1aacd8afbc5605f,card,2026-06-09,-533.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 533,00 CZK 08.06.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-06_55da449fe43831185fe35905b2aea589759f165c,card,2026-06-12,-1395.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1395,00 CZK 10.06.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-06_5ab3b92523b0853828d9249b29adb272743363f3,card,2026-06-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 11.06.2026, Místo: GOOGLE ONE"
+transhist-v-2026-06_60d59355a303c8cf45b130b37417a4c9ae23ad42,card,2026-06-12,-1195.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1195,00 CZK 11.06.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-06_725e828de07fc7095439a01433f5f45707adc8f2,personal,2026-06-12,-1517.78,expense,Převody na osoby,DAVID HORÁK,Odchozí úhrada okamžitá,,
+transhist-v-2026-06_f9bd75402404985f9cbae8683d6d2d1d751b8aa0,card,2026-06-12,-1399.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1399,00 CZK 10.06.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-06_b907be291181e44c1f2d051f3c08282093998368,card,2026-06-13,-751.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 751,00 CZK 12.06.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-06_44b4fa71ab4a5b658dbc476ab15040a8b5d3b76e,personal,2026-06-14,-1001.98,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-06_6d70028b4637a8a183e2c49637f98f9d4c7199d3,card,2026-06-14,-1222.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1222,00 CZK 12.06.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-06_98757c2c0e1808d092af01cfa9fad3a6a8938b8d,personal,2026-06-14,-498.18,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-06_9f9c5bcbcf279c30c6b77cb79ae7434d0238a8ab,personal,2026-06-15,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-06_d5d546b59e9d1eeffff89a98c1f3d9e10fca9511,personal,2026-06-15,-1697.57,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-06_115b76287b6da208d7b6505cb0bfa11f2ca87be4,card,2026-06-16,-584.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 584,00 CZK 15.06.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-06_d50519c7948317c40cf9b4fa53ac044d4f403d66,card,2026-06-16,-850.87,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 850,87 CZK 14.06.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-06_272e2886649dea737e82836cece96d3d1624db5a,card,2026-06-18,-368.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 368,00 CZK 17.06.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-06_3a9a1b3513662e03fdb04c14631705cd5890f34a,card,2026-06-18,-1977.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 1977,00 CZK 17.06.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-06_e52d25bb868df1131b744aa5172064425af64eec,card,2026-06-18,-996.81,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 996,81 CZK 17.06.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-06_2c39d19c02fd22b054496b411dd1f2fb61131e91,card,2026-06-19,-1893.29,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1893,29 CZK 18.06.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-06_4c7784c10ade8fcb6df87d8aca26ea58a191d161,card,2026-06-20,-721.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 721,00 CZK 20.06.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-06_ef42ff341b5fe62be33cfbe7918683032e8a91e9,card,2026-06-20,-1017.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1017,00 CZK 18.06.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-06_273141b028b1699cab72d5aba0121c80025231de,card,2026-06-21,-791.63,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 791,63 CZK 20.06.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-06_eacb707ceebefbd78d321610ef2dfd406730b5a6,card,2026-06-22,-931.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 931,00 CZK 21.06.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-06_1c8074137b3b55a9d0fb1d847d557f52eb30c5ea,card,2026-06-24,21664.14,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 21664,14"
+transhist-v-2026-06_32c4e2ceab1016892486c87feeb78d240538b98f,personal,2026-06-24,-21664.14,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-06_594ae0d69cc7f6d7e21069d4a1aaaca6042ec97b,card,2026-06-25,-1494.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1494,00 CZK 25.06.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-06_4c5bb59d87f28bbe2117cce9fecefae7e157c8a1,card,2026-06-26,-154.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 154,00 CZK 24.06.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-06_959e880b8115d240bc6b4d7991bc3c445db39c45,card,2026-06-26,-591.58,expense,Oblečení a obuv,,Čerpání úvěru platební kartou,,"Částka: 591,58 CZK 25.06.2026, Místo: MODY SVĚTLÁ BRNO"
+transhist-v-2026-06_bc9ec221f9b2fdfa4f47547167bf8814ace4e472,personal,2026-06-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-06_d1eecee78680cbb70a3d66247acd63f0e5d4a0e5,card,2026-06-27,-820.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 820,00 CZK 26.06.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-06_5c66e0587c3dea7602d2f51fac837dce2341732f,card,2026-06-28,-368.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 368,00 CZK 28.06.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-06_9cd3de946ff9511401bcc1616b95ba117521cb4c,savings,2026-06-30,1171.92,income,,,Zúčtování kladných úroků,,"Celková částka: 1347,71, Jistina: 1171,92, Daň z úroků: 175,79"
+transhist-v-2026-07_22c7b64fcd69f31ec196edc2eb8b32b6fd59252b,personal,2026-07-01,-11848.25,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-07_3bd60ee99692e8f9dbee4e6dd04d40fe13d6367d,savings,2026-07-01,11848.25,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-07_b30b8f875bc9fe094a7f71ae172bff566146f528,card,2026-07-01,-290.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 290,00 CZK 30.06.2026, Místo: KINO PONTE BRNO"
+transhist-v-2026-07_80d270ad15d371db4d2db781d984952df097a2c3,personal,2026-07-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-07_4e70e9ee00b0cac6b012152f499f555ba4f1cb02,card,2026-07-04,-503.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 503,00 CZK 04.07.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-07_59a688bc8534a121158f8240f6ef7fb669ec9045,card,2026-07-05,-3931.00,expense,Dovolená,,Čerpání úvěru platební kartou,,"Částka: 3931,00 CZK 05.07.2026, Místo: RYANAIR"
+transhist-v-2026-07_5f7df0fef811ad09ccc236c0f23e14d6741ed3d0,card,2026-07-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 03.07.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-07_7307405a4b34e5d1e2c928d0c6ba6249cfa9111d,card,2026-07-05,-2378.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 2378,00 CZK 04.07.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-07_e9a387e6aceb5161a266c4daa7f52163d288d7a3,card,2026-07-05,-13172.00,expense,Dovolená,,Čerpání úvěru platební kartou,,"Částka: 13172,00 CZK 05.07.2026, Místo: BOOKING.COM"
+transhist-v-2026-07_e197fc54db3cbfc129ebd33afb727070abe3fd58,card,2026-07-07,-549.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 549,00 CZK 07.07.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-07_f48d8dba6669650c81c2b6db8c81feccd83872e4,personal,2026-07-07,-1918.36,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-07_6c07bc0c84bbbf9308ba15efb8f0ebc5158fbe7d,personal,2026-07-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-07_05670dcf5b0dda694a243e68b9a163c4c295f41f,card,2026-07-10,-834.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 834,00 CZK 08.07.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-07_66d6b4420f6973ec437319497c5bd5c4bf6b3d23,card,2026-07-10,-1896.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1896,00 CZK 10.07.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-07_ae538c457e3102475a968289e9fb67b54fd56719,card,2026-07-10,-369.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 369,00 CZK 08.07.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-07_137af785f4fbac386959299e5f7f65c734e09521,card,2026-07-11,-378.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 378,00 CZK 10.07.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-07_49c85f7b64a5114b03d31497df607fa3ea10c7e7,card,2026-07-11,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 10.07.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-07_78dd482bb1fa88659d094e86fc20f73ef90d2548,personal,2026-07-11,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-07_f40656bb0686dba03ece3addd06dcb0a412bbdc2,personal,2026-07-11,-465.65,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-07_95f9ead37cf077b226ebb0b434f783de2e9d2a1c,card,2026-07-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 12.07.2026, Místo: GOOGLE ONE"
+transhist-v-2026-07_774a88b294ae363c3e6de95aca304fd4ab4e6ba0,card,2026-07-15,-1252.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1252,00 CZK 15.07.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-07_ec2930e8fcdfa486628467fa50a195a4339f1856,card,2026-07-15,-673.17,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 673,17 CZK 14.07.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-07_38cd027c5458e734d48e75edfd1c785283c9a2f3,personal,2026-07-16,-2246.67,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-07_9de833d8dc3fd969afef0af402bdddd8a19d5308,card,2026-07-16,-635.58,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 635,58 CZK 15.07.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-07_f62bad456a5063874e0009e9ea351f9efd983555,personal,2026-07-16,-1337.44,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-07_054c297a503be73eab218ee5c5400dee81503a61,personal,2026-07-18,-1315.15,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-07_39a5e1823e58079f0537b2d7db73f83b63013ae6,card,2026-07-19,-1498.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1498,00 CZK 18.07.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-07_9f453bb3a6741db78ebada5c11c794cfe0b4b0d5,card,2026-07-20,-1764.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1764,00 CZK 19.07.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-07_c8e8d1772effa0c0cbb5dbea409ca8eac7ba8cf8,card,2026-07-20,-781.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 781,00 CZK 19.07.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-07_cfea8ed30e9ac6ff95af09f8923662b40cb0f5d9,card,2026-07-22,-457.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 457,00 CZK 20.07.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-07_f72c0219732b24e228ea928be64539452bd1c07f,card,2026-07-22,-320.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 320,00 CZK 20.07.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-07_96a16e01b136b3e63e9e0b40ce3e33538f13def4,personal,2026-07-24,-28360.06,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-07_c32634a387d6c8adc6a87fd57764034108d56cc9,card,2026-07-24,28360.06,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 28360,06"
+transhist-v-2026-07_06f888fec66025a22fca3b1422ade2bbe4702d79,card,2026-07-25,-238.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 238,00 CZK 25.07.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-07_6539a011868e372b55718466833b8aa928307a54,card,2026-07-25,-973.82,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 973,82 CZK 25.07.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-07_c9886a5bdb0edb88afe59ceb02d13835edf9252f,card,2026-07-25,-200.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 200,00 CZK 25.07.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-07_1eadbcd89e72ecb7570d8a7e95c9aa75b0f11b7d,card,2026-07-26,-534.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 534,00 CZK 25.07.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-07_2cededf50aa44ef2340ef37c0a4d90e8eb32f27e,card,2026-07-26,-826.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 826,00 CZK 26.07.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-07_3052d9784958be379a52728d779929a27a20f47b,personal,2026-07-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-07_3525428e2489a8176c1e62a531e5889ca055f074,card,2026-07-30,-2067.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 2067,00 CZK 28.07.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-07_440b91f9a27b3db51892264ff44ca4d45e23926b,card,2026-07-31,-1000.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1000,00 CZK 31.07.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-07_4e9b41eea1c395ad1ffa1d8fd0422aca8abe71f4,card,2026-07-31,-736.58,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 736,58 CZK 31.07.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-07_c509f8118d20ed970877b76fce74fbdbb6481112,savings,2026-07-31,1065.30,income,,,Zúčtování kladných úroků,,"Celková částka: 1225,09, Jistina: 1065,30, Daň z úroků: 159,79"
+transhist-v-2026-08_6297b6594fb93ac2fb1e110397f07459900697da,card,2026-08-01,-443.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 443,00 CZK 30.07.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-08_9a6ee6d278b0238952b55fc6219efd31f4b1c23f,card,2026-08-01,-805.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 805,00 CZK 30.07.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-08_9e1f4dd9fb35fbd9716036d9f8896309291fb669,personal,2026-08-01,-10536.94,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-08_e0ecd080aaa16ad679f4e026d98738591d2fc19f,card,2026-08-01,-796.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 796,00 CZK 01.08.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-08_e33756d39beb2d04d722bec49835025cfb9d79d0,savings,2026-08-01,10536.94,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-08_6b50b6951e5ab522614a60efab28e66223c463d9,personal,2026-08-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-08_9adde1db8eed2db235b132b26cb2914e20da5727,card,2026-08-03,-692.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 692,00 CZK 03.08.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-08_78ad234b9d7f50bec39b7f5cb2c191e8e2386f6c,card,2026-08-04,-1485.77,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1485,77 CZK 04.08.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-08_bccb2546d8e2ca263a6833667d7254811cbf54ef,card,2026-08-04,-892.65,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 892,65 CZK 03.08.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-08_0ce4fb5f284ac68e8582a9f2cae5f2249e8a8dad,card,2026-08-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 03.08.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-08_e2de5b73688750e24b5dc1ac4b5023f0d2fc03fe,personal,2026-08-05,-1384.70,expense,Převody na osoby,MARKÉTA KREJČÍ,Odchozí úhrada okamžitá,,
+transhist-v-2026-08_9a567471b2ecb70f9314675f706b6db9f0a7036d,card,2026-08-06,-549.59,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 549,59 CZK 06.08.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-08_1bd6399ccea6ca4170c9b1716ea415e1f3c0ab9a,personal,2026-08-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-08_27db5e4de8b024b29b1eb55e905c47c6ad441800,card,2026-08-09,-1220.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1220,00 CZK 08.08.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-08_3bf9e45f5ee34671cd2c1c9a488f40ba28e4373b,card,2026-08-10,-260.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 260,00 CZK 10.08.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-08_b2361f007974fa9f6d87a57b34c856973c509642,card,2026-08-10,-599.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 599,00 CZK 08.08.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-08_9ef37a0c64857c10de712adfd1feb3ce71e957db,card,2026-08-11,-354.37,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 354,37 CZK 10.08.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-08_060baa25cfb5ef3f6f1cadeb081b3dcc57271533,card,2026-08-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 10.08.2026, Místo: GOOGLE ONE"
+transhist-v-2026-08_413c36f714321196e6e97bc848cff1ddbc4ecab4,card,2026-08-12,-1391.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1391,00 CZK 12.08.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-08_22366f67d02de5686f8c2a10a376dea7683ed302,personal,2026-08-14,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-08_73049fb66c26433325f32024b597f73907735a96,card,2026-08-14,-585.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 585,00 CZK 13.08.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-08_8c2e4fbd84ad4532923656e0b5b21e2c03877e81,card,2026-08-14,-635.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 635,00 CZK 12.08.2026, Místo: ESCAPE ROOM BRNO"
+transhist-v-2026-08_e04c24a747149b3296fb07a312e2d8a6d4e5c5c6,card,2026-08-14,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 13.08.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-08_76c7d5e76ce8c130524a7ad44907707abc019157,personal,2026-08-15,-942.84,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-08_e1ee20847539010f37fc4838d43a27a6a3149db6,card,2026-08-15,-628.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 628,00 CZK 14.08.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-08_3471d877d9a701cea81b03e7d3ba0a9e5b950985,card,2026-08-16,-800.29,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 800,29 CZK 14.08.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-08_a60ce09135ee6fe550d2eed3dd67d3169c432b88,personal,2026-08-16,-437.00,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-08_dc14959d48ddd9f4be95531c44552919fad69934,card,2026-08-16,-222.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 222,00 CZK 16.08.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-08_67268a00dff1c96256088f8ccf493a54ede9be2f,card,2026-08-17,-2308.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 2308,00 CZK 17.08.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-08_741e27a66171782d6c75b0e139e0c0975fc62267,card,2026-08-17,-512.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 512,00 CZK 17.08.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-08_2cd464d41f2f665ad2af7f57aa63299b3ecb1e39,personal,2026-08-18,-1769.06,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-08_f9ea34e90f23d681bf6315d6ff83076cf0912703,card,2026-08-18,-500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 500,00 CZK 17.08.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-08_348d1db97e6a780c0239d781e0e82576f50c7ce2,card,2026-08-21,-888.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 888,00 CZK 19.08.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-08_510b2ce9ce8914dbb95d770243df014a95cb06b5,card,2026-08-22,-445.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 445,00 CZK 21.08.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-08_0fbd1b9372ef874caffaeb2653e0b597661ef52f,card,2026-08-23,-584.74,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 584,74 CZK 23.08.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-08_3c77fb39c84d54b91f1ca013eb51ce1a859c25f7,personal,2026-08-24,-39254.15,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-08_c4a9fb8a4da61d42e5a8071eea6fa546a1926a08,card,2026-08-24,39254.15,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 39254,15"
+transhist-v-2026-08_e1746fc1286a0432d6535850e971e479b3f44cd8,card,2026-08-26,-890.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 890,00 CZK 26.08.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-08_c292cde34ae6e5c69a50b2a5818b5799733a02dd,personal,2026-08-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-08_3830bf5fc0fc9fcc9119ca51aabcb063adf92d40,card,2026-08-30,-618.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 618,00 CZK 28.08.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-08_51ec41c5f3c15188f835842723ffce997bc1aa47,card,2026-08-31,-664.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 664,00 CZK 31.08.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-08_a9bd958dfa199d7e760600b36c7e0e394c2c026a,savings,2026-08-31,999.54,income,,,Zúčtování kladných úroků,,"Celková částka: 1149,47, Jistina: 999,54, Daň z úroků: 149,93"
+transhist-v-2026-09_0480d29647da0804f771e72443de32a8ab367ef3,card,2026-09-01,-766.17,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 766,17 CZK 30.08.2026, Místo: RUNNA STORE BRNO"
+transhist-v-2026-09_42592f104851a4d013a2fc702a3b6f48604d018c,savings,2026-09-01,10643.93,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-09_6d4ccbd5d98652aedb0d5d431081d97281e5acb6,card,2026-09-01,-955.21,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 955,21 CZK 30.08.2026, Místo: ESCAPE ROOM BRNO"
+transhist-v-2026-09_c42e1e0e2fc0467d0199884afa93b5d2de0d659f,card,2026-09-01,-217.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 217,00 CZK 30.08.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-09_cf23718596dfea1048ccde6bba8f2a8bea3fea5d,card,2026-09-01,-771.04,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 771,04 CZK 31.08.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-09_dbfaaae45c54500176990dc0420ba1e042b1f14f,personal,2026-09-01,-10643.93,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-09_5635552eaed3eeadbfca2502d67fac671743ef15,card,2026-09-02,-566.51,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 566,51 CZK 31.08.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-09_4f6d279d015b62c44dbb41eec12334a0e13df327,card,2026-09-03,-678.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 678,00 CZK 01.09.2026, Místo: BILLY MARKET BRNO"
+transhist-v-2026-09_7927e5f7fb88da6808677716a81745bfc20714ae,card,2026-09-03,-1711.11,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 1711,11 CZK 02.09.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-09_80bad422612bc0fe909fb8553ca649b33e71bcea,personal,2026-09-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-09_3a24e94f1baf5d4c2334be6152cc96ef4db9eca3,card,2026-09-04,-574.70,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 574,70 CZK 02.09.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-09_4df0b94ef6ebb58375317aea70441af68eb38629,card,2026-09-04,-608.00,expense,Oblečení a obuv,,Čerpání úvěru platební kartou,,"Částka: 608,00 CZK 04.09.2026, Místo: MODY SVĚTLÁ BRNO"
+transhist-v-2026-09_e3658b64480a283dd3c8206b13b2222a2b7e82f4,card,2026-09-04,-947.71,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 947,71 CZK 02.09.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-09_2f58e09283bc257c2d5ddba6a611d65be9961533,card,2026-09-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 04.09.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-09_f4ed551d070f0af17dbd5e9cad92386c3eb1c1fe,card,2026-09-07,-1635.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1635,00 CZK 06.09.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-09_7123a86074f3dcf26068c237849bd2ea0d55c6ec,personal,2026-09-08,-2370.48,expense,Převody na osoby,MARKÉTA KREJČÍ,Odchozí úhrada okamžitá,,
+transhist-v-2026-09_aa2188323338c611e0e1face7a4bff44295fdf84,personal,2026-09-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-09_8d263e973be57f34b2bb8efe0e49aebe05b4f003,card,2026-09-09,-640.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 640,00 CZK 07.09.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-09_8caac667fc75fe33f61cbcef216edc8cd3904fcb,personal,2026-09-10,-800.84,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-09_91aa2bb04a7df0e8fb45b83dba8072f49d38a0bf,card,2026-09-10,-649.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 649,00 CZK 08.09.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-09_b5734225d68f29ee8037cc208358fa7c93e3259c,personal,2026-09-10,-445.19,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-09_c2c52dfb154faa32eb50ce863643bf205a327322,card,2026-09-10,-1298.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1298,00 CZK 09.09.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-09_4b7576f4e81a1b9d1aaa0b3e210ed9e475a24a5c,card,2026-09-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 12.09.2026, Místo: GOOGLE ONE"
+transhist-v-2026-09_7b135133107104f58fb9495acbfcccc5671225b1,card,2026-09-13,-180.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 180,00 CZK 12.09.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-09_e82f98e3e737dde86e32ef4c0ea979d11e71d84f,personal,2026-09-13,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-09_a857e3c4f04ca6203d9ba04ac829857a16a9e2e5,card,2026-09-14,-4173.00,expense,Dovolená,,Čerpání úvěru platební kartou,,"Částka: 4173,00 CZK 14.09.2026, Místo: AIRBNB * KJ83ND2PLQ, PORTO"
+transhist-v-2026-09_452dec4b28e189b832f65f806b6f00fe093222bf,card,2026-09-15,-897.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 897,00 CZK 13.09.2026, Místo: ESCAPE ROOM BRNO"
+transhist-v-2026-09_9a788ae3485f060fee62a20c2cc6e5a259b37774,personal,2026-09-16,-3647.75,expense,Převody na osoby,LUCIE BENEŠOVÁ,Odchozí úhrada okamžitá,,
+transhist-v-2026-09_c8b3feb260168e91b3a9c466b155bb4532ee79f2,card,2026-09-18,-594.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 594,00 CZK 16.09.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-09_36d9f157890bd5237a6a81c7c556b6bbc25c1c8a,card,2026-09-19,-1352.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1352,00 CZK 19.09.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-09_c0c829c65fb4ba9b6e4091c7d8b54cbc1ce81895,personal,2026-09-20,-1199.73,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-09_6569e3d9ae9617723c3dd2d8751d6b18bb83a904,card,2026-09-24,20766.41,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 20766,41"
+transhist-v-2026-09_a16034914c9281905bbfc5227fb2b37adb264529,personal,2026-09-24,-20766.41,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-09_c29cb5d155e057ec6f4c99c5b34012c44d2f478a,card,2026-09-25,-1669.90,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1669,90 CZK 23.09.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-09_8cf80fc0b880b3f163f4234a933dcbb1f86269cc,card,2026-09-26,-653.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 653,00 CZK 24.09.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-09_feaf7927026de5cab354a69fadec840fd8ba30f5,personal,2026-09-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-09_3a5210c6e275dde7c6fcaa26ad6585351da67a74,card,2026-09-30,-834.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 834,00 CZK 28.09.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-09_73dff10e53cb42e351b5d5ddc8ed5c5a2ef492cf,savings,2026-09-30,963.43,income,,,Zúčtování kladných úroků,,"Celková částka: 1107,94, Jistina: 963,43, Daň z úroků: 144,51"
+transhist-v-2026-10_03dcbf244f640c4e967b33e8e896e125db21f576,savings,2026-10-01,10331.25,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-10_3c664c3e3c8940d6cb94445f2e4697d326a5e066,card,2026-10-01,-445.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 445,00 CZK 30.09.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-10_d2df521062e8f5d7f0483db8b39de5298790ef90,personal,2026-10-01,-10331.25,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-10_edef524f60fb891208d4f387a576428c2523dac7,card,2026-10-01,-1000.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1000,00 CZK 30.09.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-10_b2fe5fa7823ca0a48a0e2a64b212a0b1c71f0b54,card,2026-10-02,-762.58,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 762,58 CZK 02.10.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-10_04cfe31ac61a09613554bd1158aa591389a50ad3,personal,2026-10-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-10_64876d8056de2540aa55730f02d93a7df27eb07e,card,2026-10-03,-440.66,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 440,66 CZK 03.10.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-10_6523ded3f7bad0d80f853c11d8b7403318136bd8,card,2026-10-03,-618.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 618,00 CZK 01.10.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-10_6bbf5bf24ebe5ef39032bad9765ae96b74a6b22b,card,2026-10-03,-483.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 483,00 CZK 03.10.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-10_b55fba3371c0fa7702bcabe27274476c20d46d20,card,2026-10-03,-729.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 729,00 CZK 01.10.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-10_166450c5b30035c3782a14f80d5987eeea43404e,card,2026-10-04,-543.48,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 543,48 CZK 03.10.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-10_334daede0c91d76c75bf53493acd5a71d5e92b78,card,2026-10-04,-535.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 535,00 CZK 02.10.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-10_b878876bb3e979f65e9d306ab5f201f405027ca5,card,2026-10-04,-704.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 704,00 CZK 02.10.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-10_cc108242565267abec71095b522d8cb6fe0ad3b4,card,2026-10-04,-247.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 247,00 CZK 03.10.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-10_d7d53772af0466b196a52603835d7ecfeb86ed82,card,2026-10-04,-359.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 359,00 CZK 03.10.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-10_61489eef3401bfb061cec1c6cffcbd3dcb09c137,card,2026-10-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 05.10.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-10_edf95da10132c24b80e7f31f53ebc35ed50094a8,card,2026-10-05,-751.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 751,00 CZK 05.10.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-10_8fdcf599d927717de2093bb4710716770edca2cb,personal,2026-10-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-10_94ce0761e886876a242124e47375723835294bc6,personal,2026-10-08,-4182.58,expense,Převody na osoby,LUCIE BENEŠOVÁ,Odchozí úhrada okamžitá,,
+transhist-v-2026-10_5c9df4d97bb032a79dd3571ab0f1d2930e181f87,card,2026-10-11,-567.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 567,00 CZK 09.10.2026, Místo: FARMACIE U NÁDRAŽÍ"
+transhist-v-2026-10_7ef32a09bae494df7d5bea59f186ada164016953,card,2026-10-11,-460.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 460,00 CZK 09.10.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-10_f0f223a422d245166aa1b11e265f415c9b2cf899,personal,2026-10-11,-2380.00,expense,Neznámí příjemci,,Odchozí úhrada okamžitá,,
+transhist-v-2026-10_fc324913dc3dce6a7e3bd89763c85e58a470f027,card,2026-10-11,-1366.00,expense,Oblečení a obuv,,Čerpání úvěru platební kartou,,"Částka: 1366,00 CZK 11.10.2026, Místo: OXYGEN BRNO"
+transhist-v-2026-10_111efba9a73bf64bcc467e489d5160bee20ff962,card,2026-10-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 11.10.2026, Místo: GOOGLE ONE"
+transhist-v-2026-10_99ad6a76080143ecc524827c1d889490aa6109c1,personal,2026-10-13,-2406.42,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-10_1d823979633378bcae2db686b66af6963b82766c,personal,2026-10-14,-415.71,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-10_21956af992ae3a9e7ecb335cd7a5d4fcad93c079,personal,2026-10-14,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-10_8cb3762ab8c866894b91e9cc8efffaad93a5c260,personal,2026-10-14,-1319.60,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-10_ce86770a94b10c0b40c673a8967b4c2acd6a6003,card,2026-10-15,-313.66,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 313,66 CZK 14.10.2026, Místo: KINO PONTE BRNO"
+transhist-v-2026-10_5a126911be20b1d457a2b30e5d54171feebdce15,card,2026-10-16,-486.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 486,00 CZK 14.10.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-10_42a8b3d77c756bbba9763a3f6a1040050df6ac9c,card,2026-10-19,-1046.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1046,00 CZK 19.10.2026, Místo: HELIOS.CZ BRNO"
+transhist-v-2026-10_b9200595d5683f39375e7851269985f51c1dcdf1,personal,2026-10-19,-1736.72,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-10_a81e1a883555ca7bf2218c5037b9326506f82ede,card,2026-10-23,-514.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 514,00 CZK 23.10.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-10_0c4b309081b3c08f586b2aa3aa6877d1bd73c426,personal,2026-10-24,-22868.35,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-10_87968985acae467ee7e5abeb482d89e3c1d85844,card,2026-10-24,22868.35,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 22868,35"
+transhist-v-2026-10_e3574fe1cb768692dd1aa8d00e67bd30334f3024,card,2026-10-24,-1500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1500,00 CZK 24.10.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-10_c72632c5e5d4d04120b56152c7ebc04109ea0742,card,2026-10-26,-1508.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1508,00 CZK 26.10.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-10_2deeef26f2f247ca63594da486778dc571cf74ab,personal,2026-10-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-10_44076723008872207b74670ac510cd0140c2eb53,card,2026-10-28,-199.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 199,00 CZK 28.10.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-10_9539c588cc2f7b564224d6fcd335aa5a9755b7f6,card,2026-10-28,-856.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 856,00 CZK 26.10.2026, Místo: ESCAPE ROOM BRNO"
+transhist-v-2026-10_0d62981086e6205b2cd09bbd7f9cb04c4cc7afff,card,2026-10-29,-577.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 577,00 CZK 29.10.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-10_46ab83f8652bebbfcf1bbee1ce450b503ed8ee6c,card,2026-10-29,-316.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 316,00 CZK 27.10.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-10_ce868346f495398ed4c07a5c16c962c199b194f1,card,2026-10-29,-798.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 798,00 CZK 27.10.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-10_5d37c4146fa3298a1ce3afe5b456d107456cc1e3,card,2026-10-30,-629.55,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 629,55 CZK 30.10.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-10_8073165402e08f5e60116f0ddbba8f02784e101c,card,2026-10-30,-875.05,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 875,05 CZK 30.10.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-10_15a2a4f550cbffb542ce3107030b86658867344d,savings,2026-10-31,1146.57,income,,,Zúčtování kladných úroků,,"Celková částka: 1318,56, Jistina: 1146,57, Daň z úroků: 171,99"
+transhist-v-2026-10_6cf6900e4756ba80a03a22611b1daf7b9df60482,card,2026-10-31,-519.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 519,00 CZK 29.10.2026, Místo: MASO A UZENINY SVĚTLÁ"
+transhist-v-2026-11_1ff58122e0fae7ec2937d0009257c2aad4f7a048,personal,2026-11-01,-10361.59,own_transfer,,Petr Svoboda,Bezhotovostní převod EB,Na spořicí,
+transhist-v-2026-11_23e6e5a836fbdbb37eead07945bd437ff08bca0b,card,2026-11-01,-604.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 604,00 CZK 31.10.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-11_3831baa5e976a0c663b389bb1cccc0a911034c63,card,2026-11-01,-622.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 622,00 CZK 31.10.2026, Místo: BISTRO POD VĚŽÍ, BRNO"
+transhist-v-2026-11_517f756006587eab0dcb8514fbeb3b76c8fd4f24,savings,2026-11-01,10361.59,own_transfer,,Petr Svoboda,Příchozí úhrada okamžitá,,
+transhist-v-2026-11_8ed2dfbb125ebd1ad573cadbdfbab2a79c074019,card,2026-11-01,-931.75,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 931,75 CZK 30.10.2026, Místo: SUSHI BAR KIKU, BRNO"
+transhist-v-2026-11_3a2bd49683d42b7743bb0859034da154cb6306ed,card,2026-11-02,-1459.00,expense,Oblečení a obuv,,Čerpání úvěru platební kartou,,"Částka: 1459,00 CZK 01.11.2026, Místo: OXYGEN BRNO"
+transhist-v-2026-11_5d165030ea2aba7f3291d1a14c74b54e6cca38fa,personal,2026-11-03,-18500.00,expense,Hypotéka,"MBANK, A.S.",Trvalý příkaz elektronicky 214,,
+transhist-v-2026-11_ce957d7fdb33bbcb509036d5921c2c9feade3bcd,card,2026-11-03,-1283.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 1283,00 CZK 03.11.2026, Místo: SPORTISIMO BRNO"
+transhist-v-2026-11_318d64eae6c064028807d3a046b5465c313877d5,card,2026-11-04,-735.00,expense,Volný čas a zábava,,Čerpání úvěru platební kartou,,"Částka: 735,00 CZK 02.11.2026, Místo: DIVADLO HUSTÍRAL BRNO"
+transhist-v-2026-11_b753bb0586ea0dabcfb8ace24b57b3563e1f73c9,card,2026-11-04,-1912.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1912,00 CZK 04.11.2026, Místo: KOZÍNA BRNO"
+transhist-v-2026-11_d4cff692bafb3d02d2666810ee69c3ca3a603324,card,2026-11-04,-1093.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1093,00 CZK 02.11.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-11_4a69a1f3a4daed6e76e0446d951cb2249a4508b9,card,2026-11-05,-787.83,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 787,83 CZK 03.11.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-11_b621fc75b43de85a1c343308628e27ca380092a5,card,2026-11-05,-349.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 349,00 CZK 05.11.2026, Místo: NETFLIX.COM,LLC"
+transhist-v-2026-11_2d726ded11ba45177360c078f6d8488073c91c62,personal,2026-11-08,-1400.00,expense,Pojištění,GENERALI CZECH REPUBLIC,Trvalý příkaz elektronicky 215,,
+transhist-v-2026-11_448daeb8c6e066e2b04805ebb0354cbeabeb9021,card,2026-11-08,-1451.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 1451,00 CZK 06.11.2026, Místo: STOMATOLOGIE SVĚTLÁ BRNO"
+transhist-v-2026-11_663cec42825780ac54d4882c1c24872f7d9d3e73,card,2026-11-08,-144.97,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 144,97 CZK 08.11.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-11_a9d077c896c7ee42e7652cf1894d55d6e1369f14,card,2026-11-08,-514.73,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 514,73 CZK 06.11.2026, Místo: PIZZERIE ROMA, BRNO"
+transhist-v-2026-11_9363fbff5c0f98949d24d3a4ed4189b590ca651b,card,2026-11-09,-521.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 521,00 CZK 08.11.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-11_384aff9e899e42226ad127cc971965670f692fec,card,2026-11-10,-230.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 230,00 CZK 09.11.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-11_ef380de6a45b8ad52cee19226a3eade22dacd9b5,card,2026-11-10,-153.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 153,00 CZK 08.11.2026, Místo: PARKOVÁNÍ BRNO CENTRUM S.R.O."
+transhist-v-2026-11_c701480061f475a68f8c83f5b76a35239e9c20e7,personal,2026-11-12,-866.08,expense,Provoz domácnosti,BRNOSKY PLYN S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-11_f82c879faaf40ebd958ebb490237061c3664bc75,card,2026-11-12,-149.00,expense,Předplatné a software,,Čerpání úvěru platební kartou,,"Částka: 149,00 CZK 11.11.2026, Místo: GOOGLE ONE"
+transhist-v-2026-11_0dcda9b0ccb62e91524ee295832d9789c78ec755,personal,2026-11-13,-384.25,expense,Provoz domácnosti,BRNO VODA S.R.O.,Odchozí úhrada okamžitá,,
+transhist-v-2026-11_1019d284aa0696cba08af6460e412cfc37c1ce96,personal,2026-11-13,-690.00,expense,Provoz domácnosti,T-COM CZECH REPUBLIC,Odchozí úhrada okamžitá,,
+transhist-v-2026-11_8c6ecb644cbffdcbb3883077ce6cc3e010e75770,card,2026-11-13,-1201.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1201,00 CZK 13.11.2026, Místo: CEZ BRNO-JIH"
+transhist-v-2026-11_176883bc9086cf7cab9d617000ed0acff1e0959e,card,2026-11-14,-1426.00,expense,Tankování,,Čerpání úvěru platební kartou,,"Částka: 1426,00 CZK 14.11.2026, Místo: MOL BRNO-ČERNÁ POLÍ"
+transhist-v-2026-11_d5c4e4f87f68698cab1f0de9fa32c34ff42ad632,card,2026-11-15,-468.00,expense,Zdraví,,Čerpání úvěru platební kartou,,"Částka: 468,00 CZK 14.11.2026, Místo: LABORATOŘ BRNO"
+transhist-v-2026-11_2f5963f3a20ae8a58ff86579e3db9d501545bcb7,personal,2026-11-16,-3449.00,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-11_3fadbc999aab1df653a73e7c5886f1162492dd11,card,2026-11-17,-356.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 356,00 CZK 15.11.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-11_048bad4cee791c0cf98e25156c59f231ac8f5efe,personal,2026-11-20,-1852.81,expense,Provoz domácnosti,"ČEZ DISTRIBUCE, A.S.",Odchozí úhrada okamžitá,,
+transhist-v-2026-11_b54f9555e2ec68c2a813a741b051b1c50d946ff0,card,2026-11-21,-327.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 327,00 CZK 19.11.2026, Místo: RAKOŠNA U DVOŘÁKA"
+transhist-v-2026-11_aada4ed2ec2d4f8ecec686c043e2fef1081906ca,card,2026-11-22,-1500.00,expense,Hotovost,,Čerpání úvěru platební kartou,,"Částka: 1500,00 CZK 20.11.2026, Místo: Bankomat ČSOB, Brno"
+transhist-v-2026-11_4518c6758935338f560b38e7f9fd73fe0ee2954f,card,2026-11-23,-489.00,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 489,00 CZK 22.11.2026, Místo: PIVNICE U MEDVĚDA, BRNO"
+transhist-v-2026-11_0430e4727f9be270b92f7c286139552406f01c8f,personal,2026-11-24,-20645.98,own_transfer,,SVOBODA PETR,Splátka kreditní karty,,
+transhist-v-2026-11_c464add798c0ed0b14dc74e5820cb654fd41f6de,card,2026-11-24,20645.98,own_transfer,,SVOBODA PETR,Splátka úvěru,,"Jistina: 20645,98"
+transhist-v-2026-11_f93b510bba4e0d429ecd7abde0759eca3dafc9a4,personal,2026-11-24,-3762.64,expense,Převody na osoby,NOVÁK JANA,Odchozí úhrada okamžitá,,
+transhist-v-2026-11_9e12f4f10cc1b9ac26b209ee9c9e8bfb74941185,card,2026-11-25,-516.00,expense,Sport a výbava,,Čerpání úvěru platební kartou,,"Částka: 516,00 CZK 23.11.2026, Místo: VENKOVNÍ FIT BRNO"
+transhist-v-2026-11_7d6071121f29145bbe0d80cd1b88fc78250e7368,card,2026-11-27,-1598.00,expense,Potraviny,,Čerpání úvěru platební kartou,,"Částka: 1598,00 CZK 26.11.2026, Místo: LIDL BRNO-ZAHRADNÍ MĚSTO"
+transhist-v-2026-11_8e0280982a77c56ac7ca4d846e6b88a597a5e403,personal,2026-11-27,58000.00,income,,TECHNOSYS BRNO S.R.O.,Příchozí úhrada okamžitá,,
+transhist-v-2026-11_aee7f00572e100aaca18f7d3fa12953177b61d82,card,2026-11-27,-343.72,expense,Restaurace,,Čerpání úvěru platební kartou,,"Částka: 343,72 CZK 26.11.2026, Místo: KAVÁRNA U ZVONU, BRNO"
+transhist-v-2026-11_fd1795d3298d7f886179f10109bdf83f551cf532,card,2026-11-27,-656.00,expense,Nákupy a služby,,Čerpání úvěru platební kartou,,"Částka: 656,00 CZK 26.11.2026, Místo: KNIHCUCHNA SVĚTLÁ"
+transhist-v-2026-11_17e7ad67c5940ff6aff626d65637343caa0c1a67,savings,2026-11-30,1031.31,income,,,Zúčtování kladných úroků,,"Celková částka: 1186,01, Jistina: 1031,31, Daň z úroků: 154,70"

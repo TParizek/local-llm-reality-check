@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" width="760" height="396" role="img" aria-label="Speed drops as the context grows">
+<style>
+.bg{fill:#fff;stroke:#0b0b0b1a}
+.t1{fill:#191919}.t2{fill:#666}
+.grid{stroke:#e7e7e7}.base{stroke:#c2c2c2}
+.cloud{fill:#257de0}.local{fill:#f47230}.est{fill:#00b894}
+.cloud.approx{stroke:#257de0}.local.approx{stroke:#f47230}.est.approx{stroke:#00b894}
+.approx{fill-opacity:.22;stroke-width:1.5;stroke-dasharray:5 4}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919;stroke:#ffffff1a}
+.t1{fill:#efefef}.t2{fill:#9c9c9c}
+.grid{stroke:#303030}.base{stroke:#474747}
+.cloud{fill:#338ced}.local{fill:#e76624}.est{fill:#00a888}
+.cloud.approx{stroke:#338ced}.local.approx{stroke:#e76624}.est.approx{stroke:#00a888}
+}
+</style>
+<rect class="bg" x=".5" y=".5" width="759" height="395" rx="10"/>
+<text class="t1" x="24" y="36" font-size="18" font-weight="600">Speed drops as the context grows</text>
+<text class="t2" x="24" y="58" font-size="13.5">ThinkingCap Qwen3.8-27B on the same MacBook. 372 agent steps across 15 sessions.</text>
+<line class="base" x1="274.0" x2="274.0" y1="76" y2="292"/>
+<text class="t2" x="274.0" y="311" font-size="12" text-anchor="middle">0</text>
+<line class="grid" x1="350.0" x2="350.0" y1="76" y2="292"/>
+<text class="t2" x="350.0" y="311" font-size="12" text-anchor="middle">5</text>
+<line class="grid" x1="426.0" x2="426.0" y1="76" y2="292"/>
+<text class="t2" x="426.0" y="311" font-size="12" text-anchor="middle">10</text>
+<line class="grid" x1="502.0" x2="502.0" y1="76" y2="292"/>
+<text class="t2" x="502.0" y="311" font-size="12" text-anchor="middle">15</text>
+<line class="grid" x1="578.0" x2="578.0" y1="76" y2="292"/>
+<text class="t2" x="578.0" y="311" font-size="12" text-anchor="middle">20</text>
+<line class="grid" x1="654.0" x2="654.0" y1="76" y2="292"/>
+<text class="t2" x="654.0" y="311" font-size="12" text-anchor="middle">25</text>
+<text class="t2" x="464.0" y="333" font-size="12.5" font-weight="600" text-anchor="middle">Decode speed, tokens per second</text>
+<text class="t1" x="262" y="99.0" font-size="14" font-weight="600" text-anchor="end">under 30K tokens</text>
+<path class="local" d="M274,84.0h301.52000000000004a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-301.52000000000004z"/>
+<text class="t1" x="587.52" y="99.0" font-size="14" font-weight="600">20.1<tspan class="t2" font-size="12.5" font-weight="400"> tok/s</tspan></text>
+<text class="t1" x="262" y="135.0" font-size="14" font-weight="600" text-anchor="end">30K to 50K tokens</text>
+<path class="local" d="M274,120.0h274.16a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-274.16z"/>
+<text class="t1" x="560.1600000000001" y="135.0" font-size="14" font-weight="600">18.3<tspan class="t2" font-size="12.5" font-weight="400"> tok/s</tspan></text>
+<text class="t1" x="262" y="171.0" font-size="14" font-weight="600" text-anchor="end">50K to 70K tokens</text>
+<path class="local" d="M274,156.0h272.64a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-272.64z"/>
+<text class="t1" x="558.64" y="171.0" font-size="14" font-weight="600">18.2<tspan class="t2" font-size="12.5" font-weight="400"> tok/s</tspan></text>
+<text class="t1" x="262" y="207.0" font-size="14" font-weight="600" text-anchor="end">70K to 100K tokens</text>
+<path class="local" d="M274,192.0h217.92a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-217.92z"/>
+<text class="t1" x="503.91999999999996" y="207.0" font-size="14" font-weight="600">14.6<tspan class="t2" font-size="12.5" font-weight="400"> tok/s</tspan></text>
+<text class="t1" x="262" y="243.0" font-size="14" font-weight="600" text-anchor="end">100K to 140K tokens</text>
+<path class="local" d="M274,228.0h190.56a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-190.56z"/>
+<text class="t1" x="476.56" y="243.0" font-size="14" font-weight="600">12.8<tspan class="t2" font-size="12.5" font-weight="400"> tok/s</tspan></text>
+<text class="t1" x="262" y="279.0" font-size="14" font-weight="600" text-anchor="end">140K to 200K tokens</text>
+<path class="local" d="M274,264.0h149.52a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-149.52z"/>
+<text class="t1" x="435.52" y="279.0" font-size="14" font-weight="600">10.1<tspan class="t2" font-size="12.5" font-weight="400"> tok/s</tspan></text>
+<text class="t2" x="24" y="364" font-size="12">Rows are the size of the context at each step. From OpenCode's per-step timing.</text>
+<text class="t2" x="24" y="382" font-size="12">The last row comes from a single long session.</text>
+</svg>

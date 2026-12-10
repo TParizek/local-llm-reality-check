@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Přehled osobních výdajů · leden až listopad 2026</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172e35;
+    --muted: #506568;
+    --accent: #006a59;
+    --line: #dce5e2;
+    --surface: #fff;
+    --paper: #f1f5f2;
+    font: 16px/1.5 system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--paper); }
+  .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+  .hero { background: #102f32; color: #fff; padding: 48px 0 42px; }
+  .period { margin: 0 0 8px; color: #9de0c9; font-size: .79rem; font-weight: 750;
+            letter-spacing: .12em; text-transform: uppercase; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.05; letter-spacing: -.055em; }
+  h2 { font-size: 1.35rem; letter-spacing: -.025em; }
+  .subtitle { margin-top: 12px; color: #d1e4df; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 29px; }
+  .metric { padding: 16px 19px; border: 1px solid #3a5656; border-radius: 12px; background: #1b3c3e; }
+  .metric.primary { color: #102f32; background: #b7ead7; border-color: #b7ead7; }
+  .metric-label { font-size: .83rem; font-weight: 650; }
+  .metric-value { margin-top: 4px; font-size: clamp(1.15rem, 2.45vw, 1.85rem); font-weight: 760;
+                  letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .metric-detail { margin-top: 2px; color: #d1e4df; font-size: .82rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 21px; padding: 15px 0; font-size: .88rem; font-weight: 650; }
+  a { color: var(--accent); text-underline-offset: .23em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid #00755f; outline-offset: 3px; }
+  main { display: grid; gap: 17px; padding-bottom: 36px; }
+  section { min-width: 0; padding: 22px 24px; background: var(--surface);
+            border: 1px solid var(--line); border-radius: 15px; }
+  .section-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
+  .hint { margin-top: 3px; color: var(--muted); font-size: .88rem; }
+  .peak-note { align-self: start; color: #075646; background: #e0f3eb; border-radius: 8px;
+               padding: 5px 10px; font-size: .82rem; font-weight: 700; }
+  .chart-scroll, .table-scroll { overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 710px; height: auto; }
+  svg text { font-family: inherit; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .gridline { stroke: var(--line); fill: none; }
+  .axis { fill: var(--muted); font-size: 13px; }
+  .tick { text-anchor: end; }
+  .bar-label { fill: var(--ink); font-size: 12px; font-weight: 650; }
+  .bar { fill: #65b49f; }
+  .peak, .bar:hover { fill: #006a59; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .86rem;
+          font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  th:first-child { text-align: left; }
+  thead th { color: var(--muted); background: #f2f6f4; font-weight: 700; }
+  thead th:first-child { border-top-left-radius: 6px; }
+  thead th:last-child { border-top-right-radius: 6px; }
+  tbody th { font-weight: 610; }
+  tbody tr:nth-child(even) > * { background: #f8faf9; }
+  tfoot .total > * { font-weight: 760; background: #e1f1ea; border-bottom: 0; }
+  .meter { display: block; min-width: 72px; height: 7px; background: #e6eeea; border-radius: 8px; }
+  .meter i { display: block; height: 100%; background: #258d77; border-radius: inherit; }
+  .category td:nth-child(2) { width: 51%; }
+  .matrix th, .matrix td { padding-inline: 8px; }
+  .matrix tbody td:last-child { font-weight: 750; color: #075646; }
+  @media screen {
+    .matrix tr > :first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 var(--line); }
+    .matrix tbody tr:nth-child(odd) > :first-child { background: var(--surface); }
+  }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+  .method { margin-top: 9px; color: var(--muted); max-width: 88ch; font-size: .91rem; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 25px; padding: 0; margin: 13px 0; list-style: none; }
+  .checks li { color: var(--accent); font-size: .88rem; font-weight: 700; }
+  @media (max-width: 680px) {
+    .wrap { width: calc(100% - 24px); }
+    .hero { padding: 30px 0 24px; }
+    .metrics, .detail-grid { grid-template-columns: 1fr; }
+    .metrics { gap: 8px; margin-top: 20px; }
+    .metric { padding: 10px 14px; }
+    section { padding: 15px 12px; }
+    .category th, .category td { padding-inline: 6px; }
+    .category tbody th { white-space: normal; }
+    .category td:nth-child(2) { width: 22%; }
+    .meter { min-width: 32px; }
+  }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body, .hero { color: var(--ink); background: #fff; }
+    .wrap { width: 100%; }
+    .hero { padding: 0 0 12px; }
+    .period, .subtitle, .metric-detail { color: var(--muted); }
+    .metric, .metric.primary { background: #fff; border: 1px solid var(--line); }
+    nav { display: none; }
+    svg { min-width: 0; }
+    section { break-inside: avoid; }
+    .matrix th, .matrix td { font-size: .68rem; padding: 4px; }
+    .table-scroll, .chart-scroll { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="period">Leden–listopad 2026</p>
+    <h1>Přehled osobních výdajů</h1>
+    <p class="subtitle">Petr Svoboda · osobní účet, kreditní karta a spořicí účet ČSOB</p>
+    <div class="metrics">
+      <div class="metric primary"><p class="metric-label">Čisté výdaje celkem</p><p class="metric-value">$total</p></div>
+      <div class="metric"><p class="metric-label">Průměr za měsíc</p><p class="metric-value">$average</p></div>
+      <div class="metric"><p class="metric-label">Největší kategorie</p><p class="metric-value">$top</p><p class="metric-detail">$top_detail</p></div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <nav aria-label="Obsah přehledu">
+    <a href="#vyvoj">Vývoj</a><a href="#kategorie">Kategorie</a><a href="#mesice">Měsíční tabulka</a>
+    <a href="#osoby">Převody na osoby</a><a href="#neznami">Neznámí příjemci</a><a href="#metodika">Metodika</a>
+  </nav>
+  <main>
+    <section id="vyvoj" aria-labelledby="vyvoj-title">
+      <div class="section-head">
+        <div><h2 id="vyvoj-title">Výdaje po měsících</h2><p class="hint">Čisté výdaje v tisících Kč podle data zaúčtování</p></div>
+        <p class="peak-note">Nejvyšší výdaje · $peak</p>
+      </div>
+      <div class="chart-scroll" tabindex="0" role="region" aria-label="Graf měsíčních výdajů">$chart</div>
+    </section>
+    <section id="kategorie" aria-labelledby="kategorie-title">
+      <div class="section-head">
+        <div><h2 id="kategorie-title">Struktura výdajů</h2><p class="hint">Kategorie podle částky, od největší</p></div>
+      </div>
+      <table class="category" aria-labelledby="kategorie-title">
+        <thead><tr><th scope="col">Kategorie</th><th scope="col">Graf</th><th scope="col">Výdaje</th><th scope="col">Podíl</th></tr></thead>
+        <tbody>$categories</tbody><tfoot>$category_total</tfoot>
+      </table>
+    </section>
+    <section id="mesice" aria-labelledby="mesice-title">
+      <div class="section-head">
+        <div><h2 id="mesice-title">Měsíce podle kategorií</h2><p class="hint">Částky v Kč. Na úzké obrazovce posuňte tabulku vodorovně.</p></div>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="mesice-title">
+        <table class="matrix" aria-labelledby="mesice-title">
+          <thead><tr><th scope="col">Kategorie</th>$month_headers<th scope="col">Celkem</th></tr></thead>
+          <tbody>$matrix</tbody><tfoot>$month_totals</tfoot>
+        </table>
+      </div>
+    </section>
+    <div class="detail-grid">
+      <section id="osoby" aria-labelledby="osoby-title">
+        <div class="section-head"><h2 id="osoby-title">Převody na osoby</h2></div>
+        <table aria-labelledby="osoby-title">
+          <thead><tr><th scope="col">Příjemce</th><th scope="col">Počet</th><th scope="col">Výdaje</th></tr></thead>
+          <tbody>$people</tbody><tfoot>$people_total</tfoot>
+        </table>
+      </section>
+      <section id="neznami" aria-labelledby="neznami-title">
+        <div class="section-head">
+          <div><h2 id="neznami-title">Neznámí příjemci</h2><p class="hint">Výdaje bez doloženého příjemce či popisu</p></div>
+        </div>
+        <table aria-labelledby="neznami-title">
+          <thead><tr><th scope="col">Datum zaúčtování</th><th scope="col">Výdaj</th></tr></thead>
+          <tbody>$unknown</tbody><tfoot>$unknown_total</tfoot>
+        </table>
+      </section>
+    </div>
+    <section id="metodika" aria-labelledby="metodika-title">
+      <h2 id="metodika-title">Metodika a kontrola součtů</h2>
+      <p class="method">Výdaje jsou peníze, které opustily domácnost, včetně hypotéky, pojištění, plateb jiným osobám
+        a výběrů hotovosti. Nákupy kartou mají kategorii banky. Mzda, úroky a převody mezi vlastními účty
+        včetně splátek kreditní karty jsou z výdajů vyloučeny. Dvě vratky v souhrnné výši $refunds snižují
+        výdaje v původní kategorii v měsíci zaúčtování vratky. Průměr vychází z 11 měsíců.</p>
+      <ul class="checks" aria-label="Ověřené interní převody">
+        <li>Splátky karty · odchozí i příchozí $card_transfer</li>
+        <li>Převody na spoření · odchozí i příchozí $savings_transfer</li>
+      </ul>
+      <p class="method">Zahrnuto všech $count jedinečných záznamů z exportů ČSOB · $expenses_count výdajových záznamů
+        včetně vratek, $income_count příjmů a $transfer_count záznamů interních převodů. Zadání uvádí 477 záznamů.
+        Exporty obsahují o jeden záznam více na každém účtu ($card_count na kartě, $checking_count na osobním účtu
+        a $savings_count na spořicím účtu). Výpočty vycházejí z částek transakcí.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

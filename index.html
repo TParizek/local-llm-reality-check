@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local vs cloud LLMs: generated reports</title>
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 auto;max-width:1100px;padding:32px 20px;color-scheme:light dark}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid #8884;border-radius:10px;overflow:hidden}
+  a.card img{width:100%;display:block;border-bottom:1px solid #8884}
+  a.card div{padding:10px 14px}
+  small{opacity:.7}
+</style>
+<h1>Generated reports</h1>
+<p>Each model got the same prompt and the same synthetic dataset. Click a card to open the report it produced. Report text is in Czech, as the prompt asked.</p>
+<div class="grid">
+  <a class="card" href="gpt_6_2_astra_med_fast/report.html"><img src="assets/screenshots/gpt_6_2_astra_med_fast.png" alt=""><div><b>GPT-6.2-Astra, fast mode</b><br><small>cloud · 1:03</small></div></a>
+  <a class="card" href="sonnet_5_5_med/report.html"><img src="assets/screenshots/sonnet_5_5_med.png" alt=""><div><b>Claude Sonnet 5.5</b><br><small>cloud · 1:30</small></div></a>
+  <a class="card" href="gpt_6_2_sol_med_fast/report.html"><img src="assets/screenshots/gpt_6_2_sol_med_fast.png" alt=""><div><b>GPT-6.2-Sol, fast mode</b><br><small>cloud · 2:32</small></div></a>
+  <a class="card" href="gpt_6_2_astra_med/report.html"><img src="assets/screenshots/gpt_6_2_astra_med.png" alt=""><div><b>GPT-6.2-Astra</b><br><small>cloud · 2:36</small></div></a>
+  <a class="card" href="fable_5_2_med/report.html"><img src="assets/screenshots/fable_5_2_med.png" alt=""><div><b>Claude Fable 5.2</b><br><small>cloud · 2:39</small></div></a>
+  <a class="card" href="opus_5_5_med/report.html"><img src="assets/screenshots/opus_5_5_med.png" alt=""><div><b>Claude Opus 5.5</b><br><small>cloud · 2:47</small></div></a>
+  <a class="card" href="gpt_sol_6_2_med/report.html"><img src="assets/screenshots/gpt_sol_6_2_med.png" alt=""><div><b>GPT-6.2-Sol</b><br><small>cloud · 3:40</small></div></a>
+  <a class="card" href="thinkingcap_qwen_4_35b_a3b/report.html"><img src="assets/screenshots/thinkingcap_qwen_4_35b_a3b.png" alt=""><div><b>ThinkingCap Qwen4-35B-A3B</b><br><small>local · 8:17</small></div></a>
+  <a class="card" href="qwen_3_6_35b_a3b/report.html"><img src="assets/screenshots/qwen_3_6_35b_a3b.png" alt=""><div><b>Qwen3.6-35B-A3B</b><br><small>local · 8:20</small></div></a>
+  <a class="card" href="thinkingcap_qwen_3_8_27b_dwq/report.html"><img src="assets/screenshots/thinkingcap_qwen_3_8_27b_dwq.png" alt=""><div><b>ThinkingCap Qwen3.8-27B</b><br><small>local · 34:36</small></div></a>
+</div>

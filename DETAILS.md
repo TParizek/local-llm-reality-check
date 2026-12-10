@@ -1,0 +1,199 @@
+# Local LLM reality check: the details
+
+Everything behind the [summary](README.md): all ten reports, the scorecard, how the test was run, and the deeper findings.
+
+**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-streaming-a-giant-model-from-ssd-works-at-2-tokenss) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Fine print](#fine-print)
+
+## The reports
+
+Every model built its page from scratch. **Click a screenshot to open the real thing.** The text is in Czech because the prompt asked for it.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/gpt_6_2_astra_med_fast/report.html"><img src="assets/screenshots/gpt_6_2_astra_med_fast.png" alt="GPT-6.2-Astra · fast mode report"></a><br><b>GPT-6.2-Astra · fast mode</b><br>☁️ 1:03 · ✅ exact</td>
+<td width="33%" valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/sonnet_5_5_med/report.html"><img src="assets/screenshots/sonnet_5_5_med.png" alt="Claude Sonnet 5.5 report"></a><br><b>Claude Sonnet 5.5</b><br>☁️ 1:30 · ✅ exact</td>
+<td width="33%" valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/gpt_6_2_sol_med_fast/report.html"><img src="assets/screenshots/gpt_6_2_sol_med_fast.png" alt="GPT-6.2-Sol · fast mode report"></a><br><b>GPT-6.2-Sol · fast mode</b><br>☁️ 2:32 · ✅ exact</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/gpt_6_2_astra_med/report.html"><img src="assets/screenshots/gpt_6_2_astra_med.png" alt="GPT-6.2-Astra report"></a><br><b>GPT-6.2-Astra</b><br>☁️ 2:36 · ✅ exact</td>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/fable_5_2_med/report.html"><img src="assets/screenshots/fable_5_2_med.png" alt="Claude Fable 5.2 report"></a><br><b>Claude Fable 5.2</b><br>☁️ 2:39 · ✅ exact</td>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/opus_5_5_med/report.html"><img src="assets/screenshots/opus_5_5_med.png" alt="Claude Opus 5.5 report"></a><br><b>Claude Opus 5.5</b><br>☁️ 2:47 · ✅ exact</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/gpt_sol_6_2_med/report.html"><img src="assets/screenshots/gpt_sol_6_2_med.png" alt="GPT-6.2-Sol report"></a><br><b>GPT-6.2-Sol</b><br>☁️ 3:40 · ✅ exact</td>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/thinkingcap_qwen_4_35b_a3b/report.html"><img src="assets/screenshots/thinkingcap_qwen_4_35b_a3b.png" alt="ThinkingCap Qwen4-35B-A3B report"></a><br><b>ThinkingCap Qwen4-35B-A3B</b><br>💻 8:17 · ⚠️ numbers exact, months mislabeled</td>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/qwen_3_6_35b_a3b/report.html"><img src="assets/screenshots/qwen_3_6_35b_a3b.png" alt="Qwen3.6-35B-A3B report"></a><br><b>Qwen3.6-35B-A3B</b><br>💻 8:20 · ❌ total off by 4,278 Kč</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/thinkingcap_qwen_3_8_27b_dwq/report.html"><img src="assets/screenshots/thinkingcap_qwen_3_8_27b_dwq.png" alt="ThinkingCap Qwen3.8-27B report"></a><br><b>ThinkingCap Qwen3.8-27B</b><br>💻 34:36 · ✅ exact</td>
+</tr>
+</table>
+
+
+☁️ cloud · 💻 local · "exact" means every total, category, month and person matches an independent recalculation (585,410.53 Kč).
+
+| Model | Time | Correct? | Filter by category | Caught the 477 vs 480 trap |
+|---|---|---|---|---|
+| GPT-6.2-Astra · fast mode | 1:03 | ✅ | none (static page) | ✅ |
+| Claude Sonnet 5.5 | 1:30 | ✅ | ✅ | ✅ |
+| GPT-6.2-Sol · fast mode | 2:32 | ✅ | none (static page) | ✅ |
+| GPT-6.2-Astra | 2:36 | ✅ | none (static page) | ✅ |
+| Claude Fable 5.2 | 2:39 | ✅ | ✅ | ✅ |
+| Claude Opus 5.5 | 2:47 | ✅ | ✅ | ✅ |
+| GPT-6.2-Sol | 3:40 | ✅ | none (static page) | ✅ |
+| ThinkingCap Qwen4-35B-A3B | 8:17 | ⚠️ labels | hover only | ✅ |
+| Qwen3.6-35B-A3B | 8:20 | ❌ +0.73% | cosmetic only | ❌ |
+| ThinkingCap Qwen3.8-27B | 34:36 | ✅ | highlight only | ✅ |
+
+All ten reports open offline, make no external requests and throw no console errors.
+
+## How the test worked
+
+- 📝 **The job.** Classify 480 bank transactions and build one self-contained HTML report. The exact prompt is in [`prompt.md`](prompt.md).
+- 🗂 **The data.** Three synthetic Czech bank exports in [`Dataset/`](Dataset/). No real person, account or amount.
+- 🪤 **The traps.** Transfers between own accounts, card repayments, 2 refunds, 3 payments with no recipient, and a prompt that says 477 rows when the files hold 480.
+- 💻 **Local.** MacBook Pro 14-inch, M5 Max (40-core GPU), 64 GB, High Power mode. LM Studio + OpenCode.
+- ☁️ **Cloud.** Claude Code and OpenAI Codex CLI. The two GPT-6.2 models were run twice: in standard mode and with fast mode on.
+- 🧠 **Thinking level.** Cloud models at medium effort. Locally: Qwen3.8 at medium, Qwen4 at high (its default), Qwen3.6 with thinking on (it has no levels).
+- 🧩 **Two kinds of local model.** Qwen3.6 and Qwen4 are "A3B" mixture-of-experts models: 35B parameters, but only about 3B are used for each token, so they run fast. Qwen3.8-27B is a dense model that uses all 27B for every token. It is slower by design, not a weaker model.
+- 🎯 **Scoring.** One run per model and mode, checked against an independent recalculation of every number.
+
+## Findings in depth
+
+### 1. Local models are a real option for sensitive data
+
+A 64 GB laptop produced correct, usable reports with no data leaving the machine.
+
+### 2. The one wrong answer was a sign bug
+
+**Qwen3.6-35B-A3B reported 589,688.53 Kč instead of 585,410.53 Kč.**
+
+- It classified the two refunds (849 Kč and 1,290 Kč) correctly.
+- Then it summed with `abs(amount)`, so the refunds were **added** instead of subtracted: 2 × 2,139 = 4,278 Kč.
+- Its own methodology note says refunds reduce the total. The numbers do the opposite.
+- Its chat summary quoted a third figure (589,522 Kč) that appears nowhere in its files.
+
+### 3. Local is slow for two reasons, not one
+
+![Effective speed during the run](assets/charts/speed.svg)
+
+![Tokens generated to finish the task](assets/charts/tokens.svg)
+
+- **Slower per token.** The dense Qwen3.8-27B ran at 15 tokens/s end to end, because it computes with all 27B parameters on every token. The two A3B models use about 3B per token and ran at 51 to 56.
+- **More tokens for the same job.** Local models generated 25K to 31K tokens. Cloud models needed 4K to 20K.
+- The small local models were actually **faster per token than GPT-6.2 in standard mode**. They still lost, because they needed about 3 to 5 times more tokens.
+- **Fast mode helps the cloud further.** GPT-6.2 with fast mode on ran about 1.4 to 1.7 times faster per token.
+- **Cloud was cheap too.** Roughly $0.20 to $1.50 per run at API list prices, estimated from the logged token counts.
+
+### 4. Bigger hardware buys less than you think
+
+![Would other hardware close the gap?](assets/charts/hardware.svg)
+
+- **More memory is not more speed.** It lets you load a bigger model, and bigger models run slower. GLM-5.3 (744B) on a 512 GB Mac Studio does about 24 tokens/s.
+- **A faster chip helps a bit.** The M5 Ultra is roughly 1.2 to 2.4 times an M5 Max, depending on the model.
+- **NVIDIA DGX Spark is not faster at generation** than an M5 Max on this model class. It is better at reading long prompts and serving many requests at once.
+- **Clean benchmarks flatter everything.** This class of model hits about 124 tokens/s on a short prompt. In my agent session with a long context it ran at 57.
+
+What matching Claude Sonnet at home would take:
+
+| Open model | Intelligence index¹ | Hardware to run it fast | Rough price |
+|---|---|---|---|
+| Qwen4-35B-A3B | 25 | 64 GB MacBook | what I used |
+| GLM-5.3 (744B) | 32 | 8× H200 GPU server | ≈ 6.7M Kč before VAT |
+| Kimi K3.1 Pro (2.8T) | 46 | 8× B300 GPU server, ≈14 kW | ≈ 11.7M Kč before VAT |
+| *Claude Sonnet 5.5* | *31 medium · 41 high · 55 max* | *API* | *$2 / $10 per 1M tokens* |
+
+¹ Artificial Analysis Intelligence Index, late 2026. Local scores are for full-precision weights, not the quantized builds I ran.
+
+**Sonnet-level local AI lives in a server room, not on a desk.**
+
+### 5. Streaming a giant model from SSD works, at 2 tokens/s
+
+[Colibri](https://github.com/JustVugg/colibri) keeps a 744B model on disk and reads only the parts each token needs. It really does run GLM on a MacBook.
+
+- **About 2 tokens/s** on an M5 Max with 128 GB. An older 64 GB Mac got 0.1 to 0.6.
+- My local runs generated 25K to 31K tokens. At 2 tokens/s that is roughly **3.5 to 4.5 hours** of generation.
+- Reading the prompt is slower still, and an agent re-reads a long prompt on every step.
+
+### 6. Long context halves the speed
+
+![Speed drops as the context grows](assets/charts/context.svg)
+
+- **My first real run averaged 9.3 tokens/s.** Same model, same MacBook, on my actual bank data, with the context growing to 168K tokens.
+- **The benchmark run averaged 17.3.** Its context peaked at 106K.
+- **Same pattern on the faster model.** Qwen3.6-35B-A3B ran at 75 to 77 tokens/s up to 63K of context and at 57 once it reached 139K.
+- **Energy mode mattered much less.** That first run was in macOS Automatic mode, the later ones in High Power. At the same context size the gap was small: about 12 vs 14 tokens/s above 100K.
+
+**Keep agent sessions short.** A fresh session is the cheapest speed-up there is.
+
+### 7. Mostly the model, partly the harness
+
+![Same model, three harnesses](assets/charts/harness.svg)
+
+Local models ran in OpenCode, the cloud models in Codex CLI and Claude Code. To see what causes the token gap, I ran Qwen4 in all three.
+
+| Qwen4 running in | Tokens | Turns | Time | Report |
+|---|---|---|---|---|
+| Codex CLI | 21.3K | 29 | 5:17 | total right, one category wrong |
+| OpenCode | 27.9K | 28 | 8:17 | numbers right, months mislabeled |
+| Claude Code | 36.9K | 27 | 9:33 | all numbers exact |
+
+- **The wordiness follows the model.** Qwen4 took 27 to 29 turns and 21K to 37K tokens everywhere. In the same harnesses, GPT-6.2 needed 6K to 10K and Claude 12K to 20K.
+- **The harness still matters.** There is a 1.7 times spread between the leanest run and the heaviest.
+- **Bigger instructions, bigger context.** Claude Code's built-in prompt pushed the context to 70K tokens, against 45K in Codex.
+- **It is one run per harness.** Read the ranking of harnesses as a hint, not a result.
+
+## Fine print
+
+<details>
+<summary><b>Caveats</b></summary>
+
+- One run per model and mode, and reruns may vary a lot.
+- One task. Data wrangling plus a single HTML page. Not a coding benchmark.
+- Different harnesses. OpenCode, Claude Code and Codex CLI each add their own overhead.
+- Thinking levels are not identical. Cloud and Qwen3.8 ran at medium, Qwen4 at high, Qwen3.6 has only on or off. LM Studio ignores the level sent over its API, so I set it in the chat template and checked the prompts it built.
+- Quantized local models. 4-bit and 6-bit builds, which can score lower than the originals.
+- Hardware numbers in section 4 are from public sources, not my own tests. An RTX 5090 desktop is reportedly much faster than any of these for 30B-class models.
+
+</details>
+
+<details>
+<summary><b>What is in this repo</b></summary>
+
+```
+prompt.md                             the task, exactly as given to every model
+Dataset/                              synthetic bank exports (3 CSV files)
+<model>/report.html                   what each model produced, plus its scripts
+assets/charts/                        charts for README and DETAILS (python3 assets/make_charts.py)
+assets/screenshots/                   report thumbnails
+```
+
+| Folder | Model | Runs on |
+|---|---|---|
+| `sonnet_5_5_med` | Claude Sonnet 5.5, medium effort | Claude Code |
+| `opus_5_5_med` | Claude Opus 5.5, medium effort | Claude Code |
+| `fable_5_2_med` | Claude Fable 5.2, medium effort | Claude Code |
+| `gpt_6_2_astra_med` | GPT-6.2-Astra, medium effort | Codex CLI |
+| `gpt_6_2_astra_med_fast` | GPT-6.2-Astra, medium effort, fast mode | Codex CLI |
+| `gpt_sol_6_2_med` | GPT-6.2-Sol, medium effort | Codex CLI |
+| `gpt_6_2_sol_med_fast` | GPT-6.2-Sol, medium effort, fast mode | Codex CLI |
+| `qwen_3_6_35b_a3b` | Qwen3.6-35B-A3B, 6-bit MLX, thinking on | LM Studio + OpenCode |
+| `thinkingcap_qwen_4_35b_a3b` | BottleCap ThinkingCap Qwen4-35B-A3B, Q4_K_M GGUF, high effort | LM Studio + OpenCode |
+| `thinkingcap_qwen_4_35b_a3b_codex` | same model, harness test for section 7 | LM Studio + Codex CLI |
+| `thinkingcap_qwen_4_35b_a3b_claude_code` | same model, harness test for section 7 | LM Studio + Claude Code |
+| `thinkingcap_qwen_3_8_27b_dwq` | BottleCap ThinkingCap Qwen3.8-27B, 4-bit DWQ MLX, medium effort | LM Studio + OpenCode |
+
+</details>
+
+<details>
+<summary><b>Sources for the hardware numbers</b></summary>
+
+- Mac Studio and MacBook speeds: [vsesmart.cz](https://vsesmart.cz/apple/macbook-pro-vs-mac-studio-srovnani-vykon-ai/), [BGR](https://www.bgr.com/2264114/mac-studio-m5-ultra-review/), [llamaperf](https://llamaperf.com/gpu/m5-ultra-512gb)
+- Mac Studio prices: [Macworld](https://www.macworld.com/article/3271691/the-mac-studio-with-512gb-of-ram-is-shipping-and-it-costs-new-car-money.html), [borncity](https://borncity.com/news/mac-studio-mit-m5-ultra-512-gigabyte-speicher-kosten-ab-22-299-dollar/)
+- DGX Spark: [NVIDIA developer forum](https://forums.developer.nvidia.com/t/benchmark-report-qwen3-6-35b-a3b-nvfp4-on-nvidia-dgx-spark-jetson-thor-blackwell-6000-pro/371810), [The Register](https://www.theregister.com/a/5300622)
+- GPU server prices: [VRLA Tech](https://vrlatech.com/how-much-does-an-ai-server-cost-2026/), [Zenn](https://zenn.dev/t_tokunaga/articles/2026-07-10-china-open-weight-self-host-economics?locale=en)
+- Intelligence index: [Artificial Analysis](https://artificialanalysis.ai/models/claude-sonnet-5-5), [Lyceum](https://lyceum.technology/magazine/which-open-weight-models-match-claude-sonnet-quality/)
+- GPU server speed: [Spheron](https://www.spheron.network/blog/kimi-k3-1-vs-deepseek-v4-1-b300/), [onprem.ai](https://www.onprem.ai/en/ai-llm-models/kimi-k3.1-pro/)
+- SSD streaming: [Colibri issue #387](https://github.com/JustVugg/colibri/issues/387), [argodrive](https://github.com/argonautlabsai/argodrive)
+
+</details>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" width="760" height="516" role="img" aria-label="Tokens generated to finish the task">
+<style>
+.bg{fill:#fff;stroke:#0b0b0b1a}
+.t1{fill:#191919}.t2{fill:#666}
+.grid{stroke:#e7e7e7}.base{stroke:#c2c2c2}
+.cloud{fill:#257de0}.local{fill:#f47230}.est{fill:#00b894}
+.cloud.approx{stroke:#257de0}.local.approx{stroke:#f47230}.est.approx{stroke:#00b894}
+.approx{fill-opacity:.22;stroke-width:1.5;stroke-dasharray:5 4}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919;stroke:#ffffff1a}
+.t1{fill:#efefef}.t2{fill:#9c9c9c}
+.grid{stroke:#303030}.base{stroke:#474747}
+.cloud{fill:#338ced}.local{fill:#e76624}.est{fill:#00a888}
+.cloud.approx{stroke:#338ced}.local.approx{stroke:#e76624}.est.approx{stroke:#00a888}
+}
+</style>
+<rect class="bg" x=".5" y=".5" width="759" height="515" rx="10"/>
+<text class="t1" x="24" y="36" font-size="18" font-weight="600">Tokens generated to finish the task</text>
+<text class="t2" x="24" y="58" font-size="13.5">Output plus reasoning tokens, from each tool's session log. Fewer means less to wait for.</text>
+<rect class="cloud" x="24" y="72" width="11" height="11" rx="2"/>
+<text class="t2" x="41" y="82" font-size="12.5">Cloud model</text>
+<rect class="local" x="136.7" y="72" width="11" height="11" rx="2"/>
+<text class="t2" x="153.7" y="82" font-size="12.5">Local model (MacBook Pro M5 Max, 64 GB)</text>
+<line class="base" x1="274.0" x2="274.0" y1="100" y2="460"/>
+<text class="t2" x="274.0" y="479" font-size="12" text-anchor="middle">0</text>
+<line class="grid" x1="369.0" x2="369.0" y1="100" y2="460"/>
+<text class="t2" x="369.0" y="479" font-size="12" text-anchor="middle">10K</text>
+<line class="grid" x1="464.0" x2="464.0" y1="100" y2="460"/>
+<text class="t2" x="464.0" y="479" font-size="12" text-anchor="middle">20K</text>
+<line class="grid" x1="559.0" x2="559.0" y1="100" y2="460"/>
+<text class="t2" x="559.0" y="479" font-size="12" text-anchor="middle">30K</text>
+<line class="grid" x1="654.0" x2="654.0" y1="100" y2="460"/>
+<text class="t2" x="654.0" y="479" font-size="12" text-anchor="middle">40K</text>
+<text class="t2" x="464.0" y="501" font-size="12.5" font-weight="600" text-anchor="middle">Tokens generated</text>
+<text class="t1" x="262" y="123.0" font-size="14" font-weight="600" text-anchor="end">GPT-6.2-Astra · fast mode</text>
+<path class="cloud" d="M274,108.0h31.777a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-31.777z"/>
+<text class="t1" x="317.777" y="123.0" font-size="14" font-weight="600">3.8K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="159.0" font-size="14" font-weight="600" text-anchor="end">GPT-6.2-Astra</text>
+<path class="cloud" d="M274,144.0h49.8745a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-49.8745z"/>
+<text class="t1" x="335.8745" y="159.0" font-size="14" font-weight="600">5.7K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="195.0" font-size="14" font-weight="600" text-anchor="end">GPT-6.2-Sol · fast mode</text>
+<path class="cloud" d="M274,180.0h87.0385a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-87.0385z"/>
+<text class="t1" x="373.0385" y="195.0" font-size="14" font-weight="600">9.6K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="231.0" font-size="14" font-weight="600" text-anchor="end">GPT-6.2-Sol</text>
+<path class="cloud" d="M274,216.0h89.347a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-89.347z"/>
+<text class="t1" x="375.347" y="231.0" font-size="14" font-weight="600">9.8K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="267.0" font-size="14" font-weight="600" text-anchor="end">Claude Sonnet 5.5</text>
+<path class="cloud" d="M274,252.0h112.565a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-112.565z"/>
+<text class="t1" x="398.565" y="267.0" font-size="14" font-weight="600">12.3K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="303.0" font-size="14" font-weight="600" text-anchor="end">Claude Fable 5.2</text>
+<path class="cloud" d="M274,288.0h163.6465a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-163.6465z"/>
+<text class="t1" x="449.6465" y="303.0" font-size="14" font-weight="600">17.6K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="339.0" font-size="14" font-weight="600" text-anchor="end">Claude Opus 5.5</text>
+<path class="cloud" d="M274,324.0h184.803a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-184.803z"/>
+<text class="t1" x="470.803" y="339.0" font-size="14" font-weight="600">19.9K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="375.0" font-size="14" font-weight="600" text-anchor="end">Qwen3.6-35B-A3B</text>
+<path class="local" d="M274,360.0h237.8225a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-237.8225z"/>
+<text class="t1" x="523.8225" y="375.0" font-size="14" font-weight="600">25.5K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="411.0" font-size="14" font-weight="600" text-anchor="end">ThinkingCap Qwen4-35B-A3B</text>
+<path class="local" d="M274,396.0h260.7745a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-260.7745z"/>
+<text class="t1" x="546.7745" y="411.0" font-size="14" font-weight="600">27.9K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+<text class="t1" x="262" y="447.0" font-size="14" font-weight="600" text-anchor="end">ThinkingCap Qwen3.8-27B</text>
+<path class="local" d="M274,432.0h288.2105a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-288.2105z"/>
+<text class="t1" x="574.2105" y="447.0" font-size="14" font-weight="600">30.8K<tspan class="t2" font-size="12.5" font-weight="400"> tokens</tspan></text>
+</svg>
