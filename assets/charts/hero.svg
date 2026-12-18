@@ -16,13 +16,13 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 }
 </style>
 <rect class="bg" x="0.5" y=".5" width="243.0" height="123" rx="10"/>
-<text class="t1" x="20.0" y="52" font-size="32" font-weight="650">2 of 3</text>
+<text class="t1" x="20.0" y="52" font-size="32" font-weight="650">3 of 4</text>
 <text class="t2" x="20.0" y="80" font-size="13.5">local models got every</text>
 <text class="t2" x="20.0" y="99" font-size="13.5">number right</text>
 <rect class="bg" x="258.5" y=".5" width="243.0" height="123" rx="10"/>
-<text class="t1" x="278.0" y="52" font-size="32" font-weight="650">2–33×</text>
-<text class="t2" x="278.0" y="80" font-size="13.5">slower than the cloud</text>
-<text class="t2" x="278.0" y="99" font-size="13.5">models on the same job</text>
+<text class="t1" x="278.0" y="52" font-size="32" font-weight="650">8–75 min</text>
+<text class="t2" x="278.0" y="80" font-size="13.5">for a local run, versus</text>
+<text class="t2" x="278.0" y="99" font-size="13.5">1–4 minutes in the cloud</text>
 <rect class="bg" x="516.5" y=".5" width="243.0" height="123" rx="10"/>
 <text class="t1" x="536.0" y="52" font-size="32" font-weight="650">7–12M Kč</text>
 <text class="t2" x="536.0" y="80" font-size="13.5">for a server that runs a</text>

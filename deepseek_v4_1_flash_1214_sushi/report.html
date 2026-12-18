@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analýza výdajů – ČSOB (leden–listopad 2026)</title>
+<style>
+  :root {
+    --bg: #f2f5f9;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #5b6779;
+    --line: #dde3ec;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --ok: #15803d;
+    --ok-bg: #ecfdf5;
+    --warn-bg: #fff7e6;
+    --warn-border: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 24px 20px 40px; }
+
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  }
+  .hero .eyebrow {
+    margin: 0 0 4px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+  .hero h1 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
+  .hero .sub { margin: 8px 0 0; color: #dbeafe; font-size: 14px; }
+  .hero-side { font-size: 12.5px; color: #cbd5e1; text-align: right; }
+  .hero-side strong { color: #fff; font-weight: 600; }
+
+  /* Sections */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+  }
+  .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .hint { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+  .pill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill.green { background: var(--ok-bg); color: var(--ok); }
+
+  /* Summary cards */
+  #summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .stat-primary {
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    border-color: #bfdbfe;
+  }
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .stat-value .unit { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+  .stat-value.small-value { font-size: 20px; padding-top: 4px; padding-bottom: 2px; }
+  .stat-sub { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+
+  /* Monthly chart */
+  .chart-wrap { width: 100%; overflow: hidden; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; }
+  .grid { stroke: #e7ecf3; stroke-width: 1; }
+  .axis-label { fill: #64748b; font-size: 11px; font-family: inherit; }
+  .bar-value { fill: #475569; font-size: 10.5px; font-family: inherit; font-weight: 600; }
+  .bar {
+    fill: #2563eb;
+    cursor: pointer;
+    transition: fill 0.15s, opacity 0.2s;
+  }
+  .bar:hover { fill: #1d4ed8; }
+  .bar.is-active-month { fill: #0f172a; }
+  .bar.is-dim-month { opacity: 0.45; }
+
+  /* Category visualisation */
+  .cat-viz {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .donut-wrap { display: flex; justify-content: center; align-items: center; }
+  .donut-svg { width: 100%; max-width: 280px; height: auto; display: block; }
+  #donut .seg {
+    cursor: pointer;
+    transition: stroke-width 0.15s, opacity 0.2s;
+  }
+  #donut .seg:hover { stroke-width: 35; }
+  #donut .seg.is-active { stroke-width: 36; }
+  #donut .seg.is-dim { opacity: 0.22; }
+  .donut-total {
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-family: inherit;
+  }
+  .donut-sub { font-size: 10px; fill: var(--muted); font-family: inherit; }
+
+  .hbar {
+    display: grid;
+    grid-template-columns: 150px 1fr 96px 60px;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.2s;
+    font-size: 13px;
+  }
+  .hbar:hover { background: #f3f6fb; }
+  .hbar.is-active { background: #eff6ff; font-weight: 600; }
+  .hbar.is-dim { opacity: 0.35; }
+  .hbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbar-track { height: 10px; background: #e8edf4; border-radius: 999px; overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 999px; min-width: 2px; transition: width 0.3s; }
+  .hbar-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hbar-pct { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+  .hbar.is-active .hbar-pct { color: var(--ink); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+  }
+  thead th {
+    background: #f8fafc;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  tbody tr { transition: background 0.15s, opacity 0.2s; }
+  tbody tr:hover { background: #f8fafc; }
+  tfoot td {
+    background: #f8fafc;
+    font-weight: 700;
+    border-bottom: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .zero { color: #b6c0cd; }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: 0;
+  }
+  .cat-table tbody tr { cursor: pointer; }
+  .cat-table tbody tr.is-active { background: #eff6ff; }
+  .cat-table tbody tr.is-dim { opacity: 0.35; }
+
+  /* Matrix */
+  .matrix { min-width: 900px; font-size: 12.5px; }
+  .matrix th, .matrix td { padding: 7px 9px; }
+  .matrix thead th { white-space: nowrap; text-align: right; }
+  .matrix thead th.sticky-col { text-align: left; }
+  .matrix .sticky-col {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    text-align: left;
+    min-width: 155px;
+    white-space: nowrap;
+  }
+  .matrix thead .sticky-col { background: #f8fafc; }
+  .matrix tfoot .sticky-col { background: #f8fafc; }
+  .matrix tbody tr.is-active { background: #eff6ff; }
+  .matrix tbody tr.is-active .sticky-col { background: #eff6ff; }
+  .matrix tbody tr.is-dim { opacity: 0.35; }
+  .matrix th.is-active-month { background: #dbeafe; color: var(--ink); }
+  .matrix td.is-active-month { background: #eff6ff; }
+  .matrix .total-col { font-weight: 600; border-left: 1px solid var(--line); }
+
+  /* Persons */
+  .share-cell { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+  .mini-track { flex: 1; height: 7px; background: #e8edf4; border-radius: 999px; overflow: hidden; }
+  .mini-fill { height: 100%; border-radius: 999px; }
+  .btn-detail {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-detail:hover { background: #f1f5f9; }
+  .detail-row td { background: #fbfcfe; padding: 12px 14px; }
+  .tx-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px 12px;
+  }
+  .tx-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+  }
+  .tx-list li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Methodology */
+  .callout {
+    background: var(--warn-bg);
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--warn-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    font-size: 13.5px;
+  }
+  .methodology h3 { font-size: 15px; margin: 18px 0 8px; }
+  .methodology ul { margin: 0 0 8px; padding-left: 20px; }
+  .methodology li { margin: 4px 0; }
+  .methodology p { margin: 8px 0; }
+  .recon-table th, .recon-table td { font-size: 13px; }
+  .recon-table td.num { text-align: right; }
+  .status-ok {
+    display: inline-block;
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .formula {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    margin: 10px 0;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px 0 0;
+  }
+
+  /* Tooltip */
+  #tooltip {
+    position: fixed;
+    z-index: 50;
+    max-width: 300px;
+    padding: 7px 10px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.35;
+    border-radius: 7px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    pointer-events: none;
+  }
+
+  @media (max-width: 860px) {
+    .cat-viz { grid-template-columns: 1fr; }
+    .donut-wrap { padding: 6px 0 4px; }
+    .hero-side { text-align: left; }
+  }
+  @media (max-width: 560px) {
+    .page { padding: 14px 12px 28px; }
+    .card { padding: 16px 14px; }
+    .hero { padding: 20px; }
+    .hero h1 { font-size: 24px; }
+    .hbar { grid-template-columns: 105px 1fr 82px 48px; gap: 6px; font-size: 12px; }
+    .stat-value { font-size: 22px; }
+    th, td { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Osobní finance · ČSOB</p>
+      <h1>Analýza výdajů</h1>
+      <p class="sub">Osobní účet · kreditní karta · spořicí účet · leden–listopad 2026</p>
+    </div>
+    <div class="hero-side">
+      Všechny částky v CZK<br>
+      Vygenerováno <strong id="generated"></strong>
+    </div>
+  </header>
+
+  <main>
+    <section id="summary" aria-label="Souhrnné ukazatele"></section>
+
+    <section id="monthly" class="card">
+      <div class="section-head">
+        <h2>Výdaje po měsících</h2>
+        <span class="pill" id="monthPill">11 měsíců</span>
+      </div>
+      <div id="monthlyChart" class="chart-wrap"></div>
+      <p class="hint">Klikněte na měsíční sloupec nebo pruh v grafu pro zvýraznění měsíce v matici.</p>
+    </section>
+
+    <section id="categories" class="card">
+      <div class="section-head">
+        <h2>Výdaje podle kategorií</h2>
+        <div>
+          <span class="pill" id="filterInfo">Bez filtru</span>
+          <button class="btn-detail" id="resetFilter" style="display:none">Zrušit filtr</button>
+        </div>
+      </div>
+      <p class="lead">Kategorie jsou netto po vrácení zboží. Klikněte na kategorii v grafu nebo tabulce pro zvýraznění v matici.</p>
+      <div class="cat-viz">
+        <div class="donut-wrap" id="donut"></div>
+        <div id="catBars"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="cat-table" id="catTable">
+          <thead>
+            <tr>
+              <th>Kategorie</th>
+              <th class="num">Počet položek</th>
+              <th class="num">Celkem (Kč)</th>
+              <th class="num">Podíl na výdajích</th>
+            </tr>
+          </thead>
+          <tbody id="catBody"></tbody>
+          <tfoot id="catFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="matrix" class="card">
+      <div class="section-head">
+        <h2>Matice měsíc × kategorie</h2>
+        <span class="pill" id="matrixPill">netto hodnoty v Kč</span>
+      </div>
+      <p class="lead">Řádkové a sloupcové součty jsou kontrolní; celkový součet odpovídá celkovým výdajům. Pomlčka značí nulovou hodnotu v daném měsíci.</p>
+      <div class="table-wrap">
+        <table class="matrix" id="matrixTable"></table>
+      </div>
+    </section>
+
+    <section id="persons" class="card">
+      <div class="section-head">
+        <h2>Převody na osoby</h2>
+        <span class="pill" id="personsPill"></span>
+      </div>
+      <p class="lead" id="personsLead"></p>
+      <div class="table-wrap">
+        <table id="personsTable">
+          <thead>
+            <tr>
+              <th>Osoba</th>
+              <th class="num">Počet</th>
+              <th class="num">Celkem (Kč)</th>
+              <th>Podíl na převodech</th>
+              <th>Transakce</th>
+            </tr>
+          </thead>
+          <tbody id="personsBody"></tbody>
+          <tfoot id="personsFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="unknowns" class="card">
+      <div class="section-head">
+        <h2>Neznámí příjemci</h2>
+        <span class="pill" id="unknownsPill"></span>
+      </div>
+      <p class="lead">Tyto odchozí transakce z osobního účtu nemají uvedenou protistranu, poznámku ani zprávu. Nejsou ignorovány ani odhadováno jejich zařazení – jsou samostatně uvedeny jako výdajová kategorie <strong>Neznámí příjemci</strong>.</p>
+      <div class="table-wrap">
+        <table id="unknownsTable">
+          <thead>
+            <tr>
+              <th>Datum zaúčtování</th>
+              <th class="num">Částka (Kč)</th>
+              <th>Poznámka</th>
+            </tr>
+          </thead>
+          <tbody id="unknownsBody"></tbody>
+          <tfoot id="unknownsFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="methodology" class="card methodology">
+      <div class="section-head">
+        <h2>Metodologie a kontrola</h2>
+        <span class="pill green" id="reconPill">kontrola OK</span>
+      </div>
+      <div id="methodologyBody"></div>
+    </section>
+  </main>
+
+  <footer>
+    Přehled vygenerován z bankovních CSV souborů ČSOB (osobní účet, kreditní karta, spořicí účet).
+    Všechna data, styly i grafy jsou obsaženy v tomto jediném souboru bez externích požadavků.
+  </footer>
+</div>
+
+<div id="tooltip" role="status" hidden></div>
+
+<script>
+const DATA = {"generated":"17. 12. 2026","period":"leden – listopad 2026","months":[{"key":"2026-01","label":"Led","name":"leden","total":46136.0},{"key":"2026-02","label":"Úno","name":"únor","total":56142.18},{"key":"2026-03","label":"Bře","name":"březen","total":50057.04},{"key":"2026-04","label":"Dub","name":"duben","total":54508.49},{"key":"2026-05","label":"Kvě","name":"květen","total":49548.29},{"key":"2026-06","label":"Čer","name":"červen","total":57675.97},{"key":"2026-07","label":"Čvc","name":"červenec","total":67127.42},{"key":"2026-08","label":"Srp","name":"srpen","total":45890.01},{"key":"2026-09","label":"Zář","name":"září","total":51922.34},{"key":"2026-10","label":"Říj","name":"říjen","total":53677.01},{"key":"2026-11","label":"Lis","name":"listopad","total":52725.78}],"categories":[{"name":"Hypotéka","total":203500.0,"count":11,"pct":34.76,"byMonth":{"2026-01":18500.0,"2026-02":18500.0,"2026-03":18500.0,"2026-04":18500.0,"2026-05":18500.0,"2026-06":18500.0,"2026-07":18500.0,"2026-08":18500.0,"2026-09":18500.0,"2026-10":18500.0,"2026-11":18500.0}},{"name":"Převody na osoby","total":52667.94,"count":18,"pct":9.0,"byMonth":{"2026-01":3067.3,"2026-02":5707.95,"2026-03":3341.62,"2026-04":6359.38,"2026-05":3294.91,"2026-06":5528.18,"2026-07":4165.03,"2026-08":1384.7,"2026-09":6018.23,"2026-10":6589.0,"2026-11":7211.64}},{"name":"Restaurace","total":50513.96,"count":91,"pct":8.63,"byMonth":{"2026-01":3683.46,"2026-02":3473.84,"2026-03":4792.17,"2026-04":4893.94,"2026-05":3211.46,"2026-06":5656.63,"2026-07":4349.75,"2026-08":6381.76,"2026-09":3170.74,"2026-10":6480.21,"2026-11":4420.0}},{"name":"Potraviny","total":49760.82,"count":50,"pct":8.5,"byMonth":{"2026-01":5664.25,"2026-02":3820.0,"2026-03":6957.37,"2026-04":2742.42,"2026-05":3535.0,"2026-06":5594.17,"2026-07":7242.0,"2026-08":1819.0,"2026-09":5579.61,"2026-10":2970.0,"2026-11":3837.0}},{"name":"Provoz domácnosti","total":41388.17,"count":44,"pct":7.07,"byMonth":{"2026-01":3979.28,"2026-02":3759.06,"2026-03":3844.37,"2026-04":3430.42,"2026-05":3749.24,"2026-06":3887.73,"2026-07":3808.24,"2026-08":3838.9,"2026-09":3135.76,"2026-10":4162.03,"2026-11":3793.14}},{"name":"Tankování","total":36216.29,"count":38,"pct":6.19,"byMonth":{"2026-01":1698.0,"2026-02":3700.0,"2026-03":2333.37,"2026-04":4083.23,"2026-05":5394.29,"2026-06":5475.81,"2026-07":4742.82,"2026-08":1707.77,"2026-09":2650.0,"2026-10":558.0,"2026-11":3873.0}},{"name":"Nákupy a služby","total":25669.3,"count":32,"pct":4.38,"byMonth":{"2026-01":2637.0,"2026-02":4221.76,"2026-03":138.87,"2026-04":3616.68,"2026-05":1666.39,"2026-06":3734.0,"2026-07":635.58,"2026-08":3252.88,"2026-09":566.51,"2026-10":3260.63,"2026-11":1939.0}},{"name":"Zdraví","total":25025.25,"count":28,"pct":4.27,"byMonth":{"2026-01":1883.39,"2026-02":3285.0,"2026-03":2694.27,"2026-04":1302.0,"2026-05":1683.0,"2026-06":3089.0,"2026-07":2067.0,"2026-08":3381.0,"2026-09":2364.11,"2026-10":1357.48,"2026-11":1919.0}},{"name":"Dovolená","total":21276.0,"count":3,"pct":3.63,"byMonth":{"2026-01":0.0,"2026-02":0.0,"2026-03":0.0,"2026-04":0.0,"2026-05":0.0,"2026-06":0.0,"2026-07":17103.0,"2026-08":0.0,"2026-09":4173.0,"2026-10":0.0,"2026-11":0.0}},{"name":"Hotovost","total":17000.0,"count":18,"pct":2.9,"byMonth":{"2026-01":1500.0,"2026-02":2000.0,"2026-03":1500.0,"2026-04":3000.0,"2026-05":1500.0,"2026-06":1000.0,"2026-07":1500.0,"2026-08":1000.0,"2026-09":0.0,"2026-10":2500.0,"2026-11":1500.0}},{"name":"Pojištění","total":15400.0,"count":11,"pct":2.63,"byMonth":{"2026-01":1400.0,"2026-02":1400.0,"2026-03":1400.0,"2026-04":1400.0,"2026-05":1400.0,"2026-06":1400.0,"2026-07":1400.0,"2026-08":1400.0,"2026-09":1400.0,"2026-10":1400.0,"2026-11":1400.0}},{"name":"Sport a výbava","total":14922.4,"count":21,"pct":2.55,"byMonth":{"2026-01":725.32,"2026-02":1253.0,"2026-03":1207.0,"2026-04":2286.07,"2026-05":2098.97,"2026-06":1789.87,"2026-07":826.0,"2026-08":1203.0,"2026-09":1406.17,"2026-10":486.0,"2026-11":1641.0}},{"name":"Volný čas a zábava","total":14565.68,"count":20,"pct":2.49,"byMonth":{"2026-01":900.0,"2026-02":1290.43,"2026-03":1401.0,"2026-04":2396.35,"2026-05":2077.03,"2026-06":931.0,"2026-07":290.0,"2026-08":1523.0,"2026-09":1852.21,"2026-10":1169.66,"2026-11":735.0}},{"name":"Oblečení a obuv","total":6856.72,"count":6,"pct":1.17,"byMonth":{"2026-01":0.0,"2026-02":1383.14,"2026-03":1449.0,"2026-04":0.0,"2026-05":0.0,"2026-06":591.58,"2026-07":0.0,"2026-08":0.0,"2026-09":608.0,"2026-10":1366.0,"2026-11":1459.0}},{"name":"Předplatné a software","total":5478.0,"count":22,"pct":0.94,"byMonth":{"2026-01":498.0,"2026-02":498.0,"2026-03":498.0,"2026-04":498.0,"2026-05":498.0,"2026-06":498.0,"2026-07":498.0,"2026-08":498.0,"2026-09":498.0,"2026-10":498.0,"2026-11":498.0}},{"name":"Neznámí příjemci","total":5170.0,"count":3,"pct":0.88,"byMonth":{"2026-01":0.0,"2026-02":1850.0,"2026-03":0.0,"2026-04":0.0,"2026-05":940.0,"2026-06":0.0,"2026-07":0.0,"2026-08":0.0,"2026-09":0.0,"2026-10":2380.0,"2026-11":0.0}}],"totals":{"expenses":585410.53,"monthlyAvg":53219.14,"income":649647.61,"largest":{"name":"Hypotéka","total":203500.0,"pct":34.76}},"persons":[{"name":"NOVÁK JANA","count":7,"total":21453.44,"pct":3.66,"transactions":[{"date":"14.04.2026","amount":3659.95},{"date":"06.06.2026","amount":4010.4},{"date":"07.07.2026","amount":1918.36},{"date":"16.07.2026","amount":2246.67},{"date":"13.10.2026","amount":2406.42},{"date":"16.11.2026","amount":3449.0},{"date":"24.11.2026","amount":3762.64}]},{"name":"LUCIE BENEŠOVÁ","count":4,"total":15138.84,"pct":2.59,"transactions":[{"date":"18.01.2026","amount":3067.3},{"date":"05.02.2026","amount":4241.21},{"date":"16.09.2026","amount":3647.75},{"date":"08.10.2026","amount":4182.58}]},{"name":"DAVID HORÁK","count":4,"total":8978.86,"pct":1.53,"transactions":[{"date":"26.02.2026","amount":1466.74},{"date":"14.04.2026","amount":2699.43},{"date":"09.05.2026","amount":3294.91},{"date":"12.06.2026","amount":1517.78}]},{"name":"MARKÉTA KREJČÍ","count":3,"total":7096.8,"pct":1.21,"transactions":[{"date":"14.03.2026","amount":3341.62},{"date":"05.08.2026","amount":1384.7},{"date":"08.09.2026","amount":2370.48}]}],"personsTotal":52667.94,"unknowns":[{"date":"17.02.2026","amount":1850.0},{"date":"24.05.2026","amount":940.0},{"date":"11.10.2026","amount":2380.0}],"unknownsTotal":5170.0,"reconciliation":{"cardRows":339,"personalRows":119,"savingsRows":22,"totalRows":480,"statedRows":477,"statedCardRows":338,"statedPersonalRows":118,"statedSavingsRows":21,"expenseRows":416,"incomeRows":22,"ownTransferRows":42,"cardRepayments":245463.42,"cardInflows":245463.42,"savingsTransfers":115826.15,"savingsInflows":115826.15,"salaryTotal":638000.0,"interestTotal":11647.61,"incomeTotal":649647.61,"grossCardSpending":269423.42,"refundTotal":2139.0,"refundCount":2,"refunds":[{"date":"02.06.2026","amount":849.0,"message":"Vrácení zboží, Místo: SPORTISIMO BRNO"},{"date":"18.03.2026","amount":1290.0,"message":"Vrácení zboží, Místo: HELIOS.CZ BRNO"}],"categorySum":585410.53,"grandTotal":585410.53,"allOk":true}};
+
+const COLORS = [
+  "#2563eb", "#f97316", "#16a34a", "#e11d48", "#8b5cf6", "#0891b2",
+  "#ca8a04", "#db2777", "#0d9488", "#4f46e5", "#65a30d", "#dc2626",
+  "#7c3aed", "#0284c7", "#c026d3", "#64748b"
+];
+
+const colorMap = {};
+DATA.categories.forEach((c, i) => { colorMap[c.name] = COLORS[i % COLORS.length]; });
+
+let activeCategory = null;
+let activeMonth = null;
+
+function esc(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmt(value) {
+  const abs = Math.abs(value);
+  const text = abs.toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return value < 0 ? "\u2212" + text : text;
+}
+
+function fmtInt(value) {
+  return Math.round(value).toLocaleString("cs-CZ", { maximumFractionDigits: 0 });
+}
+
+function fmtPct(value) {
+  return value.toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+}
+
+function bindTips(root) {
+  const tip = document.getElementById("tooltip");
+  root.querySelectorAll("[data-tip]").forEach((el) => {
+    el.addEventListener("mouseenter", (e) => {
+      tip.textContent = el.dataset.tip;
+      tip.hidden = false;
+      positionTip(e);
+    });
+    el.addEventListener("mousemove", positionTip);
+    el.addEventListener("mouseleave", () => { tip.hidden = true; });
+  });
+}
+
+function positionTip(e) {
+  const tip = document.getElementById("tooltip");
+  if (tip.hidden) return;
+  const pad = 14;
+  let x = e.clientX + pad;
+  let y = e.clientY + pad;
+  const w = tip.offsetWidth;
+  const h = tip.offsetHeight;
+  if (x + w > window.innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = e.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+
+/* ---------- Summary ---------- */
+function renderSummary() {
+  const t = DATA.totals;
+  document.getElementById("generated").textContent = DATA.generated;
+  document.getElementById("summary").innerHTML = `
+    <div class="stat stat-primary">
+      <div class="stat-label">Celkové výdaje</div>
+      <div class="stat-value">${fmt(t.expenses)} <span class="unit">Kč</span></div>
+      <div class="stat-sub">${esc(DATA.period)} · netto po vrácení zboží</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Průměr za měsíc</div>
+      <div class="stat-value">${fmt(t.monthlyAvg)} <span class="unit">Kč</span></div>
+      <div class="stat-sub">${fmt(t.expenses)} / 11 měsíců</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Největší kategorie</div>
+      <div class="stat-value small-value">${esc(t.largest.name)}</div>
+      <div class="stat-sub">${fmt(t.largest.total)} Kč · ${fmtPct(t.largest.pct)} výdajů</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Příjmy celkem</div>
+      <div class="stat-value">${fmt(t.income)} <span class="unit">Kč</span></div>
+      <div class="stat-sub">plat 11× + úroky na spořicím účtu</div>
+    </div>`;
+}
+
+/* ---------- Monthly bar chart ---------- */
+function renderMonthlyChart() {
+  const months = DATA.months;
+  const W = 760, H = 330, L = 64, R = 16, T = 34, B = 48;
+  const plotW = W - L - R;
+  const plotH = H - T - B;
+  const maxVal = Math.max(...months.map((m) => m.total));
+  const step = 20000;
+  const niceMax = Math.ceil(maxVal / step) * step;
+  const y = (v) => T + plotH - (v / niceMax) * plotH;
+  const bandW = plotW / months.length;
+  const barW = Math.min(46, bandW * 0.62);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Barový graf výdajů po měsících">`;
+  for (let v = 0; v <= niceMax; v += step) {
+    const yy = y(v);
+    svg += `<line class="grid" x1="${L}" y1="${yy}" x2="${W - R}" y2="${yy}"/>`;
+    svg += `<text class="axis-label" x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmtInt(v)}</text>`;
+  }
+  svg += `<text class="axis-label" x="${L - 8}" y="${T - 12}" text-anchor="end">Kč</text>`;
+  months.forEach((m, i) => {
+    const x = L + i * bandW + (bandW - barW) / 2;
+    const yy = y(m.total);
+    const h = T + plotH - yy;
+    const tip = `${m.name} 2026: ${fmt(m.total)} Kč`;
+    svg += `<rect class="bar" data-month="${m.key}" data-tip="${esc(tip)}" x="${x}" y="${yy}" width="${barW}" height="${h}" rx="4"/>`;
+    svg += `<text class="bar-value" x="${x + barW / 2}" y="${yy - 6}" text-anchor="middle">${fmtInt(m.total)}</text>`;
+    svg += `<text class="axis-label" x="${x + barW / 2}" y="${T + plotH + 22}" text-anchor="middle">${esc(m.label)}</text>`;
+  });
+  svg += `</svg>`;
+
+  const wrap = document.getElementById("monthlyChart");
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll(".bar").forEach((bar) => {
+    bar.addEventListener("click", () => selectMonth(bar.dataset.month));
+  });
+}
+
+/* ---------- Category donut, bars, table ---------- */
+function renderCategories() {
+  const total = DATA.totals.expenses;
+  const cats = DATA.categories;
+
+  const radius = 78;
+  const circumference = 2 * Math.PI * radius;
+  let cumulative = 0;
+  let segments = "";
+  cats.forEach((c) => {
+    const length = (c.total / total) * circumference;
+    const tip = `${c.name}: ${fmt(c.total)} Kč · ${fmtPct(c.pct)} · ${c.count} položek`;
+    segments += `<circle class="seg" data-cat="${esc(c.name)}" data-tip="${esc(tip)}" cx="110" cy="110" r="${radius}" fill="none" stroke="${colorMap[c.name]}" stroke-width="30" stroke-dasharray="${length.toFixed(2)} ${(circumference - length).toFixed(2)}" stroke-dashoffset="${(-cumulative).toFixed(2)}" tabindex="0" role="button" aria-label="${esc(c.name)}"/>`;
+    cumulative += length;
+  });
+
+  document.getElementById("donut").innerHTML = `
+    <svg class="donut-svg" viewBox="0 0 220 220" role="img" aria-label="Donut graf výdajů podle kategorií">
+      <g transform="rotate(-90 110 110)">${segments}</g>
+      <text class="donut-total" x="110" y="107" text-anchor="middle">${fmt(total)}</text>
+      <text class="donut-sub" x="110" y="124" text-anchor="middle">Kč celkem</text>
+    </svg>`;
+
+  let barsHtml = "";
+  cats.forEach((c) => {
+    const tip = `${c.name}: ${fmt(c.total)} Kč (${fmtPct(c.pct)}), ${c.count} položek`;
+    barsHtml += `
+      <div class="hbar" data-cat="${esc(c.name)}" data-tip="${esc(tip)}" tabindex="0" role="button" aria-label="${esc(c.name)}">
+        <div class="hbar-label">${esc(c.name)}</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${c.pct.toFixed(2)}%;background:${colorMap[c.name]}"></div></div>
+        <div class="hbar-value">${fmt(c.total)}</div>
+        <div class="hbar-pct">${fmtPct(c.pct)}</div>
+      </div>`;
+  });
+  document.getElementById("catBars").innerHTML = barsHtml;
+
+  const countTotal = cats.reduce((sum, c) => sum + c.count, 0);
+  const body = document.getElementById("catBody");
+  body.innerHTML = cats.map((c) => `
+    <tr data-cat="${esc(c.name)}" tabindex="0" role="button">
+      <td><span class="dot" style="background:${colorMap[c.name]}"></span>${esc(c.name)}</td>
+      <td class="num">${c.count}</td>
+      <td class="num">${fmt(c.total)}</td>
+      <td class="num">${fmtPct(c.pct)}</td>
+    </tr>`).join("");
+  document.getElementById("catFoot").innerHTML = `
+    <tr>
+      <td>Celkem</td>
+      <td class="num">${countTotal}</td>
+      <td class="num">${fmt(total)}</td>
+      <td class="num">${fmtPct(100)}</td>
+    </tr>`;
+
+  bindTips(document.getElementById("donut"));
+  bindTips(document.getElementById("catBars"));
+
+  document.querySelectorAll("#donut .seg, #catBars .hbar, #catBody tr").forEach((el) => {
+    el.addEventListener("click", () => selectCategory(el.dataset.cat));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectCategory(el.dataset.cat);
+      }
+    });
+  });
+}
+
+/* ---------- Month x category matrix ---------- */
+function renderMatrix() {
+  const months = DATA.months;
+  const cats = DATA.categories;
+
+  let html = `<thead><tr><th class="sticky-col">Kategorie</th>`;
+  months.forEach((m) => {
+    const tip = `${m.name} 2026: ${fmt(m.total)} Kč`;
+    html += `<th class="num" data-month="${m.key}" data-tip="${esc(tip)}">${esc(m.label)}</th>`;
+  });
+  html += `<th class="num">Celkem</th></tr></thead><tbody>`;
+
+  cats.forEach((c) => {
+    html += `<tr data-cat="${esc(c.name)}">`;
+    html += `<td class="sticky-col"><span class="dot" style="background:${colorMap[c.name]}"></span>${esc(c.name)}</td>`;
+    months.forEach((m) => {
+      const v = c.byMonth[m.key] || 0;
+      if (v === 0) {
+        html += `<td class="num zero" data-month="${m.key}">\u2013</td>`;
+      } else {
+        const tip = `${c.name} · ${m.name} 2026: ${fmt(v)} Kč`;
+        html += `<td class="num" data-month="${m.key}" data-tip="${esc(tip)}">${fmt(v)}</td>`;
+      }
+    });
+    html += `<td class="num total-col">${fmt(c.total)}</td></tr>`;
+  });
+  html += `</tbody><tfoot><tr><td class="sticky-col">Celkem</td>`;
+  months.forEach((m) => {
+    html += `<td class="num" data-month="${m.key}">${fmt(m.total)}</td>`;
+  });
+  html += `<td class="num">${fmt(DATA.totals.expenses)}</td></tr></tfoot>`;
+
+  const table = document.getElementById("matrixTable");
+  table.innerHTML = html;
+
+  table.querySelectorAll("tbody tr").forEach((tr) => {
+    tr.addEventListener("click", () => selectCategory(tr.dataset.cat));
+    tr.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectCategory(tr.dataset.cat);
+      }
+    });
+    tr.setAttribute("tabindex", "0");
+    tr.setAttribute("role", "button");
+    tr.setAttribute("aria-label", `Kategorie ${tr.dataset.cat}`);
+  });
+}
+
+/* ---------- Persons ---------- */
+function renderPersons() {
+  const people = DATA.persons;
+  const personsTotal = DATA.personsTotal;
+  const totalCount = people.reduce((s, p) => s + p.count, 0);
+  const shareOfExpenses = (personsTotal / DATA.totals.expenses) * 100;
+
+  document.getElementById("personsPill").textContent =
+    `${totalCount} převodů · ${fmt(personsTotal)} Kč`;
+  document.getElementById("personsLead").innerHTML =
+    `Převody na osoby jsou součástí výdajů: celkem <strong>${fmt(personsTotal)} Kč</strong>, tj. ${fmtPct(shareOfExpenses)} celkových výdajů. Podíl v tabulce je počítán z celkové částky převodů na osoby.`;
+
+  let bodyHtml = "";
+  people.forEach((p, i) => {
+    const share = (p.total / personsTotal) * 100;
+    const color = COLORS[i % COLORS.length];
+    const tx = p.transactions.map((t) => `
+      <li><span>${esc(t.date)}</span><span class="num">${fmt(t.amount)} Kč</span></li>`).join("");
+    bodyHtml += `
+      <tr class="person-row">
+        <td><span class="dot" style="background:${color}"></span>${esc(p.name)}</td>
+        <td class="num">${p.count}</td>
+        <td class="num">${fmt(p.total)}</td>
+        <td>
+          <div class="share-cell">
+            <span class="num">${fmtPct(share)}</span>
+            <div class="mini-track"><div class="mini-fill" style="width:${share.toFixed(1)}%;background:${color}"></div></div>
+          </div>
+        </td>
+        <td><button class="btn-detail" type="button" data-index="${i}" aria-expanded="false">Zobrazit transakce</button></td>
+      </tr>
+      <tr class="detail-row" id="person-detail-${i}" hidden>
+        <td colspan="5"><ul class="tx-list">${tx}</ul></td>
+      </tr>`;
+  });
+  document.getElementById("personsBody").innerHTML = bodyHtml;
+  document.getElementById("personsFoot").innerHTML = `
+    <tr>
+      <td>Celkem</td>
+      <td class="num">${totalCount}</td>
+      <td class="num">${fmt(personsTotal)}</td>
+      <td class="num">${fmtPct(100)}</td>
+      <td></td>
+    </tr>`;
+
+  document.querySelectorAll(".btn-detail[data-index]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = btn.dataset.index;
+      const detail = document.getElementById("person-detail-" + idx);
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      detail.hidden = expanded;
+      btn.textContent = expanded ? "Zobrazit transakce" : "Skrýt transakce";
+    });
+  });
+}
+
+/* ---------- Unknown counterparties ---------- */
+function renderUnknowns() {
+  const items = DATA.unknowns;
+  const total = DATA.unknownsTotal;
+  document.getElementById("unknownsPill").textContent =
+    `${items.length} transakce · ${fmt(total)} Kč`;
+  document.getElementById("unknownsBody").innerHTML = items.map((u) => `
+    <tr>
+      <td>${esc(u.date)}</td>
+      <td class="num">${fmt(u.amount)}</td>
+      <td><span style="color:#5b6779">bez protistrany, poznámky a zprávy</span></td>
+    </tr>`).join("");
+  document.getElementById("unknownsFoot").innerHTML = `
+    <tr>
+      <td>Celkem</td>
+      <td class="num">${fmt(total)}</td>
+      <td></td>
+    </tr>`;
+}
+
+/* ---------- Methodology and reconciliation ---------- */
+function renderMethodology() {
+  const r = DATA.reconciliation;
+  const t = DATA.totals;
+  const net = t.income - t.expenses;
+  const refundsList = r.refunds.map((x) =>
+    `<li>${esc(x.date)} – ${fmt(x.amount)} Kč (${esc(x.message)})</li>`).join("");
+
+  document.getElementById("methodologyBody").innerHTML = `
+    <div class="callout">
+      <strong>Rozdíl v rozsahu dat:</strong> dodané soubory obsahují <strong>${r.totalRows} řádků</strong>
+      (kreditní karta ${r.cardRows}, osobní účet ${r.personalRows}, spořicí účet ${r.savingsRows}),
+      zatímco zadání uvádí 477 řádků (338 / 118 / 21). Rozdíl je +3 řádky. Všechny řádky jsou validní
+      (24 sloupců), mají unikátní ID transakce a žádné prázdné řádky; proto je zpracován celý soubor.
+    </div>
+
+    <h3>Pravidla zařazení</h3>
+    <ul>
+      <li><strong>Výdaje:</strong> transakce z kreditní karty (bankovní kategorie zachované, výběr z bankomatu → <em>Hotovost</em>),
+        platby z osobního účtu za provoz domácnosti (ČEZ, BRNO VODA, BRNOSKY PLYN, T-COM), hypotéka
+        (MBANK, A.S., 11× 18 500 Kč), pojištění (GENERALI CZECH REPUBLIC, 11× 1 400 Kč) a převody na osoby.
+        Hypotéka, pojištění i převody na osoby jsou výdaje.</li>
+      <li><strong>Vrácení zboží:</strong> kladné částky s textem „Vrácení“ na kartě jsou výdajové korekce
+        (v tabulkách se odečítají od útraty), nikoli příjem. Zůstávají v původní bankovní kategorii
+        <em>Nákupy a služby</em>. Celkem ${r.refundCount} vrácení za ${fmt(r.refundTotal)} Kč
+        snižují celkové výdaje. Konkrétně: <ul style="margin-top:4px">${refundsList}</ul></li>
+      <li><strong>Příjmy (mimo výdaje):</strong> plat TECHNOSYS BRNO S.R.O. 58 000 Kč 11× = ${fmt(r.salaryTotal)} Kč
+        a úroky na spořicím účtu („Zúčtování kladných úroků“) 11× = ${fmt(r.interestTotal)} Kč.
+        Celkové příjmy ${fmt(r.incomeTotal)} Kč. Příjmy nejsou součástí výdajových kategorií.</li>
+      <li><strong>Vlastní převody (nejsou výdaj ani příjem):</strong> splátky kreditní karty z osobního účtu
+        (10×) a převody na spořicí účet (11×). Do celkových výdajů se nezahrnují.</li>
+      <li><strong>Neznámí příjemci:</strong> 3 odchozí transakce z osobního účtu s prázdnou protistranou,
+        poznámkou i zprávou jsou uvedeny v samostatné sekci a zároveň zařazeny jako výdajová kategorie
+        <em>Neznámí příjemci</em> (${fmt(DATA.unknownsTotal)} Kč).</li>
+      <li><strong>Měsíční členění:</strong> podle data zaúčtování (datum zaúčtování) v měsících
+        leden–listopad 2026; 11 měsíců.</li>
+    </ul>
+
+    <h3>Kontrolní součty</h3>
+    <div class="table-wrap">
+      <table class="recon-table">
+        <thead>
+          <tr>
+            <th>Kontrola</th>
+            <th class="num">Jedna strana (Kč)</th>
+            <th class="num">Druhá strana (Kč)</th>
+            <th>Výsledek</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vlastní převody – splátky karty: osobní účet vs. karta</td>
+            <td class="num">${fmt(r.cardRepayments)}</td>
+            <td class="num">${fmt(r.cardInflows)}</td>
+            <td><span class="status-ok">OK</span></td>
+          </tr>
+          <tr>
+            <td>Vlastní převody – převody na spořicí účet: osobní vs. spořicí účet</td>
+            <td class="num">${fmt(r.savingsTransfers)}</td>
+            <td class="num">${fmt(r.savingsInflows)}</td>
+            <td><span class="status-ok">OK</span></td>
+          </tr>
+          <tr>
+            <td>Hrubé výdaje kartou minus vrácení (${fmt(r.refundTotal)} Kč)</td>
+            <td class="num">${fmt(r.grossCardSpending)}</td>
+            <td class="num">${fmt(r.grossCardSpending - r.refundTotal)}</td>
+            <td><span class="status-ok">netto</span></td>
+          </tr>
+          <tr>
+            <td>Součet výdajových kategorií vs. celkové výdaje</td>
+            <td class="num">${fmt(r.categorySum)}</td>
+            <td class="num">${fmt(r.grandTotal)}</td>
+            <td><span class="status-ok">OK</span></td>
+          </tr>
+          <tr>
+            <td>Celkem řádků = ${r.expenseRows} výdajových + ${r.incomeRows} příjmových + ${r.ownTransferRows} vlastních převodů (včetně zrcadlových příchozích převodů)</td>
+            <td class="num">${r.expenseRows + r.incomeRows + r.ownTransferRows}</td>
+            <td class="num">${r.totalRows}</td>
+            <td><span class="status-ok">OK</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="formula">
+      <div>Celkové výdaje = ${fmt(t.expenses)} Kč (součet kategorií, vrácení odečtena)</div>
+      <div>Průměr za měsíc = ${fmt(t.expenses)} / 11 = ${fmt(t.monthlyAvg)} Kč</div>
+      <div>Příjmy − výdaje (bez vlastních převodů) = ${fmt(t.income)} − ${fmt(t.expenses)} = ${fmt(net)} Kč</div>
+    </div>
+
+    <h3>Kontrola úplnosti</h3>
+    <p>Každá z ${r.totalRows} transakcí byla přiřazena právě jednou (na žádném řádku nechybí klasifikace
+    ani se řádky nedvojnásobují). Všechny částky jsou v CZK, data jsou česká a období je leden–listopad 2026.
+    Kategorie jsou unikátní a součet jejich netto hodnot je přesně roven celkovým výdajům.</p>
+
+    <h3>Vlastnosti uživatelského rozhraní</h3>
+    <ul>
+      <li>Interaktivní popisky (tooltipy) u měsíčních sloupců, položek donutového grafu, pruhů, buněk matice a měsíců.</li>
+      <li>Kliknutí na kategorii (v grafu, pruhu, tabulce nebo matici) zvýrazní tuto kategorii a potlačí ostatní.</li>
+      <li>Kliknutí na měsíční sloupec nebo pruh zvýrazní daný měsíc v matici.</li>
+      <li>„Zrušit filtr“ vyčistí aktivní výběr kategorie i měsíce.</li>
+    </ul>`;
+}
+
+/* ---------- Filtering ---------- */
+function selectCategory(name) {
+  activeCategory = activeCategory === name ? null : name;
+  applyFilters();
+}
+
+function selectMonth(key) {
+  activeMonth = activeMonth === key ? null : key;
+  applyFilters();
+}
+
+function applyFilters() {
+  document.querySelectorAll("[data-cat]").forEach((el) => {
+    const active = activeCategory === el.dataset.cat;
+    el.classList.toggle("is-active", activeCategory !== null && active);
+    el.classList.toggle("is-dim", activeCategory !== null && !active);
+  });
+  document.querySelectorAll("#matrixTable [data-month]").forEach((el) => {
+    const active = activeMonth === el.dataset.month;
+    el.classList.toggle("is-active-month", activeMonth !== null && active);
+  });
+  document.querySelectorAll("#monthlyChart .bar").forEach((bar) => {
+    const active = activeMonth === bar.dataset.month;
+    bar.classList.toggle("is-active-month", activeMonth !== null && active);
+    bar.classList.toggle("is-dim-month", activeMonth !== null && !active);
+  });
+
+  const info = document.getElementById("filterInfo");
+  const reset = document.getElementById("resetFilter");
+  const parts = [];
+  if (activeCategory) parts.push(`Kategorie: ${activeCategory}`);
+  if (activeMonth) parts.push(`Měsíc: ${monthLabel(activeMonth)} 2026`);
+  info.textContent = parts.length ? parts.join(" · ") : "Bez filtru";
+  reset.style.display = parts.length ? "inline-block" : "none";
+}
+
+function monthLabel(key) {
+  const m = DATA.months.find((x) => x.key === key);
+  return m ? m.name : key;
+}
+
+/* ---------- Init ---------- */
+renderSummary();
+renderMonthlyChart();
+renderCategories();
+renderMatrix();
+renderPersons();
+renderUnknowns();
+renderMethodology();
+bindTips(document.getElementById("monthlyChart"));
+bindTips(document.getElementById("matrixTable"));
+
+document.getElementById("resetFilter").addEventListener("click", () => {
+  activeCategory = null;
+  activeMonth = null;
+  applyFilters();
+});
+</script>
+</body>
+</html>

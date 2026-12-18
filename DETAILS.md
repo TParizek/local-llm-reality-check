@@ -1,8 +1,8 @@
 # Local LLM reality check: the details
 
-Everything behind the [summary](README.md): all ten reports, the scorecard, how the test was run, and the deeper findings.
+Everything behind the [summary](README.md): all eleven reports, the scorecard, how the test was run, and the deeper findings.
 
-**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-streaming-a-giant-model-from-ssd-works-at-2-tokenss) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Fine print](#fine-print)
+**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-deepseek-on-a-64-gb-macbook) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Fine print](#fine-print)
 
 ## The reports
 
@@ -26,6 +26,7 @@ Every model built its page from scratch. **Click a screenshot to open the real t
 </tr>
 <tr>
 <td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/thinkingcap_qwen_3_8_27b_dwq/report.html"><img src="assets/screenshots/thinkingcap_qwen_3_8_27b_dwq.png" alt="ThinkingCap Qwen3.8-27B report"></a><br><b>ThinkingCap Qwen3.8-27B</b><br>💻 34:36 · ✅ exact</td>
+<td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/deepseek_v4_1_flash_1214_sushi/report.html"><img src="assets/screenshots/deepseek_v4_1_flash_1214_sushi.png" alt="DeepSeek V4.1 Flash 1214 report"></a><br><b>DeepSeek V4.1 Flash 1214</b><br>💻 1:14:50 · ✅ exact</td>
 </tr>
 </table>
 
@@ -44,18 +45,19 @@ Every model built its page from scratch. **Click a screenshot to open the real t
 | ThinkingCap Qwen4-35B-A3B | 8:17 | ⚠️ labels | hover only | ✅ |
 | Qwen3.6-35B-A3B | 8:20 | ❌ +0.73% | cosmetic only | ❌ |
 | ThinkingCap Qwen3.8-27B | 34:36 | ✅ | highlight only | ✅ |
+| [DeepSeek V4.1 Flash 1214](deepseek_v4_1_flash_1214_sushi/README.md) | 1:14:50 | ✅ | category and month highlighting | ✅ |
 
-All ten reports open offline, make no external requests and throw no console errors.
+All eleven reports open offline, make no external requests and throw no console errors.
 
 ## How the test worked
 
 - 📝 **The job.** Classify 480 bank transactions and build one self-contained HTML report. The exact prompt is in [`prompt.md`](prompt.md).
 - 🗂 **The data.** Three synthetic Czech bank exports in [`Dataset/`](Dataset/). No real person, account or amount.
 - 🪤 **The traps.** Transfers between own accounts, card repayments, 2 refunds, 3 payments with no recipient, and a prompt that says 477 rows when the files hold 480.
-- 💻 **Local.** MacBook Pro 14-inch, M5 Max (40-core GPU), 64 GB, High Power mode. LM Studio + OpenCode.
+- 💻 **Local.** MacBook Pro 14-inch, M5 Max (40-core GPU), 64 GB. OpenCode used LM Studio for Qwen in High Power mode and Sushi 1.10.0 for DeepSeek.
 - ☁️ **Cloud.** Claude Code and OpenAI Codex CLI. The two GPT-6.2 models were run twice: in standard mode and with fast mode on.
-- 🧠 **Thinking level.** Cloud models at medium effort. Locally: Qwen3.8 at medium, Qwen4 at high (its default), Qwen3.6 with thinking on (it has no levels).
-- 🧩 **Two kinds of local model.** Qwen3.6 and Qwen4 are "A3B" mixture-of-experts models: 35B parameters, but only about 3B are used for each token, so they run fast. Qwen3.8-27B is a dense model that uses all 27B for every token. It is slower by design, not a weaker model.
+- 🧠 **Thinking level.** Cloud models at medium effort. Locally: Qwen3.8 at medium, Qwen4 at high (its default), Qwen3.6 and DeepSeek with thinking on.
+- 🧩 **Qwen models.** Qwen3.6 and Qwen4 are "A3B" mixture-of-experts models: 35B parameters, but only about 3B are used for each token, so they run fast. Qwen3.8-27B is a dense model that uses all 27B for every token. It is slower by design, not a weaker model.
 - 🎯 **Scoring.** One run per model and mode, checked against an independent recalculation of every number.
 
 ## Findings in depth
@@ -80,8 +82,8 @@ A 64 GB laptop produced correct, usable reports with no data leaving the machine
 ![Tokens generated to finish the task](assets/charts/tokens.svg)
 
 - **Slower per token.** The dense Qwen3.8-27B ran at 15 tokens/s end to end, because it computes with all 27B parameters on every token. The two A3B models use about 3B per token and ran at 51 to 56.
-- **More tokens for the same job.** Local models generated 25K to 31K tokens. Cloud models needed 4K to 20K.
-- The small local models were actually **faster per token than GPT-6.2 in standard mode**. They still lost, because they needed about 3 to 5 times more tokens.
+- **More tokens for the same job.** The Qwen runs generated 25K to 31K tokens. DeepSeek generated 89.8K in OpenCode. Cloud models needed 4K to 20K.
+- The two A3B models were **faster per token than GPT-6.2 in standard mode**. They still lost, because they needed about 3 to 5 times more tokens.
 - **Fast mode helps the cloud further.** GPT-6.2 with fast mode on ran about 1.4 to 1.7 times faster per token.
 - **Cloud was cheap too.** Roughly $0.20 to $1.50 per run at API list prices, estimated from the logged token counts.
 
@@ -107,13 +109,24 @@ What matching Claude Sonnet at home would take:
 
 **Sonnet-level local AI lives in a server room, not on a desk.**
 
-### 5. Streaming a giant model from SSD works, at 2 tokens/s
+### 5. DeepSeek on a 64 GB MacBook
 
-[Colibri](https://github.com/JustVugg/colibri) keeps a 744B model on disk and reads only the parts each token needs. It really does run GLM on a MacBook.
+[DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) produced an [exact report](https://tparizek.github.io/local-llm-reality-check/deepseek_v4_1_flash_1214_sushi/report.html) on the same laptop. All 176 month-by-category cells matched an independent calculation. The chart and table labels were correct, and clicking a category or month highlighted it in the matrix.
 
-- **About 2 tokens/s** on an M5 Max with 128 GB. An older 64 GB Mac got 0.1 to 0.6.
-- My local runs generated 25K to 31K tokens. At 2 tokens/s that is roughly **3.5 to 4.5 hours** of generation.
-- Reading the prompt is slower still, and an agent re-reads a long prompt on every step.
+**How 763B parameters fit.** The checkpoint includes a 552B backbone, 196B of lookup memory and roughly 15B in other components. The [model architecture](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) activates about 8B parameters per input token and 16B per generated token. Each layer selects six of 384 routed experts and also uses one shared expert.
+
+The [Sushi package](https://huggingface.co/beamster/DeepSeek-V4.1-Flash-1214-Sushi-STQ-1.75bpw) keeps all 40 layers and compresses the routed expert weights to an average of 1.75 bits each. The download took about 332 GB on disk. With a 46 GiB streaming budget, Sushi cached 108 experts per layer in memory and fetched others from the internal SSD as needed. Vision was off. Quantization can affect accuracy, so this result applies to this build.
+
+**Where the time went.** The first correct HTML appeared after 1:04:09. OpenCode finished at **1:14:50** after further edits and validation. One generation reached the 65,536-token context limit. OpenCode continued with a shorter history. Sandbox restrictions caused retries during shell and browser checks. I verified the final page independently in offline Chrome. Timing excludes the download, model startup and warm-up.
+
+| What was counted | Generated tokens | Tokens/s over the full session |
+|---|---:|---:|
+| OpenCode steps, used in the comparison charts | 89,821 | 20.0 |
+| All 57 streamed Sushi requests, including auxiliary work | 100,908 | 22.5 |
+
+OpenCode recorded 60,133 reasoning tokens and 29,688 output tokens. DeepSeek generated nearly three times as many tokens as Qwen3.8 and took 2.16 times as long. [Run notes and verification](deepseek_v4_1_flash_1214_sushi/README.md)
+
+**Other SSD results depend on the setup.** [Colibri users reported about 2 tokens/s](https://github.com/JustVugg/colibri/issues/387) for GLM on a 128 GB M5 Max. The model, engine and workload differ, so that figure cannot predict DeepSeek’s speed.
 
 ### 6. Long context halves the speed
 
@@ -152,7 +165,7 @@ Local models ran in OpenCode, the cloud models in Codex CLI and Claude Code. To 
 - One task. Data wrangling plus a single HTML page. Not a coding benchmark.
 - Different harnesses. OpenCode, Claude Code and Codex CLI each add their own overhead.
 - Thinking levels are not identical. Cloud and Qwen3.8 ran at medium, Qwen4 at high, Qwen3.6 has only on or off. LM Studio ignores the level sent over its API, so I set it in the chat template and checked the prompts it built.
-- Quantized local models. 4-bit and 6-bit builds, which can score lower than the originals.
+- Qwen used 4-bit and 6-bit builds. DeepSeek used mixed precision with 1.75-bit routed experts.
 - Hardware numbers in section 4 are from public sources, not my own tests. An RTX 5090 desktop is reportedly much faster than any of these for 30B-class models.
 
 </details>
@@ -166,6 +179,7 @@ Dataset/                              synthetic bank exports (3 CSV files)
 <model>/report.html                   what each model produced, plus its scripts
 assets/charts/                        charts for README and DETAILS (python3 assets/make_charts.py)
 assets/screenshots/                   report thumbnails
+benchmarks/sushi/                    DeepSeek runner and independent checks
 ```
 
 | Folder | Model | Runs on |
@@ -177,6 +191,7 @@ assets/screenshots/                   report thumbnails
 | `gpt_6_2_astra_med_fast` | GPT-6.2-Astra, medium effort, fast mode | Codex CLI |
 | `gpt_sol_6_2_med` | GPT-6.2-Sol, medium effort | Codex CLI |
 | `gpt_6_2_sol_med_fast` | GPT-6.2-Sol, medium effort, fast mode | Codex CLI |
+| `deepseek_v4_1_flash_1214_sushi` | DeepSeek V4.1 Flash 1214, STQ 1.75 bpw, thinking on | Sushi + OpenCode |
 | `qwen_3_6_35b_a3b` | Qwen3.6-35B-A3B, 6-bit MLX, thinking on | LM Studio + OpenCode |
 | `thinkingcap_qwen_4_35b_a3b` | BottleCap ThinkingCap Qwen4-35B-A3B, Q4_K_M GGUF, high effort | LM Studio + OpenCode |
 | `thinkingcap_qwen_4_35b_a3b_codex` | same model, harness test for section 7 | LM Studio + Codex CLI |

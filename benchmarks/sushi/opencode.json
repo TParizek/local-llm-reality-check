@@ -1,0 +1,27 @@
+{
+  "enabled_providers": ["sushi"],
+  "model": "sushi/beamster/DeepSeek-V4.1-Flash-1214-Sushi-STQ-1.75bpw",
+  "small_model": "sushi/beamster/DeepSeek-V4.1-Flash-1214-Sushi-STQ-1.75bpw",
+  "share": "disabled",
+  "permission": {"external_directory": "deny", "webfetch": "deny", "websearch": "deny"},
+  "provider": {
+    "sushi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:19417/v1",
+        "apiKey": "local",
+        "timeout": 3600000,
+        "chunkTimeout": 3600000
+      },
+      "models": {
+        "beamster/DeepSeek-V4.1-Flash-1214-Sushi-STQ-1.75bpw": {
+          "name": "DeepSeek V4.1 Flash 1214",
+          "tool_call": true,
+          "reasoning": true,
+          "interleaved": {"field": "reasoning_content"},
+          "limit": {"context": 65536, "output": 16384}
+        }
+      }
+    }
+  }
+}
