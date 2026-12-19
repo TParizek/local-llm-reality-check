@@ -1,8 +1,8 @@
 # Local LLM reality check: the details
 
-Everything behind the [summary](README.md): all eleven reports, the scorecard, how the test was run, and the deeper findings.
+Everything behind the [summary](README.md): all eleven baseline reports, the scorecard, how the test was run, and the deeper findings.
 
-**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-deepseek-on-a-64-gb-macbook) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Fine print](#fine-print)
+**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-deepseek-on-a-64-gb-macbook) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Tuning Qwen4](#8-tuning-qwen4-on-the-same-macbook) · [Fine print](#fine-print)
 
 ## The reports
 
@@ -47,7 +47,7 @@ Every model built its page from scratch. **Click a screenshot to open the real t
 | ThinkingCap Qwen3.8-27B | 34:36 | ✅ | highlight only | ✅ |
 | [DeepSeek V4.1 Flash 1214](deepseek_v4_1_flash_1214_sushi/README.md) | 1:14:50 | ✅ | category and month highlighting | ✅ |
 
-All eleven reports open offline, make no external requests and throw no console errors.
+All eleven baseline reports open offline, make no external requests and throw no console errors.
 
 ## How the test worked
 
@@ -156,15 +156,49 @@ Local models ran in OpenCode, the cloud models in Codex CLI and Claude Code. To 
 - **Bigger instructions, bigger context.** Claude Code's built-in prompt pushed the context to 70K tokens, against 45K in Codex.
 - **It is one run per harness.** Read the ranking of harnesses as a hint, not a result.
 
+### 8. Tuning Qwen4 on the same MacBook
+
+The fastest follow-up took **3:22**, down from **8:17** for the original ThinkingCap Qwen4-35B-A3B run. It got all 176 cells in the month-by-category table right, including the month labels. I kept these five extra runs separate from the main comparison so that testing Qwen4 more often would not give it an advantage.
+
+![Qwen4 took 8:17 in the baseline and 3:22 with oMLX, MTP and low thinking effort](assets/charts/qwen4_tuning.svg)
+
+The baseline link opens the original Czech report. The five follow-up links show static previews of the summaries, charts and tables. Individual transactions and payees stay out of these previews. The speed column includes time spent reading prompts, running tools and checking the page.
+
+| Qwen4 report | Tokens | Tokens/s | Time | What I found |
+|---|---:|---:|---:|---|
+| [GGUF baseline](https://tparizek.github.io/local-llm-reality-check/thinkingcap_qwen_4_35b_a3b/report.html) | 27,871 | 56.1 | 8:17 | Correct amounts, wrong month labels |
+| [MLX](https://tparizek.github.io/local-llm-reality-check/assets/reports/qwen4_mlx_4bit.html) | 29,485 | 49.1 | 10:01 | Exact |
+| [MLX repeat](https://tparizek.github.io/local-llm-reality-check/assets/reports/qwen4_mlx_4bit_run2.html) | 32,686 | 48.9 | 11:09 | January under February, November under `undefined` |
+| [oMLX](https://tparizek.github.io/local-llm-reality-check/assets/reports/qwen4_omlx_off.html) | 56,057 | 88.0 | 10:37 | Exact, August abbreviated “Spr” instead of “Srp” |
+| [oMLX + MTP](https://tparizek.github.io/local-llm-reality-check/assets/reports/qwen4_omlx_mtp.html) | 49,773 | 119.9 | 6:55 | Exact after fixing its own refund error |
+| [oMLX + MTP, low effort](https://tparizek.github.io/local-llm-reality-check/assets/reports/qwen4_omlx_mtp_low.html) | 25,472 | 126.1 | **3:22** | Exact on the first calculation |
+
+- **Switching to MLX alone took longer.** The same MLX weights ran faster in the oMLX engine, but that run generated twice as many tokens as the baseline.
+- **Speculative decoding helped.** Multi-token prediction (MTP) lets the model propose several tokens and check them together. On a separate 512-token coding test, enabling MTP in oMLX raised median generation speed from 115 to 189 tokens/s, a 65% gain.
+- **The largest time saving came with lower thinking effort.** The two MTP runs had similar effective speeds. The low-effort run generated 49% fewer tokens and finished 3:33 sooner.
+
+<details>
+<summary><b>Settings, checks and limits of the comparison</b></summary>
+
+All runs used [the same prompt](prompt.md), [three CSVs](Dataset/) and OpenCode on a 64 GB M5 Max. The baseline used Q4_K_M GGUF with llama.cpp. The follow-ups used [BottleCap’s MLX 4-bit checkpoint](https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B-MLX-4bit/tree/d0c2fbd5999f32554daf3912a62b5544dd132479) with its compatibility tokenizer, a 262,144-token context and a fresh workspace for each run. The per-request output limit rose from 16,384 in the baseline to 32,768 in the follow-ups. Timing excludes model loading and warm-up.
+
+- MLX run 1 used Automatic power mode. Run 2 and both oMLX configurations at high effort used High Power, as did the low-effort run. The two MLX runs used LM Studio’s MLX 1.16.0 engine.
+- oMLX with and without MTP used LM Studio’s M5 runtime 0.9.0. The draft depth was two tokens. For the short test I asked for a Python function to print the first 100 primes. I used temperature zero, a 512-token limit, one warm-up and three timed generations per mode. The unrounded medians were 114.57 and 188.94 tokens/s.
+- Low effort used the bundled oMLX runtime directly because LM Studio ignored the effort setting. On a separate 256-token probe, low used 71 reasoning tokens on both attempts and high used all 256. I compared combined output and reasoning tokens because the endpoints classified reasoning differently.
+
+Only standard MLX ran twice. The endpoint, number of tool calls and time spent validating the report varied. These runs show what worked on this task, but cannot isolate the effect of thinking effort or predict how often a model will get the labels right.
+
+</details>
+
 ## Fine print
 
 <details>
 <summary><b>Caveats</b></summary>
 
-- One run per model and mode, and reruns may vary a lot.
+- The main scorecard uses one run per model and mode. Section 8 shows how much repeats can vary.
 - One task. Data wrangling plus a single HTML page. Not a coding benchmark.
 - Different harnesses. OpenCode, Claude Code and Codex CLI each add their own overhead.
-- Thinking levels are not identical. Cloud and Qwen3.8 ran at medium, Qwen4 at high, Qwen3.6 has only on or off. LM Studio ignores the level sent over its API, so I set it in the chat template and checked the prompts it built.
+- Thinking levels varied in the main comparison. Cloud and Qwen3.8 ran at medium, Qwen4 at high, Qwen3.6 has only on or off. LM Studio ignores the level sent over its API, so I set it in the chat template and checked the prompts it built.
 - Qwen used 4-bit and 6-bit builds. DeepSeek used mixed precision with 1.75-bit routed experts.
 - Hardware numbers in section 4 are from public sources, not my own tests. An RTX 5090 desktop is reportedly much faster than any of these for 30B-class models.
 

@@ -3,7 +3,7 @@
 <h1>Local LLM reality check</h1>
 
 <p><b>Can a laptop replace cloud AI when the data is too private to share?</b><br>
-I gave 9 models the same synthetic bank statements and the same job: build a spending report. Four ran on my MacBook, five in the cloud. Two of the cloud models also ran in a fast mode, so there are eleven runs.</p>
+I gave 9 models the same synthetic bank statements and the same job: build a spending report. Four ran on my MacBook, five in the cloud. Two of the cloud models also ran in a fast mode, bringing the main comparison to eleven runs.</p>
 
 <img src="assets/charts/hero.svg" alt="3 of 4 local models got every number right. Local runs took 8 to 75 minutes versus 1 to 4 in the cloud. A server that runs a cloud-class model fast costs about 7 to 12M Kč.">
 
@@ -26,23 +26,25 @@ I gave 9 models the same synthetic bank statements and the same job: build a spe
 </tr>
 </table>
 
-Click a screenshot to open the report. All five cloud models were exact: [see all eleven reports](DETAILS.md#the-reports).
+Click a screenshot to open the report. All five cloud models were exact: [see all eleven baseline reports](DETAILS.md#the-reports).
 
 > ⚠️ **Check the output.** The wrong report looks just as finished as the right ones. It added two refunds instead of subtracting them, and nothing on the page gives that away.
 
 ## 2. How slow is it?
 
-**Local took 8 to 75 minutes. Cloud took 1 to 4.**
+**In the main comparison, local runs took 8 to 75 minutes and cloud runs took 1 to 4.**
 
 **A 763B model on a 64 GB MacBook.** Sushi stored the 332 GB quantized model on the internal SSD and loaded weights as needed. DeepSeek V4.1 Flash 1214 activates about 16B of its 763B parameters per generated token. The first correct report took 1:04:09. The full session took 1:14:50, more than twice Qwen3.8’s 34:36 for the same accuracy. [How it fit and what took so long](DETAILS.md#5-deepseek-on-a-64-gb-macbook)
 
 ![Time to finish the task](assets/charts/time.svg)
 
+**Follow-up.** On the same MacBook, Qwen4 finished in **3:22** with oMLX, speculative decoding and low thinking effort. That put it within the cloud range for this task, with every number and month label correct. [See the five follow-up runs](DETAILS.md#8-tuning-qwen4-on-the-same-macbook).
+
 ## 3. Why is it slow?
 
 **DeepSeek generated more tokens than any other model.** OpenCode logged 89,821 tokens, including 60,133 for reasoning. DeepSeek averaged 20 tokens/s against Qwen3.8’s 15, but generated almost three times as many tokens.
 
-**They write more.** Qwen4 wrote about as fast as GPT-6.2-Astra in fast mode (56 vs 60 tokens per second). It took eight times longer because it wrote seven times more.
+**They write more.** In the baseline, Qwen4 wrote about as fast as GPT-6.2-Astra in fast mode (56 vs 60 tokens per second). It took eight times longer because it wrote seven times more.
 
 ![Tokens generated to finish the task](assets/charts/tokens.svg)
 
@@ -62,7 +64,7 @@ Cheaper machines run smaller models quickly, but those are the models from secti
 
 ## More
 
-- **[All eleven reports and the scorecard](DETAILS.md#the-reports)**
+- **[All eleven baseline reports and the scorecard](DETAILS.md#the-reports)**
 - **[How the test worked](DETAILS.md#how-the-test-worked)**: the prompt, the synthetic data, the traps, the setup
 - **[Deep dives](DETAILS.md#findings-in-depth)**: the bug behind the wrong total, speed per token, hardware prices, running DeepSeek from disk, why long sessions get slow, and the same model in three different apps
-- **[Caveats and sources](DETAILS.md#fine-print)**: one run per model, one task, and where the hardware numbers come from
+- **[Caveats and sources](DETAILS.md#fine-print)**: one task, repeated runs, and where the hardware numbers come from

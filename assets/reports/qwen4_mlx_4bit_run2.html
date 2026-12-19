@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 · Přehled výdajů</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1c2333; --muted:#68718a;
+    --line:#e3e7f0; --accent:#2f6fed; --good:#188a4e;
+    --radius:14px; --shadow:0 1px 3px rgba(28,35,51,.08),0 8px 24px rgba(28,35,51,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px;}
+  header.hero{margin-bottom:26px;}
+  header.hero h1{font-size:26px;margin:0 0 4px;}
+  header.hero .sub{color:var(--muted);font-size:14px;}
+  h2{font-size:19px;margin:38px 0 14px;}
+  h2 .hint{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:20px;}
+  /* summary cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .stat{padding:18px 20px;}
+  .stat .label{color:var(--muted);font-size:13px;margin-bottom:6px;}
+  .stat .value{font-size:24px;font-weight:700;letter-spacing:-.01em;}
+  .stat .note{color:var(--muted);font-size:12.5px;margin-top:4px;}
+  /* charts */
+  .chart-row{display:flex;gap:18px;flex-wrap:wrap;}
+  .chart-col{flex:1 1 380px;min-width:320px;}
+  svg{display:block;width:100%;height:auto;}
+  .bar{transition:opacity .15s;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+        border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;
+        background:#fff;transition:background .15s,border-color .15s;}
+  .chip:hover{border-color:var(--accent);}
+  .chip.active{background:#eaf1ff;border-color:var(--accent);font-weight:600;}
+  .chip.dim{opacity:.45;}
+  .swatch{width:10px;height:10px;border-radius:3px;flex:none;}
+  /* tables */
+  table{border-collapse:collapse;width:100%;font-size:13.5px;}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;
+        white-space:nowrap;font-variant-numeric:tabular-nums;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{color:var(--muted);font-weight:600;font-size:12px;border-bottom:2px solid var(--line);}
+  tbody tr:hover{background:#f7f9ff;}
+  tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:none;}
+  .tbl-scroll{overflow-x:auto;}
+  tr.sel-row{background:#eaf1ff !important;}
+  .bar-cell{position:relative;}
+  .mini-bar{display:inline-block;height:8px;border-radius:4px;background:var(--accent);
+            vertical-align:middle;margin-right:8px;min-width:2px;}
+  .pct{color:var(--muted);}
+  /* tooltip */
+  #tip{position:fixed;pointer-events:none;background:#1c2333;color:#fff;font-size:12.5px;
+       padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:10;
+       max-width:280px;white-space:normal;line-height:1.45;}
+  #tip b{color:#9db9ff;}
+  .filter-bar{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:13px;color:var(--muted);}
+  .filter-bar button{border:1px solid var(--accent);color:var(--accent);background:#fff;
+       border-radius:8px;padding:4px 12px;font-size:13px;cursor:pointer;}
+  .filter-bar button:hover{background:#eaf1ff;}
+  .note-box{font-size:13.5px;color:#3c4560;}
+  .note-box ul{margin:8px 0 0;padding-left:20px;}
+  .note-box li{margin-bottom:5px;}
+  footer{margin-top:40px;color:var(--muted);font-size:12.5px;}
+  .ok{color:var(--good);font-weight:600;}
+</style>
+<style>body *{cursor:default!important;animation:none!important}</style></head>
+<body><div style="font: 14px system-ui; text-align: center; padding: 12px; background: rgb(24, 51, 69); color: white;">Qwen4 · Statický náhled ze syntetických dat · Souhrn, grafy a tabulky</div>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Přehled osobních financí</h1>
+  <div class="sub">Ukázková data &nbsp;·&nbsp; leden–listopad 2026 &nbsp;·&nbsp;
+    účet osobní, kreditní karta a spořicí účet (ČSOB) &nbsp;·&nbsp;
+    <span id="tx-count">480</span> transakcí</div>
+</header>
+
+<!-- 1) summary cards -->
+<section class="cards" id="summary">
+    <div class="card stat">
+      <div class="label">Celkové výdaje (I.–XI. 2026)</div>
+      <div class="value">585&nbsp;411 Kč</div>
+      <div class="note">416 výdajových transakcí z 480</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Průměrně měsíčně</div>
+      <div class="value">53&nbsp;219 Kč</div>
+      <div class="note">za 11 měsíců</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Největší kategorie</div>
+      <div class="value">Hypotéka</div>
+      <div class="note">203&nbsp;500 Kč · 34,8&nbsp;% výdajů</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Příjmy za období</div>
+      <div class="value">649&nbsp;648 Kč</div>
+      <div class="note">mzda a úroky ze spoření</div>
+    </div></section>
+
+<!-- 2) monthly trend -->
+<h2>Měsíční výdaje</h2>
+<div class="card">
+  <div id="monthly-chart"><svg viewBox="0 0 960 300" role="img" aria-label="Měsíční výdaje"><line x1="70" y1="266" x2="944" y2="266" stroke="#e3e7f0"></line><text x="62" y="270" text-anchor="end" font-size="11" fill="#68718a">0&nbsp;tys.</text><line x1="70" y1="204" x2="944" y2="204" stroke="#e3e7f0"></line><text x="62" y="208" text-anchor="end" font-size="11" fill="#68718a">20&nbsp;tys.</text><line x1="70" y1="142" x2="944" y2="142" stroke="#e3e7f0"></line><text x="62" y="146" text-anchor="end" font-size="11" fill="#68718a">40&nbsp;tys.</text><line x1="70" y1="80" x2="944" y2="80" stroke="#e3e7f0"></line><text x="62" y="84" text-anchor="end" font-size="11" fill="#68718a">60&nbsp;tys.</text><line x1="70" y1="18" x2="944" y2="18" stroke="#e3e7f0"></line><text x="62" y="22" text-anchor="end" font-size="11" fill="#68718a">80&nbsp;tys.</text><g class="bar" data-m="1"><rect x="84.30181818181818" y="122.9784" width="50.85090909090909" height="143.0216" rx="4" fill="#2f6fed"></rect></g><text x="109.72727272727272" y="290" text-anchor="middle" font-size="12" fill="#68718a">Led</text><g class="bar" data-m="2"><rect x="163.75636363636363" y="91.95924199999999" width="50.85090909090909" height="174.040758" rx="4" fill="#2f6fed"></rect></g><text x="189.1818181818182" y="290" text-anchor="middle" font-size="12" fill="#68718a">Úno</text><g class="bar" data-m="3"><rect x="243.2109090909091" y="110.82317600000002" width="50.85090909090909" height="155.17682399999998" rx="4" fill="#2f6fed"></rect></g><text x="268.6363636363636" y="290" text-anchor="middle" font-size="12" fill="#68718a">Bře</text><g class="bar" data-m="4"><rect x="322.66545454545457" y="97.02368100000001" width="50.85090909090909" height="168.976319" rx="4" fill="#2f6fed"></rect></g><text x="348.0909090909091" y="290" text-anchor="middle" font-size="12" fill="#68718a">Dub</text><g class="bar" data-m="5"><rect x="402.12" y="112.40030100000001" width="50.85090909090909" height="153.599699" rx="4" fill="#2f6fed"></rect></g><text x="427.54545454545456" y="290" text-anchor="middle" font-size="12" fill="#68718a">Kvě</text><g class="bar" data-m="6"><rect x="481.57454545454544" y="87.20449299999999" width="50.85090909090909" height="178.79550700000001" rx="4" fill="#2f6fed"></rect></g><text x="507" y="290" text-anchor="middle" font-size="12" fill="#68718a">Čvn</text><g class="bar" data-m="7"><rect x="561.0290909090909" y="57.90499799999995" width="50.85090909090909" height="208.09500200000005" rx="4" fill="#2f6fed"></rect></g><text x="586.4545454545454" y="290" text-anchor="middle" font-size="12" fill="#68718a">Čvc</text><g class="bar" data-m="8"><rect x="640.4836363636363" y="123.74096899999998" width="50.85090909090909" height="142.25903100000002" rx="4" fill="#2f6fed"></rect></g><text x="665.9090909090908" y="290" text-anchor="middle" font-size="12" fill="#68718a">Srp</text><g class="bar" data-m="9"><rect x="719.9381818181818" y="105.04074600000001" width="50.85090909090909" height="160.959254" rx="4" fill="#2f6fed"></rect></g><text x="745.3636363636363" y="290" text-anchor="middle" font-size="12" fill="#68718a">Zář</text><g class="bar" data-m="10"><rect x="799.3927272727273" y="99.601269" width="50.85090909090909" height="166.398731" rx="4" fill="#2f6fed"></rect></g><text x="824.8181818181818" y="290" text-anchor="middle" font-size="12" fill="#68718a">Říj</text><g class="bar" data-m="11"><rect x="878.8472727272726" y="102.550082" width="50.85090909090909" height="163.449918" rx="4" fill="#2f6fed"></rect></g><text x="904.2727272727271" y="290" text-anchor="middle" font-size="12" fill="#68718a">Lis</text></svg></div>
+  <div class="filter-bar" id="filter-bar" style="display:none">
+    Filtrováno: <b id="filter-name"></b>
+
+  </div>
+</div>
+
+<!-- 3) category structure -->
+<h2>Struktura výdajů podle kategorií </h2>
+<div class="card chart-row">
+  <div class="chart-col" style="max-width:340px"><div id="donut"><svg viewBox="0 0 340 340" role="img" aria-label="Struktura výdajů"><path d="M170,20 A150,150 0 0 1 292.65776968132946,256.3427561339221 L245.23009873788206,222.95689042880554 A92,92 0 0 0 170,78 Z" fill="#2f6fed" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Hypotéka" style="cursor:pointer"></path><path d="M292.65776968132946,256.3427561339221 A150,150 0 0 1 227.3268974441994,308.6132274691786 L205.16049709910897,255.01611284776288 A92,92 0 0 0 245.23009873788206,222.95689042880554 Z" fill="#e8710a" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Převody na osoby" style="cursor:pointer"></path><path d="M227.3268974441994,308.6132274691786 A150,150 0 0 1 147.58270726868818,318.3154239672957 L156.25072712479542,260.96679336660804 A92,92 0 0 0 205.16049709910897,255.01611284776288 Z" fill="#188a4e" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Restaurace" style="cursor:pointer"></path><path d="M147.58270726868818,318.3154239672957 A150,150 0 0 1 75.20464655960774,286.24904716216435 L111.85884988989275,241.29941559279413 A92,92 0 0 0 156.25072712479542,260.96679336660804 Z" fill="#c0392b" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Potraviny" style="cursor:pointer"></path><path d="M75.20464655960774,286.24904716216435 A150,150 0 0 1 34.44660831109226,234.2283270966445 L86.86058643080325,209.39337395260864 A92,92 0 0 0 111.85884988989275,241.29941559279413 Z" fill="#7d3cec" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Provoz domácnosti" style="cursor:pointer"></path><path d="M34.44660831109226,234.2283270966445 A150,150 0 0 1 20.21686781282557,178.06308329359365 L78.13301225853301,174.9453577534041 A92,92 0 0 0 86.86058643080325,209.39337395260864 Z" fill="#0e9aa7" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Tankování" style="cursor:pointer"></path><path d="M20.21686781282557,178.06308329359365 A150,150 0 0 1 23.67215474835544,137.0127038996713 L80.25225491232467,149.76779172513173 A92,92 0 0 0 78.13301225853301,174.9453577534041 Z" fill="#d6488f" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Nákupy a služby" style="cursor:pointer"></path><path d="M23.67215474835544,137.0127038996713 A150,150 0 0 1 37.672848303491946,99.36343068997937 L88.83934695947507,126.676237489854 A92,92 0 0 0 80.25225491232467,149.76779172513173 Z" fill="#8a6d1d" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Zdraví" style="cursor:pointer"></path><path d="M37.672848303491946,99.36343068997937 A150,150 0 0 1 57.09837641929333,71.2415907740489 L100.75367087049992,109.42817567475 A92,92 0 0 0 88.83934695947507,126.676237489854 Z" fill="#5a6b8c" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Dovolená" style="cursor:pointer"></path><path d="M57.09837641929333,71.2415907740489 A150,150 0 0 1 76.89218092863636,52.39500849124552 L112.89387096956364,97.86893854129725 A92,92 0 0 0 100.75367087049992,109.42817567475 Z" fill="#3aa76d" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Hotovost" style="cursor:pointer"></path><path d="M76.89218092863636,52.39500849124552 A150,150 0 0 1 97.51138665058173,38.67825414395929 L125.54031714569012,89.4559958749617 A92,92 0 0 0 112.89387096956364,97.86893854129725 Z" fill="#b23a48" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Pojištění" style="cursor:pointer"></path><path d="M97.51138665058173,38.67825414395929 A150,150 0 0 1 119.38200573281536,28.798659155207503 L138.9542968494601,83.39651094852728 A92,92 0 0 0 125.54031714569012,89.4559958749617 Z" fill="#6f4ef2" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Sport a výbava" style="cursor:pointer"></path><path d="M119.38200573281536,28.798659155207503 A150,150 0 0 1 141.98389187877171,22.63956539918985 L152.81678701898,79.61893344483643 A92,92 0 0 0 138.9542968494601,83.39651094852728 Z" fill="#0f8b8d" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Volný čas a zábava" style="cursor:pointer"></path><path d="M141.98389187877171,22.63956539918985 A150,150 0 0 1 152.89461534017627,20.97850552474162 L159.50869740864147,78.60015005517485 A92,92 0 0 0 152.81678701898,79.61893344483643 Z" fill="#c96f2e" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Oblečení a obuv" style="cursor:pointer"></path><path d="M152.89461534017627,20.97850552474162 A150,150 0 0 1 161.68086356165435,20.230871108495165 L164.89759631781467,78.1416009465437 A92,92 0 0 0 159.50869740864147,78.60015005517485 Z" fill="#7a8b99" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Předplatné a software" style="cursor:pointer"></path><path d="M161.68086356165435,20.230871108495165 A150,150 0 0 1 169.99999999999957,20 L169.99999999999974,78 A92,92 0 0 0 164.89759631781467,78.1416009465437 Z" fill="#946137" opacity="1" stroke="#fff" stroke-width="1.5" data-cat="Neznámí příjemci" style="cursor:pointer"></path>
+      <text x="170" y="164" text-anchor="middle" font-size="14" fill="#68718a">Výdaje celkem</text>
+      <text x="170" y="190" text-anchor="middle" font-size="19" font-weight="700">585&nbsp;411 Kč</text>
+    </svg></div></div>
+  <div class="chart-col" style="flex:2 1 420px">
+    <div class="tbl-scroll"><table id="cat-table">
+    <thead><tr><th>Kategorie</th><th>Celkem</th><th>Podíl</th><th>Počet</th></tr></thead>
+    <tbody>
+    <tr data-cat="Hypotéka" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#2f6fed;margin-right:8px"></span>Hypotéka</td>
+      <td>203&nbsp;500 Kč</td>
+      <td class="pct">34,8&nbsp;%</td>
+      <td>11</td>
+    </tr>
+    <tr data-cat="Převody na osoby" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#e8710a;margin-right:8px"></span>Převody na osoby</td>
+      <td>52&nbsp;668 Kč</td>
+      <td class="pct">9,0&nbsp;%</td>
+      <td>18</td>
+    </tr>
+    <tr data-cat="Restaurace" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#188a4e;margin-right:8px"></span>Restaurace</td>
+      <td>50&nbsp;514 Kč</td>
+      <td class="pct">8,6&nbsp;%</td>
+      <td>91</td>
+    </tr>
+    <tr data-cat="Potraviny" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#c0392b;margin-right:8px"></span>Potraviny</td>
+      <td>49&nbsp;761 Kč</td>
+      <td class="pct">8,5&nbsp;%</td>
+      <td>50</td>
+    </tr>
+    <tr data-cat="Provoz domácnosti" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#7d3cec;margin-right:8px"></span>Provoz domácnosti</td>
+      <td>41&nbsp;388 Kč</td>
+      <td class="pct">7,1&nbsp;%</td>
+      <td>44</td>
+    </tr>
+    <tr data-cat="Tankování" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#0e9aa7;margin-right:8px"></span>Tankování</td>
+      <td>36&nbsp;216 Kč</td>
+      <td class="pct">6,2&nbsp;%</td>
+      <td>38</td>
+    </tr>
+    <tr data-cat="Nákupy a služby" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#d6488f;margin-right:8px"></span>Nákupy a služby</td>
+      <td>25&nbsp;669 Kč</td>
+      <td class="pct">4,4&nbsp;%</td>
+      <td>32</td>
+    </tr>
+    <tr data-cat="Zdraví" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#8a6d1d;margin-right:8px"></span>Zdraví</td>
+      <td>25&nbsp;025 Kč</td>
+      <td class="pct">4,3&nbsp;%</td>
+      <td>28</td>
+    </tr>
+    <tr data-cat="Dovolená" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#5a6b8c;margin-right:8px"></span>Dovolená</td>
+      <td>21&nbsp;276 Kč</td>
+      <td class="pct">3,6&nbsp;%</td>
+      <td>3</td>
+    </tr>
+    <tr data-cat="Hotovost" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#3aa76d;margin-right:8px"></span>Hotovost</td>
+      <td>17&nbsp;000 Kč</td>
+      <td class="pct">2,9&nbsp;%</td>
+      <td>18</td>
+    </tr>
+    <tr data-cat="Pojištění" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#b23a48;margin-right:8px"></span>Pojištění</td>
+      <td>15&nbsp;400 Kč</td>
+      <td class="pct">2,6&nbsp;%</td>
+      <td>11</td>
+    </tr>
+    <tr data-cat="Sport a výbava" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#6f4ef2;margin-right:8px"></span>Sport a výbava</td>
+      <td>14&nbsp;922 Kč</td>
+      <td class="pct">2,5&nbsp;%</td>
+      <td>21</td>
+    </tr>
+    <tr data-cat="Volný čas a zábava" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#0f8b8d;margin-right:8px"></span>Volný čas a zábava</td>
+      <td>14&nbsp;566 Kč</td>
+      <td class="pct">2,5&nbsp;%</td>
+      <td>20</td>
+    </tr>
+    <tr data-cat="Oblečení a obuv" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#c96f2e;margin-right:8px"></span>Oblečení a obuv</td>
+      <td>6&nbsp;857 Kč</td>
+      <td class="pct">1,2&nbsp;%</td>
+      <td>6</td>
+    </tr>
+    <tr data-cat="Předplatné a software" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#7a8b99;margin-right:8px"></span>Předplatné a software</td>
+      <td>5&nbsp;478 Kč</td>
+      <td class="pct">0,9&nbsp;%</td>
+      <td>22</td>
+    </tr>
+    <tr data-cat="Neznámí příjemci" class="" style="cursor:pointer">
+      <td><span class="swatch" style="display:inline-block;background:#946137;margin-right:8px"></span>Neznámí příjemci</td>
+      <td>5&nbsp;170 Kč</td>
+      <td class="pct">0,9&nbsp;%</td>
+      <td>3</td>
+    </tr></tbody>
+    <tfoot><tr><td>Celkem</td><td>585&nbsp;411 Kč</td><td>100&nbsp;%</td><td>416</td></tr></tfoot></table></div>
+  </div>
+</div>
+<div class="legend" id="legend">
+    <span class="chip " data-cat="Hypotéka">
+      <span class="swatch" style="background:#2f6fed"></span>Hypotéka</span>
+    <span class="chip " data-cat="Převody na osoby">
+      <span class="swatch" style="background:#e8710a"></span>Převody na osoby</span>
+    <span class="chip " data-cat="Restaurace">
+      <span class="swatch" style="background:#188a4e"></span>Restaurace</span>
+    <span class="chip " data-cat="Potraviny">
+      <span class="swatch" style="background:#c0392b"></span>Potraviny</span>
+    <span class="chip " data-cat="Provoz domácnosti">
+      <span class="swatch" style="background:#7d3cec"></span>Provoz domácnosti</span>
+    <span class="chip " data-cat="Tankování">
+      <span class="swatch" style="background:#0e9aa7"></span>Tankování</span>
+    <span class="chip " data-cat="Nákupy a služby">
+      <span class="swatch" style="background:#d6488f"></span>Nákupy a služby</span>
+    <span class="chip " data-cat="Zdraví">
+      <span class="swatch" style="background:#8a6d1d"></span>Zdraví</span>
+    <span class="chip " data-cat="Dovolená">
+      <span class="swatch" style="background:#5a6b8c"></span>Dovolená</span>
+    <span class="chip " data-cat="Hotovost">
+      <span class="swatch" style="background:#3aa76d"></span>Hotovost</span>
+    <span class="chip " data-cat="Pojištění">
+      <span class="swatch" style="background:#b23a48"></span>Pojištění</span>
+    <span class="chip " data-cat="Sport a výbava">
+      <span class="swatch" style="background:#6f4ef2"></span>Sport a výbava</span>
+    <span class="chip " data-cat="Volný čas a zábava">
+      <span class="swatch" style="background:#0f8b8d"></span>Volný čas a zábava</span>
+    <span class="chip " data-cat="Oblečení a obuv">
+      <span class="swatch" style="background:#c96f2e"></span>Oblečení a obuv</span>
+    <span class="chip " data-cat="Předplatné a software">
+      <span class="swatch" style="background:#7a8b99"></span>Předplatné a software</span>
+    <span class="chip " data-cat="Neznámí příjemci">
+      <span class="swatch" style="background:#946137"></span>Neznámí příjemci</span></div>
+
+<!-- 4) month x category matrix -->
+<h2>Matice měsíc × kategorie </h2>
+<div class="card tbl-scroll"><table id="matrix"><thead><tr><th>Kategorie</th><th>Úno</th><th>Bře</th><th>Dub</th><th>Kvě</th><th>Čvn</th><th>Čvc</th><th>Srp</th><th>Zář</th><th>Říj</th><th>Lis</th><th>undefined</th><th>Celkem</th></tr></thead><tbody><tr class=""><td>Hypotéka</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td>18&nbsp;500</td><td><b>203&nbsp;500</b></td></tr><tr class=""><td>Převody na osoby</td><td>3&nbsp;067</td><td>5&nbsp;708</td><td>3&nbsp;342</td><td>6&nbsp;359</td><td>3&nbsp;295</td><td>5&nbsp;528</td><td>4&nbsp;165</td><td>1&nbsp;385</td><td>6&nbsp;018</td><td>6&nbsp;589</td><td>7&nbsp;212</td><td><b>52&nbsp;668</b></td></tr><tr class=""><td>Restaurace</td><td>3&nbsp;683</td><td>3&nbsp;474</td><td>4&nbsp;792</td><td>4&nbsp;894</td><td>3&nbsp;211</td><td>5&nbsp;657</td><td>4&nbsp;350</td><td>6&nbsp;382</td><td>3&nbsp;171</td><td>6&nbsp;480</td><td>4&nbsp;420</td><td><b>50&nbsp;514</b></td></tr><tr class=""><td>Potraviny</td><td>5&nbsp;664</td><td>3&nbsp;820</td><td>6&nbsp;957</td><td>2&nbsp;742</td><td>3&nbsp;535</td><td>5&nbsp;594</td><td>7&nbsp;242</td><td>1&nbsp;819</td><td>5&nbsp;580</td><td>2&nbsp;970</td><td>3&nbsp;837</td><td><b>49&nbsp;761</b></td></tr><tr class=""><td>Provoz domácnosti</td><td>3&nbsp;979</td><td>3&nbsp;759</td><td>3&nbsp;844</td><td>3&nbsp;430</td><td>3&nbsp;749</td><td>3&nbsp;888</td><td>3&nbsp;808</td><td>3&nbsp;839</td><td>3&nbsp;136</td><td>4&nbsp;162</td><td>3&nbsp;793</td><td><b>41&nbsp;388</b></td></tr><tr class=""><td>Tankování</td><td>1&nbsp;698</td><td>3&nbsp;700</td><td>2&nbsp;333</td><td>4&nbsp;083</td><td>5&nbsp;394</td><td>5&nbsp;476</td><td>4&nbsp;743</td><td>1&nbsp;708</td><td>2&nbsp;650</td><td>558</td><td>3&nbsp;873</td><td><b>36&nbsp;216</b></td></tr><tr class=""><td>Nákupy a služby</td><td>2&nbsp;637</td><td>4&nbsp;222</td><td>139</td><td>3&nbsp;617</td><td>1&nbsp;666</td><td>3&nbsp;734</td><td>636</td><td>3&nbsp;253</td><td>567</td><td>3&nbsp;261</td><td>1&nbsp;939</td><td><b>25&nbsp;669</b></td></tr><tr class=""><td>Zdraví</td><td>1&nbsp;883</td><td>3&nbsp;285</td><td>2&nbsp;694</td><td>1&nbsp;302</td><td>1&nbsp;683</td><td>3&nbsp;089</td><td>2&nbsp;067</td><td>3&nbsp;381</td><td>2&nbsp;364</td><td>1&nbsp;357</td><td>1&nbsp;919</td><td><b>25&nbsp;025</b></td></tr><tr class=""><td>Dovolená</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>17&nbsp;103</td><td>–</td><td>4&nbsp;173</td><td>–</td><td>–</td><td><b>21&nbsp;276</b></td></tr><tr class=""><td>Hotovost</td><td>1&nbsp;500</td><td>2&nbsp;000</td><td>1&nbsp;500</td><td>3&nbsp;000</td><td>1&nbsp;500</td><td>1&nbsp;000</td><td>1&nbsp;500</td><td>1&nbsp;000</td><td>–</td><td>2&nbsp;500</td><td>1&nbsp;500</td><td><b>17&nbsp;000</b></td></tr><tr class=""><td>Pojištění</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td>1&nbsp;400</td><td><b>15&nbsp;400</b></td></tr><tr class=""><td>Sport a výbava</td><td>725</td><td>1&nbsp;253</td><td>1&nbsp;207</td><td>2&nbsp;286</td><td>2&nbsp;099</td><td>1&nbsp;790</td><td>826</td><td>1&nbsp;203</td><td>1&nbsp;406</td><td>486</td><td>1&nbsp;641</td><td><b>14&nbsp;922</b></td></tr><tr class=""><td>Volný čas a zábava</td><td>900</td><td>1&nbsp;290</td><td>1&nbsp;401</td><td>2&nbsp;396</td><td>2&nbsp;077</td><td>931</td><td>290</td><td>1&nbsp;523</td><td>1&nbsp;852</td><td>1&nbsp;170</td><td>735</td><td><b>14&nbsp;566</b></td></tr><tr class=""><td>Oblečení a obuv</td><td>–</td><td>1&nbsp;383</td><td>1&nbsp;449</td><td>–</td><td>–</td><td>592</td><td>–</td><td>–</td><td>608</td><td>1&nbsp;366</td><td>1&nbsp;459</td><td><b>6&nbsp;857</b></td></tr><tr class=""><td>Předplatné a software</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td>498</td><td><b>5&nbsp;478</b></td></tr><tr class=""><td>Neznámí příjemci</td><td>–</td><td>1&nbsp;850</td><td>–</td><td>–</td><td>940</td><td>–</td><td>–</td><td>–</td><td>–</td><td>2&nbsp;380</td><td>–</td><td><b>5&nbsp;170</b></td></tr></tbody><tfoot><tr><td>Celkem</td><td>46&nbsp;136</td><td>56&nbsp;142</td><td>50&nbsp;057</td><td>54&nbsp;508</td><td>49&nbsp;548</td><td>57&nbsp;676</td><td>67&nbsp;127</td><td>45&nbsp;890</td><td>51&nbsp;922</td><td>53&nbsp;677</td><td>52&nbsp;726</td><td>585&nbsp;411</td></tr></tfoot></table></div>
+
+<!-- 5) transfers to people -->
+</div></body></html>

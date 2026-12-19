@@ -279,3 +279,21 @@ hbar(
     ],
     {"cloud": "Cloud, measured here", "est": "Published elsewhere (approximate)"},
 )
+
+hbar(
+    "qwen4_tuning",
+    "How long did Qwen4 take on the same MacBook?",
+    "Full OpenCode sessions, including tool calls and checks. All runs used high effort except the last.",
+    [
+        ("GGUF · baseline", None, 497, "local", "8:17", False, ""),
+        ("MLX", None, 601, "local", "10:01", False, ""),
+        ("MLX · repeat", None, 669, "local", "11:09", False, ""),
+        ("oMLX", None, 637, "local", "10:37", False, ""),
+        ("oMLX + MTP", None, 415, "local", "6:55", False, ""),
+        ("oMLX + MTP · low effort", None, 202, "local", "3:22", False, ""),
+    ],
+    [0, 120, 240, 360, 480, 600, 720],
+    lambda t: str(t // 60),
+    "Minutes",
+    "",
+)

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 · Přehled výdajů</title>
+<style>
+  :root{
+    --bg:#f2f5f8; --panel:#ffffff; --ink:#1c2733; --mut:#64748b;
+    --line:#e3e9ef; --accent:#243b53; --good:#1a7f4e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  header{
+    background:linear-gradient(135deg,#243b53 0%,#3b6ea5 100%);
+    color:#fff; padding:34px 20px 30px;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:26px;font-weight:700;letter-spacing:.2px}
+  header .sub{margin:0;opacity:.85;font-size:14px}
+  main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+  section{margin-top:30px}
+  h2{font-size:19px;margin:0 0 12px;color:var(--accent)}
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px;box-shadow:0 1px 3px rgba(16,35,60,.06);
+  }
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;box-shadow:0 1px 3px rgba(16,35,60,.06);
+  }
+  .card .lbl{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+  .card .val{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .card .det{font-size:12.5px;color:var(--mut);margin-top:4px}
+  .card.muted .val{font-size:19px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  th{color:var(--mut);font-weight:600;font-size:12.5px}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:hover{background:#f6f9fc}
+  tr.total td{font-weight:700;border-top:2px solid var(--line);border-bottom:none}
+  .scroll{overflow-x:auto}
+  .bar-cell{position:relative;min-width:130px}
+  .bar-bg{position:absolute;left:9px;right:9px;top:50%;transform:translateY(-50%);height:16px;background:#eef2f6;border-radius:4px}
+  .bar-fill{position:absolute;left:9px;top:50%;transform:translateY(-50%);height:16px;border-radius:4px;opacity:.85}
+  .bar-txt{position:relative}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line);background:#fbfcfe;cursor:pointer;font-size:13px;
+    user-select:none;transition:opacity .15s;
+  }
+  .chip:hover{border-color:#c8d4e0}
+  .chip .dot{width:11px;height:11px;border-radius:3px;flex:none}
+  .chip .amt{color:var(--mut);font-size:12px}
+  .chip.off{opacity:.35}
+  .chip.off .name{text-decoration:line-through}
+  .hint{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+  .donut-wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .donut-wrap svg{flex:none}
+  .person-row{display:grid;grid-template-columns:180px 1fr 190px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+  .person-row:last-child{border-bottom:none}
+  .person-name{font-weight:600}
+  .person-sub{font-size:12.5px;color:var(--mut)}
+  .pbar{height:14px;background:#eef2f6;border-radius:4px;overflow:hidden}
+  .pbar i{display:block;height:100%;background:#3b6ea5;border-radius:4px}
+  .person-amt{text-align:right;font-variant-numeric:tabular-nums}
+  .method li{margin-bottom:7px}
+  #tip{
+    display:none;position:fixed;z-index:10;pointer-events:none;
+    background:#1c2733;color:#fff;padding:7px 11px;border-radius:8px;
+    font-size:12.5px;line-height:1.45;max-width:280px;box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  #tip b{font-variant-numeric:tabular-nums}
+  footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12.5px}
+  .dim{opacity:.28}
+  svg text{font-family:inherit}
+  .seg{cursor:pointer}
+  @media (max-width:640px){.person-row{grid-template-columns:1fr;gap:4px}.person-amt{text-align:left}}
+</style>
+<style>body *{cursor:default!important;animation:none!important}</style></head>
+<body><div style="font: 14px system-ui; text-align: center; padding: 12px; background: rgb(24, 51, 69); color: white;">Qwen4 · Statický náhled ze syntetických dat · Souhrn, grafy a tabulky</div>
+<header>
+  <div class="wrap">
+    <h1>Osobní finance — Ukázková data</h1>
+    <p class="sub" id="subtitle">Údaje z účtů ČSOB (kreditní karta, osobní účet, spořicí účet) · 01. 1. 2026 – 30. 11. 2026 · 480 transakcí</p>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="cards" id="cards">
+    <div class="card">
+      <div class="lbl">Celkové výdaje</div>
+      <div class="val">585&nbsp;410,53&nbsp;Kč</div>
+      <div class="det">416 výdajových transakcí, vč. 2 refundací</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Průměr měsíčně</div>
+      <div class="val">53&nbsp;219,14&nbsp;Kč</div>
+      <div class="det">11 měsíců sledovaného období</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Největší kategorie</div>
+      <div class="val" style="color:#3b6ea5">Hypotéka</div>
+      <div class="det">203&nbsp;500,00&nbsp;Kč · 34,8&nbsp;% výdajů</div>
+    </div>
+    <div class="card muted">
+      <div class="lbl">Příjmy za období</div>
+      <div class="val">649&nbsp;647,61&nbsp;Kč</div>
+      <div class="det">výplata + úroky ze spoření (nikoli výdaj)</div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Výdaje po měsících</h2>
+    <div class="panel" id="bars"><svg viewBox="0 0 960 320" width="100%" role="img" aria-label="Sloupcový graf výdajů po měsících"><line x1="84" y1="286" x2="944" y2="286" stroke="#e3e9ef" stroke-width="1"></line><text x="76" y="290" text-anchor="end" font-size="11" fill="#64748b">0</text><line x1="84" y1="12" x2="944" y2="12" stroke="#e3e9ef" stroke-width="1"></line><text x="76" y="16" text-anchor="end" font-size="11" fill="#64748b">2&nbsp;000&nbsp;000</text><rect class="seg" data-cat="Hypotéka" x="98.9" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Led: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="98.9" y="283.0" width="48.5" height="0.5" fill="#e8743b" rx="1.5"><title>Led: Převody na osoby — 3&nbsp;067,30&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="98.9" y="282.5" width="48.5" height="0.5" fill="#59a14f" rx="1.5"><title>Led: Restaurace — 3&nbsp;683,46&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="98.9" y="281.8" width="48.5" height="0.8" fill="#e15759" rx="1.5"><title>Led: Potraviny — 5&nbsp;664,25&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="98.9" y="281.2" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Led: Provoz domácnosti — 3&nbsp;979,28&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="98.9" y="281.0" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Led: Tankování — 1&nbsp;698,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="98.9" y="280.6" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Led: Nákupy a služby — 2&nbsp;637,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="98.9" y="280.4" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Led: Zdraví — 1&nbsp;883,39&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="98.9" y="280.2" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Led: Hotovost — 1&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="98.9" y="280.0" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Led: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="98.9" y="279.9" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Led: Sport a výbava — 725,32&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="98.9" y="279.7" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Led: Volný čas a zábava — 900,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="98.9" y="279.7" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Led: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="84.0" y="12" width="78.2" height="274" fill="transparent"></rect><text x="123.1" y="310" text-anchor="middle" font-size="12" fill="#42526b">Led</text><rect class="seg" data-cat="Hypotéka" x="177.0" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Úno: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="177.0" y="282.7" width="48.5" height="0.8" fill="#e8743b" rx="1.5"><title>Úno: Převody na osoby — 5&nbsp;707,95&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="177.0" y="282.2" width="48.5" height="0.5" fill="#59a14f" rx="1.5"><title>Úno: Restaurace — 3&nbsp;473,84&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="177.0" y="281.7" width="48.5" height="0.5" fill="#e15759" rx="1.5"><title>Úno: Potraviny — 3&nbsp;820,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="177.0" y="281.2" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Úno: Provoz domácnosti — 3&nbsp;759,06&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="177.0" y="280.7" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Úno: Tankování — 3&nbsp;700,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="177.0" y="280.1" width="48.5" height="0.6" fill="#76b7b2" rx="1.5"><title>Úno: Nákupy a služby — 4&nbsp;221,76&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="177.0" y="279.6" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Úno: Zdraví — 3&nbsp;285,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="177.0" y="279.4" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Úno: Hotovost — 2&nbsp;000,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="177.0" y="279.2" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Úno: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="177.0" y="279.0" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Úno: Sport a výbava — 1&nbsp;253,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="177.0" y="278.8" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Úno: Volný čas a zábava — 1&nbsp;290,43&nbsp;Kč</title></rect><rect class="seg" data-cat="Oblečení a obuv" x="177.0" y="278.6" width="48.5" height="0.5" fill="#b6992d" rx="1.5"><title>Úno: Oblečení a obuv — 1&nbsp;383,14&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="177.0" y="278.6" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Úno: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Neznámí příjemci" x="177.0" y="278.3" width="48.5" height="0.5" fill="#bab0ac" rx="1.5"><title>Úno: Neznámí příjemci — 1&nbsp;850,00&nbsp;Kč</title></rect><rect x="162.2" y="12" width="78.2" height="274" fill="transparent"></rect><text x="201.3" y="310" text-anchor="middle" font-size="12" fill="#42526b">Úno</text><rect class="seg" data-cat="Hypotéka" x="255.2" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Bře: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="255.2" y="283.0" width="48.5" height="0.5" fill="#e8743b" rx="1.5"><title>Bře: Převody na osoby — 3&nbsp;341,62&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="255.2" y="282.4" width="48.5" height="0.7" fill="#59a14f" rx="1.5"><title>Bře: Restaurace — 4&nbsp;792,17&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="255.2" y="281.4" width="48.5" height="1.0" fill="#e15759" rx="1.5"><title>Bře: Potraviny — 6&nbsp;957,37&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="255.2" y="280.9" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Bře: Provoz domácnosti — 3&nbsp;844,37&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="255.2" y="280.6" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Bře: Tankování — 2&nbsp;333,37&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="255.2" y="280.5" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Bře: Nákupy a služby — 138,87&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="255.2" y="280.2" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Bře: Zdraví — 2&nbsp;694,27&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="255.2" y="280.0" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Bře: Hotovost — 1&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="255.2" y="279.8" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Bře: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="255.2" y="279.6" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Bře: Sport a výbava — 1&nbsp;207,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="255.2" y="279.4" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Bře: Volný čas a zábava — 1&nbsp;401,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Oblečení a obuv" x="255.2" y="279.2" width="48.5" height="0.5" fill="#b6992d" rx="1.5"><title>Bře: Oblečení a obuv — 1&nbsp;449,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="255.2" y="279.1" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Bře: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="240.4" y="12" width="78.2" height="274" fill="transparent"></rect><text x="279.5" y="310" text-anchor="middle" font-size="12" fill="#42526b">Bře</text><rect class="seg" data-cat="Hypotéka" x="333.4" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Dub: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="333.4" y="282.6" width="48.5" height="0.9" fill="#e8743b" rx="1.5"><title>Dub: Převody na osoby — 6&nbsp;359,38&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="333.4" y="281.9" width="48.5" height="0.7" fill="#59a14f" rx="1.5"><title>Dub: Restaurace — 4&nbsp;893,94&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="333.4" y="281.5" width="48.5" height="0.5" fill="#e15759" rx="1.5"><title>Dub: Potraviny — 2&nbsp;742,42&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="333.4" y="281.1" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Dub: Provoz domácnosti — 3&nbsp;430,42&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="333.4" y="280.5" width="48.5" height="0.6" fill="#b07aa1" rx="1.5"><title>Dub: Tankování — 4&nbsp;083,23&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="333.4" y="280.0" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Dub: Nákupy a služby — 3&nbsp;616,68&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="333.4" y="279.8" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Dub: Zdraví — 1&nbsp;302,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="333.4" y="279.4" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Dub: Hotovost — 3&nbsp;000,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="333.4" y="279.2" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Dub: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="333.4" y="278.9" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Dub: Sport a výbava — 2&nbsp;286,07&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="333.4" y="278.6" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Dub: Volný čas a zábava — 2&nbsp;396,35&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="333.4" y="278.5" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Dub: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="318.5" y="12" width="78.2" height="274" fill="transparent"></rect><text x="357.6" y="310" text-anchor="middle" font-size="12" fill="#42526b">Dub</text><rect class="seg" data-cat="Hypotéka" x="411.6" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Kvě: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="411.6" y="283.0" width="48.5" height="0.5" fill="#e8743b" rx="1.5"><title>Kvě: Převody na osoby — 3&nbsp;294,91&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="411.6" y="282.6" width="48.5" height="0.5" fill="#59a14f" rx="1.5"><title>Kvě: Restaurace — 3&nbsp;211,46&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="411.6" y="282.1" width="48.5" height="0.5" fill="#e15759" rx="1.5"><title>Kvě: Potraviny — 3&nbsp;535,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="411.6" y="281.6" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Kvě: Provoz domácnosti — 3&nbsp;749,24&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="411.6" y="280.8" width="48.5" height="0.7" fill="#b07aa1" rx="1.5"><title>Kvě: Tankování — 5&nbsp;394,29&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="411.6" y="280.6" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Kvě: Nákupy a služby — 1&nbsp;666,39&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="411.6" y="280.4" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Kvě: Zdraví — 1&nbsp;683,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="411.6" y="280.2" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Kvě: Hotovost — 1&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="411.6" y="280.0" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Kvě: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="411.6" y="279.7" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Kvě: Sport a výbava — 2&nbsp;098,97&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="411.6" y="279.4" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Kvě: Volný čas a zábava — 2&nbsp;077,03&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="411.6" y="279.3" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Kvě: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Neznámí příjemci" x="411.6" y="279.2" width="48.5" height="0.5" fill="#bab0ac" rx="1.5"><title>Kvě: Neznámí příjemci — 940,00&nbsp;Kč</title></rect><rect x="396.7" y="12" width="78.2" height="274" fill="transparent"></rect><text x="435.8" y="310" text-anchor="middle" font-size="12" fill="#42526b">Kvě</text><rect class="seg" data-cat="Hypotéka" x="489.8" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Čen: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="489.8" y="282.7" width="48.5" height="0.8" fill="#e8743b" rx="1.5"><title>Čen: Převody na osoby — 5&nbsp;528,18&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="489.8" y="281.9" width="48.5" height="0.8" fill="#59a14f" rx="1.5"><title>Čen: Restaurace — 5&nbsp;656,63&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="489.8" y="281.2" width="48.5" height="0.8" fill="#e15759" rx="1.5"><title>Čen: Potraviny — 5&nbsp;594,17&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="489.8" y="280.6" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Čen: Provoz domácnosti — 3&nbsp;887,73&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="489.8" y="279.9" width="48.5" height="0.8" fill="#b07aa1" rx="1.5"><title>Čen: Tankování — 5&nbsp;475,81&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="489.8" y="279.4" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Čen: Nákupy a služby — 3&nbsp;734,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="489.8" y="278.9" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Čen: Zdraví — 3&nbsp;089,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="489.8" y="278.8" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Čen: Hotovost — 1&nbsp;000,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="489.8" y="278.6" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Čen: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="489.8" y="278.4" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Čen: Sport a výbava — 1&nbsp;789,87&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="489.8" y="278.2" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Čen: Volný čas a zábava — 931,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Oblečení a obuv" x="489.8" y="278.2" width="48.5" height="0.5" fill="#b6992d" rx="1.5"><title>Čen: Oblečení a obuv — 591,58&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="489.8" y="278.1" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Čen: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="474.9" y="12" width="78.2" height="274" fill="transparent"></rect><text x="514.0" y="310" text-anchor="middle" font-size="12" fill="#42526b">Čen</text><rect class="seg" data-cat="Hypotéka" x="567.9" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Čvc: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="567.9" y="282.9" width="48.5" height="0.6" fill="#e8743b" rx="1.5"><title>Čvc: Převody na osoby — 4&nbsp;165,03&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="567.9" y="282.3" width="48.5" height="0.6" fill="#59a14f" rx="1.5"><title>Čvc: Restaurace — 4&nbsp;349,75&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="567.9" y="281.3" width="48.5" height="1.0" fill="#e15759" rx="1.5"><title>Čvc: Potraviny — 7&nbsp;242,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="567.9" y="280.8" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Čvc: Provoz domácnosti — 3&nbsp;808,24&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="567.9" y="280.1" width="48.5" height="0.6" fill="#b07aa1" rx="1.5"><title>Čvc: Tankování — 4&nbsp;742,82&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="567.9" y="280.0" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Čvc: Nákupy a služby — 635,58&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="567.9" y="279.8" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Čvc: Zdraví — 2&nbsp;067,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Dovolená" x="567.9" y="277.4" width="48.5" height="2.3" fill="#8172b3" rx="1.5"><title>Čvc: Dovolená — 17&nbsp;103,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="567.9" y="277.2" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Čvc: Hotovost — 1&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="567.9" y="277.0" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Čvc: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="567.9" y="276.9" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Čvc: Sport a výbava — 826,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="567.9" y="276.9" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Čvc: Volný čas a zábava — 290,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="567.9" y="276.8" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Čvc: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="553.1" y="12" width="78.2" height="274" fill="transparent"></rect><text x="592.2" y="310" text-anchor="middle" font-size="12" fill="#42526b">Čvc</text><rect class="seg" data-cat="Hypotéka" x="646.1" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Srpn: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="646.1" y="283.3" width="48.5" height="0.5" fill="#e8743b" rx="1.5"><title>Srpn: Převody na osoby — 1&nbsp;384,70&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="646.1" y="282.4" width="48.5" height="0.9" fill="#59a14f" rx="1.5"><title>Srpn: Restaurace — 6&nbsp;381,76&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="646.1" y="282.2" width="48.5" height="0.5" fill="#e15759" rx="1.5"><title>Srpn: Potraviny — 1&nbsp;819,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="646.1" y="281.6" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Srpn: Provoz domácnosti — 3&nbsp;838,90&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="646.1" y="281.4" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Srpn: Tankování — 1&nbsp;707,77&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="646.1" y="280.9" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Srpn: Nákupy a služby — 3&nbsp;252,88&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="646.1" y="280.5" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Srpn: Zdraví — 3&nbsp;381,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="646.1" y="280.3" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Srpn: Hotovost — 1&nbsp;000,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="646.1" y="280.2" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Srpn: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="646.1" y="280.0" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Srpn: Sport a výbava — 1&nbsp;203,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="646.1" y="279.8" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Srpn: Volný čas a zábava — 1&nbsp;523,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="646.1" y="279.7" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Srpn: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="631.3" y="12" width="78.2" height="274" fill="transparent"></rect><text x="670.4" y="310" text-anchor="middle" font-size="12" fill="#42526b">Srpn</text><rect class="seg" data-cat="Hypotéka" x="724.3" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Zář: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="724.3" y="282.6" width="48.5" height="0.8" fill="#e8743b" rx="1.5"><title>Zář: Převody na osoby — 6&nbsp;018,23&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="724.3" y="282.2" width="48.5" height="0.5" fill="#59a14f" rx="1.5"><title>Zář: Restaurace — 3&nbsp;170,74&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="724.3" y="281.4" width="48.5" height="0.8" fill="#e15759" rx="1.5"><title>Zář: Potraviny — 5&nbsp;579,61&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="724.3" y="281.0" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Zář: Provoz domácnosti — 3&nbsp;135,76&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="724.3" y="280.6" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Zář: Tankování — 2&nbsp;650,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="724.3" y="280.6" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Zář: Nákupy a služby — 566,51&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="724.3" y="280.2" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Zář: Zdraví — 2&nbsp;364,11&nbsp;Kč</title></rect><rect class="seg" data-cat="Dovolená" x="724.3" y="279.7" width="48.5" height="0.6" fill="#8172b3" rx="1.5"><title>Zář: Dovolená — 4&nbsp;173,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="724.3" y="279.5" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Zář: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="724.3" y="279.3" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Zář: Sport a výbava — 1&nbsp;406,17&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="724.3" y="279.0" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Zář: Volný čas a zábava — 1&nbsp;852,21&nbsp;Kč</title></rect><rect class="seg" data-cat="Oblečení a obuv" x="724.3" y="279.0" width="48.5" height="0.5" fill="#b6992d" rx="1.5"><title>Zář: Oblečení a obuv — 608,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="724.3" y="278.9" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Zář: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="709.5" y="12" width="78.2" height="274" fill="transparent"></rect><text x="748.5" y="310" text-anchor="middle" font-size="12" fill="#42526b">Zář</text><rect class="seg" data-cat="Hypotéka" x="802.5" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Říj: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="802.5" y="282.6" width="48.5" height="0.9" fill="#e8743b" rx="1.5"><title>Říj: Převody na osoby — 6&nbsp;589,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="802.5" y="281.7" width="48.5" height="0.9" fill="#59a14f" rx="1.5"><title>Říj: Restaurace — 6&nbsp;480,21&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="802.5" y="281.3" width="48.5" height="0.5" fill="#e15759" rx="1.5"><title>Říj: Potraviny — 2&nbsp;970,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="802.5" y="280.7" width="48.5" height="0.6" fill="#9c755f" rx="1.5"><title>Říj: Provoz domácnosti — 4&nbsp;162,03&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="802.5" y="280.6" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Říj: Tankování — 558,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="802.5" y="280.2" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Říj: Nákupy a služby — 3&nbsp;260,63&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="802.5" y="280.0" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Říj: Zdraví — 1&nbsp;357,48&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="802.5" y="279.6" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Říj: Hotovost — 2&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="802.5" y="279.5" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Říj: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="802.5" y="279.4" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Říj: Sport a výbava — 486,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="802.5" y="279.2" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Říj: Volný čas a zábava — 1&nbsp;169,66&nbsp;Kč</title></rect><rect class="seg" data-cat="Oblečení a obuv" x="802.5" y="279.0" width="48.5" height="0.5" fill="#b6992d" rx="1.5"><title>Říj: Oblečení a obuv — 1&nbsp;366,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="802.5" y="279.0" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Říj: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Neznámí příjemci" x="802.5" y="278.6" width="48.5" height="0.5" fill="#bab0ac" rx="1.5"><title>Říj: Neznámí příjemci — 2&nbsp;380,00&nbsp;Kč</title></rect><rect x="787.6" y="12" width="78.2" height="274" fill="transparent"></rect><text x="826.7" y="310" text-anchor="middle" font-size="12" fill="#42526b">Říj</text><rect class="seg" data-cat="Hypotéka" x="880.7" y="283.5" width="48.5" height="2.5" fill="#3b6ea5" rx="1.5"><title>Lis: Hypotéka — 18&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Převody na osoby" x="880.7" y="282.5" width="48.5" height="1.0" fill="#e8743b" rx="1.5"><title>Lis: Převody na osoby — 7&nbsp;211,64&nbsp;Kč</title></rect><rect class="seg" data-cat="Restaurace" x="880.7" y="281.9" width="48.5" height="0.6" fill="#59a14f" rx="1.5"><title>Lis: Restaurace — 4&nbsp;420,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Potraviny" x="880.7" y="281.3" width="48.5" height="0.5" fill="#e15759" rx="1.5"><title>Lis: Potraviny — 3&nbsp;837,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Provoz domácnosti" x="880.7" y="280.8" width="48.5" height="0.5" fill="#9c755f" rx="1.5"><title>Lis: Provoz domácnosti — 3&nbsp;793,14&nbsp;Kč</title></rect><rect class="seg" data-cat="Tankování" x="880.7" y="280.3" width="48.5" height="0.5" fill="#b07aa1" rx="1.5"><title>Lis: Tankování — 3&nbsp;873,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Nákupy a služby" x="880.7" y="280.0" width="48.5" height="0.5" fill="#76b7b2" rx="1.5"><title>Lis: Nákupy a služby — 1&nbsp;939,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Zdraví" x="880.7" y="279.8" width="48.5" height="0.5" fill="#d4b106" rx="1.5"><title>Lis: Zdraví — 1&nbsp;919,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Hotovost" x="880.7" y="279.6" width="48.5" height="0.5" fill="#ff9da7" rx="1.5"><title>Lis: Hotovost — 1&nbsp;500,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Pojištění" x="880.7" y="279.4" width="48.5" height="0.5" fill="#8cd17d" rx="1.5"><title>Lis: Pojištění — 1&nbsp;400,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Sport a výbava" x="880.7" y="279.1" width="48.5" height="0.5" fill="#a0cbe8" rx="1.5"><title>Lis: Sport a výbava — 1&nbsp;641,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Volný čas a zábava" x="880.7" y="279.0" width="48.5" height="0.5" fill="#d37295" rx="1.5"><title>Lis: Volný čas a zábava — 735,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Oblečení a obuv" x="880.7" y="278.8" width="48.5" height="0.5" fill="#b6992d" rx="1.5"><title>Lis: Oblečení a obuv — 1&nbsp;459,00&nbsp;Kč</title></rect><rect class="seg" data-cat="Předplatné a software" x="880.7" y="278.8" width="48.5" height="0.5" fill="#499894" rx="1.5"><title>Lis: Předplatné a software — 498,00&nbsp;Kč</title></rect><rect x="865.8" y="12" width="78.2" height="274" fill="transparent"></rect><text x="904.9" y="310" text-anchor="middle" font-size="12" fill="#42526b">Lis</text><text x="84" y="310" font-size="11" fill="#64748b">Kč</text></svg></div>
+  </section>
+
+  <section>
+    <h2>Struktura podle kategorií</h2>
+    <div class="panel">
+      <div class="donut-wrap">
+        <div id="donut"><svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Koláčový graf kategorií"><path class="seg" data-cat="Hypotéka" d="M 120.00 8.00 A 112 112 0 0 1 211.58 184.47 L 178.88 161.44 A 72 72 0 0 0 120.00 48.00 Z" fill="#3b6ea5" stroke="#fff" stroke-width="1.5"><title>Hypotéka — 203&nbsp;500,00&nbsp;Kč</title></path><path class="seg" data-cat="Převody na osoby" d="M 211.58 184.47 A 112 112 0 0 1 162.80 223.50 L 147.52 186.53 A 72 72 0 0 0 178.88 161.44 Z" fill="#e8743b" stroke="#fff" stroke-width="1.5"><title>Převody na osoby — 52&nbsp;667,94&nbsp;Kč</title></path><path class="seg" data-cat="Restaurace" d="M 162.80 223.50 A 112 112 0 0 1 103.26 230.74 L 109.24 191.19 A 72 72 0 0 0 147.52 186.53 Z" fill="#59a14f" stroke="#fff" stroke-width="1.5"><title>Restaurace — 50&nbsp;513,96&nbsp;Kč</title></path><path class="seg" data-cat="Potraviny" d="M 103.26 230.74 A 112 112 0 0 1 49.22 206.80 L 74.50 175.80 A 72 72 0 0 0 109.24 191.19 Z" fill="#e15759" stroke="#fff" stroke-width="1.5"><title>Potraviny — 49&nbsp;760,82&nbsp;Kč</title></path><path class="seg" data-cat="Provoz domácnosti" d="M 49.22 206.80 A 112 112 0 0 1 18.79 167.96 L 54.93 150.83 A 72 72 0 0 0 74.50 175.80 Z" fill="#9c755f" stroke="#fff" stroke-width="1.5"><title>Provoz domácnosti — 41&nbsp;388,17&nbsp;Kč</title></path><path class="seg" data-cat="Tankování" d="M 18.79 167.96 A 112 112 0 0 1 8.16 126.02 L 48.10 123.87 A 72 72 0 0 0 54.93 150.83 Z" fill="#b07aa1" stroke="#fff" stroke-width="1.5"><title>Tankování — 36&nbsp;216,29&nbsp;Kč</title></path><path class="seg" data-cat="Nákupy a služby" d="M 8.16 126.02 A 112 112 0 0 1 10.74 95.37 L 49.76 104.17 A 72 72 0 0 0 48.10 123.87 Z" fill="#76b7b2" stroke="#fff" stroke-width="1.5"><title>Nákupy a služby — 25&nbsp;669,30&nbsp;Kč</title></path><path class="seg" data-cat="Zdraví" d="M 10.74 95.37 A 112 112 0 0 1 21.20 67.26 L 56.48 86.09 A 72 72 0 0 0 49.76 104.17 Z" fill="#d4b106" stroke="#fff" stroke-width="1.5"><title>Zdraví — 25&nbsp;025,25&nbsp;Kč</title></path><path class="seg" data-cat="Dovolená" d="M 21.20 67.26 A 112 112 0 0 1 35.70 46.26 L 65.81 72.60 A 72 72 0 0 0 56.48 86.09 Z" fill="#8172b3" stroke="#fff" stroke-width="1.5"><title>Dovolená — 21&nbsp;276,00&nbsp;Kč</title></path><path class="seg" data-cat="Hotovost" d="M 35.70 46.26 A 112 112 0 0 1 50.48 32.19 L 75.31 63.55 A 72 72 0 0 0 65.81 72.60 Z" fill="#ff9da7" stroke="#fff" stroke-width="1.5"><title>Hotovost — 17&nbsp;000,00&nbsp;Kč</title></path><path class="seg" data-cat="Pojištění" d="M 50.48 32.19 A 112 112 0 0 1 65.88 21.95 L 85.21 56.97 A 72 72 0 0 0 75.31 63.55 Z" fill="#8cd17d" stroke="#fff" stroke-width="1.5"><title>Pojištění — 15&nbsp;400,00&nbsp;Kč</title></path><path class="seg" data-cat="Sport a výbava" d="M 65.88 21.95 A 112 112 0 0 1 82.21 14.57 L 95.70 52.22 A 72 72 0 0 0 85.21 56.97 Z" fill="#a0cbe8" stroke="#fff" stroke-width="1.5"><title>Sport a výbava — 14&nbsp;922,40&nbsp;Kč</title></path><path class="seg" data-cat="Volný čas a zábava" d="M 82.21 14.57 A 112 112 0 0 1 99.08 9.97 L 106.55 49.27 A 72 72 0 0 0 95.70 52.22 Z" fill="#d37295" stroke="#fff" stroke-width="1.5"><title>Volný čas a zábava — 14&nbsp;565,68&nbsp;Kč</title></path><path class="seg" data-cat="Oblečení a obuv" d="M 99.08 9.97 A 112 112 0 0 1 107.23 8.73 L 111.79 48.47 A 72 72 0 0 0 106.55 49.27 Z" fill="#b6992d" stroke="#fff" stroke-width="1.5"><title>Oblečení a obuv — 6&nbsp;856,72&nbsp;Kč</title></path><path class="seg" data-cat="Předplatné a software" d="M 107.23 8.73 A 112 112 0 0 1 113.79 8.17 L 116.01 48.11 A 72 72 0 0 0 111.79 48.47 Z" fill="#499894" stroke="#fff" stroke-width="1.5"><title>Předplatné a software — 5&nbsp;478,00&nbsp;Kč</title></path><path class="seg" data-cat="Neznámí příjemci" d="M 113.79 8.17 A 112 112 0 0 1 120.00 8.00 L 120.00 48.00 A 72 72 0 0 0 116.01 48.11 Z" fill="#bab0ac" stroke="#fff" stroke-width="1.5"><title>Neznámí příjemci — 5&nbsp;170,00&nbsp;Kč</title></path><text x="120" y="114" text-anchor="middle" font-size="13" fill="#64748b">celkem</text><text x="120" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2733">585&nbsp;410,53&nbsp;Kč</text></svg></div>
+        <div style="flex:1;min-width:260px">
+          <div id="cattable">
+    <table><thead><tr><th>Kategorie</th><th>Částka</th><th>Podíl</th><th>Transakcí</th></tr></thead>
+    <tbody>
+    <tr data-cat="Hypotéka" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#3b6ea5;margin-right:7px"></span>Hypotéka</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:30.6%;background:#3b6ea5"></span><span class="bar-txt">203&nbsp;500,00&nbsp;Kč</span></td>
+      <td>34,8&nbsp;%</td>
+      <td>11</td>
+    </tr>
+    <tr data-cat="Převody na osoby" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e8743b;margin-right:7px"></span>Převody na osoby</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:7.9%;background:#e8743b"></span><span class="bar-txt">52&nbsp;667,94&nbsp;Kč</span></td>
+      <td>9,0&nbsp;%</td>
+      <td>18</td>
+    </tr>
+    <tr data-cat="Restaurace" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#59a14f;margin-right:7px"></span>Restaurace</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:7.6%;background:#59a14f"></span><span class="bar-txt">50&nbsp;513,96&nbsp;Kč</span></td>
+      <td>8,6&nbsp;%</td>
+      <td>91</td>
+    </tr>
+    <tr data-cat="Potraviny" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e15759;margin-right:7px"></span>Potraviny</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:7.5%;background:#e15759"></span><span class="bar-txt">49&nbsp;760,82&nbsp;Kč</span></td>
+      <td>8,5&nbsp;%</td>
+      <td>50</td>
+    </tr>
+    <tr data-cat="Provoz domácnosti" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#9c755f;margin-right:7px"></span>Provoz domácnosti</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:6.2%;background:#9c755f"></span><span class="bar-txt">41&nbsp;388,17&nbsp;Kč</span></td>
+      <td>7,1&nbsp;%</td>
+      <td>44</td>
+    </tr>
+    <tr data-cat="Tankování" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#b07aa1;margin-right:7px"></span>Tankování</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:5.4%;background:#b07aa1"></span><span class="bar-txt">36&nbsp;216,29&nbsp;Kč</span></td>
+      <td>6,2&nbsp;%</td>
+      <td>38</td>
+    </tr>
+    <tr data-cat="Nákupy a služby" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#76b7b2;margin-right:7px"></span>Nákupy a služby</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:3.9%;background:#76b7b2"></span><span class="bar-txt">25&nbsp;669,30&nbsp;Kč</span></td>
+      <td>4,4&nbsp;%</td>
+      <td>32</td>
+    </tr>
+    <tr data-cat="Zdraví" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d4b106;margin-right:7px"></span>Zdraví</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:3.8%;background:#d4b106"></span><span class="bar-txt">25&nbsp;025,25&nbsp;Kč</span></td>
+      <td>4,3&nbsp;%</td>
+      <td>28</td>
+    </tr>
+    <tr data-cat="Dovolená" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#8172b3;margin-right:7px"></span>Dovolená</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:3.2%;background:#8172b3"></span><span class="bar-txt">21&nbsp;276,00&nbsp;Kč</span></td>
+      <td>3,6&nbsp;%</td>
+      <td>3</td>
+    </tr>
+    <tr data-cat="Hotovost" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ff9da7;margin-right:7px"></span>Hotovost</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:2.6%;background:#ff9da7"></span><span class="bar-txt">17&nbsp;000,00&nbsp;Kč</span></td>
+      <td>2,9&nbsp;%</td>
+      <td>18</td>
+    </tr>
+    <tr data-cat="Pojištění" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#8cd17d;margin-right:7px"></span>Pojištění</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:2.3%;background:#8cd17d"></span><span class="bar-txt">15&nbsp;400,00&nbsp;Kč</span></td>
+      <td>2,6&nbsp;%</td>
+      <td>11</td>
+    </tr>
+    <tr data-cat="Sport a výbava" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#a0cbe8;margin-right:7px"></span>Sport a výbava</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:2.2%;background:#a0cbe8"></span><span class="bar-txt">14&nbsp;922,40&nbsp;Kč</span></td>
+      <td>2,5&nbsp;%</td>
+      <td>21</td>
+    </tr>
+    <tr data-cat="Volný čas a zábava" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d37295;margin-right:7px"></span>Volný čas a zábava</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:2.2%;background:#d37295"></span><span class="bar-txt">14&nbsp;565,68&nbsp;Kč</span></td>
+      <td>2,5&nbsp;%</td>
+      <td>20</td>
+    </tr>
+    <tr data-cat="Oblečení a obuv" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#b6992d;margin-right:7px"></span>Oblečení a obuv</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:1.0%;background:#b6992d"></span><span class="bar-txt">6&nbsp;856,72&nbsp;Kč</span></td>
+      <td>1,2&nbsp;%</td>
+      <td>6</td>
+    </tr>
+    <tr data-cat="Předplatné a software" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#499894;margin-right:7px"></span>Předplatné a software</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:0.8%;background:#499894"></span><span class="bar-txt">5&nbsp;478,00&nbsp;Kč</span></td>
+      <td>0,9&nbsp;%</td>
+      <td>22</td>
+    </tr>
+    <tr data-cat="Neznámí příjemci" style="cursor:pointer">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#bab0ac;margin-right:7px"></span>Neznámí příjemci</td>
+      <td class="bar-cell"><span class="bar-bg"></span><span class="bar-fill" style="width:0.8%;background:#bab0ac"></span><span class="bar-txt">5&nbsp;170,00&nbsp;Kč</span></td>
+      <td>0,9&nbsp;%</td>
+      <td>3</td>
+    </tr>
+    <tr class="total"><td>Celkem</td><td></td><td>100,0&nbsp;%</td><td>416</td></tr>
+    </tbody></table></div>
+        </div>
+      </div>
+      <div class="legend" id="legend">
+    <span class="chip " data-cat="Hypotéka">
+      <span class="dot" style="background:#3b6ea5"></span>
+      <span class="name">Hypotéka</span>
+      <span class="amt">203&nbsp;500</span>
+    </span>
+    <span class="chip " data-cat="Převody na osoby">
+      <span class="dot" style="background:#e8743b"></span>
+      <span class="name">Převody na osoby</span>
+      <span class="amt">52&nbsp;668</span>
+    </span>
+    <span class="chip " data-cat="Restaurace">
+      <span class="dot" style="background:#59a14f"></span>
+      <span class="name">Restaurace</span>
+      <span class="amt">50&nbsp;514</span>
+    </span>
+    <span class="chip " data-cat="Potraviny">
+      <span class="dot" style="background:#e15759"></span>
+      <span class="name">Potraviny</span>
+      <span class="amt">49&nbsp;761</span>
+    </span>
+    <span class="chip " data-cat="Provoz domácnosti">
+      <span class="dot" style="background:#9c755f"></span>
+      <span class="name">Provoz domácnosti</span>
+      <span class="amt">41&nbsp;388</span>
+    </span>
+    <span class="chip " data-cat="Tankování">
+      <span class="dot" style="background:#b07aa1"></span>
+      <span class="name">Tankování</span>
+      <span class="amt">36&nbsp;216</span>
+    </span>
+    <span class="chip " data-cat="Nákupy a služby">
+      <span class="dot" style="background:#76b7b2"></span>
+      <span class="name">Nákupy a služby</span>
+      <span class="amt">25&nbsp;669</span>
+    </span>
+    <span class="chip " data-cat="Zdraví">
+      <span class="dot" style="background:#d4b106"></span>
+      <span class="name">Zdraví</span>
+      <span class="amt">25&nbsp;025</span>
+    </span>
+    <span class="chip " data-cat="Dovolená">
+      <span class="dot" style="background:#8172b3"></span>
+      <span class="name">Dovolená</span>
+      <span class="amt">21&nbsp;276</span>
+    </span>
+    <span class="chip " data-cat="Hotovost">
+      <span class="dot" style="background:#ff9da7"></span>
+      <span class="name">Hotovost</span>
+      <span class="amt">17&nbsp;000</span>
+    </span>
+    <span class="chip " data-cat="Pojištění">
+      <span class="dot" style="background:#8cd17d"></span>
+      <span class="name">Pojištění</span>
+      <span class="amt">15&nbsp;400</span>
+    </span>
+    <span class="chip " data-cat="Sport a výbava">
+      <span class="dot" style="background:#a0cbe8"></span>
+      <span class="name">Sport a výbava</span>
+      <span class="amt">14&nbsp;922</span>
+    </span>
+    <span class="chip " data-cat="Volný čas a zábava">
+      <span class="dot" style="background:#d37295"></span>
+      <span class="name">Volný čas a zábava</span>
+      <span class="amt">14&nbsp;566</span>
+    </span>
+    <span class="chip " data-cat="Oblečení a obuv">
+      <span class="dot" style="background:#b6992d"></span>
+      <span class="name">Oblečení a obuv</span>
+      <span class="amt">6&nbsp;857</span>
+    </span>
+    <span class="chip " data-cat="Předplatné a software">
+      <span class="dot" style="background:#499894"></span>
+      <span class="name">Předplatné a software</span>
+      <span class="amt">5&nbsp;478</span>
+    </span>
+    <span class="chip " data-cat="Neznámí příjemci">
+      <span class="dot" style="background:#bab0ac"></span>
+      <span class="name">Neznámí příjemci</span>
+      <span class="amt">5&nbsp;170</span>
+    </span></div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Matice měsíc × kategorie</h2>
+    <div class="panel scroll" id="matrix"><table><thead><tr><th>Měsíc</th><th class="" style="cursor:pointer;color:#3b6ea5" data-cat="Hypotéka">Hypotéka</th><th class="" style="cursor:pointer;color:#e8743b" data-cat="Převody na osoby">Převody na osoby</th><th class="" style="cursor:pointer;color:#59a14f" data-cat="Restaurace">Restaurace</th><th class="" style="cursor:pointer;color:#e15759" data-cat="Potraviny">Potraviny</th><th class="" style="cursor:pointer;color:#9c755f" data-cat="Provoz domácnosti">Provoz domácnosti</th><th class="" style="cursor:pointer;color:#b07aa1" data-cat="Tankování">Tankování</th><th class="" style="cursor:pointer;color:#76b7b2" data-cat="Nákupy a služby">Nákupy a služby</th><th class="" style="cursor:pointer;color:#d4b106" data-cat="Zdraví">Zdraví</th><th class="" style="cursor:pointer;color:#8172b3" data-cat="Dovolená">Dovolená</th><th class="" style="cursor:pointer;color:#ff9da7" data-cat="Hotovost">Hotovost</th><th class="" style="cursor:pointer;color:#8cd17d" data-cat="Pojištění">Pojištění</th><th class="" style="cursor:pointer;color:#a0cbe8" data-cat="Sport a výbava">Sport a výbava</th><th class="" style="cursor:pointer;color:#d37295" data-cat="Volný čas a zábava">Volný čas a zábava</th><th class="" style="cursor:pointer;color:#b6992d" data-cat="Oblečení a obuv">Oblečení a obuv</th><th class="" style="cursor:pointer;color:#499894" data-cat="Předplatné a software">Předplatné a software</th><th class="" style="cursor:pointer;color:#bab0ac" data-cat="Neznámí příjemci">Neznámí příjemci</th><th>Celkem</th></tr></thead><tbody><tr><td>Led 2026</td><td class="">18&nbsp;500</td><td class="">3&nbsp;067</td><td class="">3&nbsp;683</td><td class="">5&nbsp;664</td><td class="">3&nbsp;979</td><td class="">1&nbsp;698</td><td class="">2&nbsp;637</td><td class="">1&nbsp;883</td><td class="">—</td><td class="">1&nbsp;500</td><td class="">1&nbsp;400</td><td class="">725</td><td class="">900</td><td class="">—</td><td class="">498</td><td class="">—</td><td><b>46&nbsp;136</b></td></tr><tr><td>Úno 2026</td><td class="">18&nbsp;500</td><td class="">5&nbsp;708</td><td class="">3&nbsp;474</td><td class="">3&nbsp;820</td><td class="">3&nbsp;759</td><td class="">3&nbsp;700</td><td class="">4&nbsp;222</td><td class="">3&nbsp;285</td><td class="">—</td><td class="">2&nbsp;000</td><td class="">1&nbsp;400</td><td class="">1&nbsp;253</td><td class="">1&nbsp;290</td><td class="">1&nbsp;383</td><td class="">498</td><td class="">1&nbsp;850</td><td><b>56&nbsp;142</b></td></tr><tr><td>Bře 2026</td><td class="">18&nbsp;500</td><td class="">3&nbsp;342</td><td class="">4&nbsp;792</td><td class="">6&nbsp;957</td><td class="">3&nbsp;844</td><td class="">2&nbsp;333</td><td class="">139</td><td class="">2&nbsp;694</td><td class="">—</td><td class="">1&nbsp;500</td><td class="">1&nbsp;400</td><td class="">1&nbsp;207</td><td class="">1&nbsp;401</td><td class="">1&nbsp;449</td><td class="">498</td><td class="">—</td><td><b>50&nbsp;057</b></td></tr><tr><td>Dub 2026</td><td class="">18&nbsp;500</td><td class="">6&nbsp;359</td><td class="">4&nbsp;894</td><td class="">2&nbsp;742</td><td class="">3&nbsp;430</td><td class="">4&nbsp;083</td><td class="">3&nbsp;617</td><td class="">1&nbsp;302</td><td class="">—</td><td class="">3&nbsp;000</td><td class="">1&nbsp;400</td><td class="">2&nbsp;286</td><td class="">2&nbsp;396</td><td class="">—</td><td class="">498</td><td class="">—</td><td><b>54&nbsp;508</b></td></tr><tr><td>Kvě 2026</td><td class="">18&nbsp;500</td><td class="">3&nbsp;295</td><td class="">3&nbsp;211</td><td class="">3&nbsp;535</td><td class="">3&nbsp;749</td><td class="">5&nbsp;394</td><td class="">1&nbsp;666</td><td class="">1&nbsp;683</td><td class="">—</td><td class="">1&nbsp;500</td><td class="">1&nbsp;400</td><td class="">2&nbsp;099</td><td class="">2&nbsp;077</td><td class="">—</td><td class="">498</td><td class="">940</td><td><b>49&nbsp;548</b></td></tr><tr><td>Čen 2026</td><td class="">18&nbsp;500</td><td class="">5&nbsp;528</td><td class="">5&nbsp;657</td><td class="">5&nbsp;594</td><td class="">3&nbsp;888</td><td class="">5&nbsp;476</td><td class="">3&nbsp;734</td><td class="">3&nbsp;089</td><td class="">—</td><td class="">1&nbsp;000</td><td class="">1&nbsp;400</td><td class="">1&nbsp;790</td><td class="">931</td><td class="">592</td><td class="">498</td><td class="">—</td><td><b>57&nbsp;676</b></td></tr><tr><td>Čvc 2026</td><td class="">18&nbsp;500</td><td class="">4&nbsp;165</td><td class="">4&nbsp;350</td><td class="">7&nbsp;242</td><td class="">3&nbsp;808</td><td class="">4&nbsp;743</td><td class="">636</td><td class="">2&nbsp;067</td><td class="">17&nbsp;103</td><td class="">1&nbsp;500</td><td class="">1&nbsp;400</td><td class="">826</td><td class="">290</td><td class="">—</td><td class="">498</td><td class="">—</td><td><b>67&nbsp;127</b></td></tr><tr><td>Srpn 2026</td><td class="">18&nbsp;500</td><td class="">1&nbsp;385</td><td class="">6&nbsp;382</td><td class="">1&nbsp;819</td><td class="">3&nbsp;839</td><td class="">1&nbsp;708</td><td class="">3&nbsp;253</td><td class="">3&nbsp;381</td><td class="">—</td><td class="">1&nbsp;000</td><td class="">1&nbsp;400</td><td class="">1&nbsp;203</td><td class="">1&nbsp;523</td><td class="">—</td><td class="">498</td><td class="">—</td><td><b>45&nbsp;890</b></td></tr><tr><td>Zář 2026</td><td class="">18&nbsp;500</td><td class="">6&nbsp;018</td><td class="">3&nbsp;171</td><td class="">5&nbsp;580</td><td class="">3&nbsp;136</td><td class="">2&nbsp;650</td><td class="">567</td><td class="">2&nbsp;364</td><td class="">4&nbsp;173</td><td class="">—</td><td class="">1&nbsp;400</td><td class="">1&nbsp;406</td><td class="">1&nbsp;852</td><td class="">608</td><td class="">498</td><td class="">—</td><td><b>51&nbsp;922</b></td></tr><tr><td>Říj 2026</td><td class="">18&nbsp;500</td><td class="">6&nbsp;589</td><td class="">6&nbsp;480</td><td class="">2&nbsp;970</td><td class="">4&nbsp;162</td><td class="">558</td><td class="">3&nbsp;261</td><td class="">1&nbsp;357</td><td class="">—</td><td class="">2&nbsp;500</td><td class="">1&nbsp;400</td><td class="">486</td><td class="">1&nbsp;170</td><td class="">1&nbsp;366</td><td class="">498</td><td class="">2&nbsp;380</td><td><b>53&nbsp;677</b></td></tr><tr><td>Lis 2026</td><td class="">18&nbsp;500</td><td class="">7&nbsp;212</td><td class="">4&nbsp;420</td><td class="">3&nbsp;837</td><td class="">3&nbsp;793</td><td class="">3&nbsp;873</td><td class="">1&nbsp;939</td><td class="">1&nbsp;919</td><td class="">—</td><td class="">1&nbsp;500</td><td class="">1&nbsp;400</td><td class="">1&nbsp;641</td><td class="">735</td><td class="">1&nbsp;459</td><td class="">498</td><td class="">—</td><td><b>52&nbsp;726</b></td></tr><tr class="total"><td>Celkem</td><td class="">203&nbsp;500</td><td class="">52&nbsp;668</td><td class="">50&nbsp;514</td><td class="">49&nbsp;761</td><td class="">41&nbsp;388</td><td class="">36&nbsp;216</td><td class="">25&nbsp;669</td><td class="">25&nbsp;025</td><td class="">21&nbsp;276</td><td class="">17&nbsp;000</td><td class="">15&nbsp;400</td><td class="">14&nbsp;922</td><td class="">14&nbsp;566</td><td class="">6&nbsp;857</td><td class="">5&nbsp;478</td><td class="">5&nbsp;170</td><td>585&nbsp;411</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    </section></main></body></html>
