@@ -1,8 +1,8 @@
 # Local LLM reality check: the details
 
-Everything behind the [summary](README.md): all eleven baseline reports, the scorecard, how the test was run, and the deeper findings.
+The [summary](README.md) covers twelve selected runs. This page includes their reports, the scorecard, and the test setup.
 
-**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-deepseek-on-a-64-gb-macbook) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Tuning Qwen4](#8-tuning-qwen4-on-the-same-macbook) · [Fine print](#fine-print)
+**Jump to:** [All reports](#the-reports) · [How the test worked](#how-the-test-worked) · [The wrong answer](#2-the-one-wrong-answer-was-a-sign-bug) · [Speed and tokens](#3-local-is-slow-for-two-reasons-not-one) · [Hardware](#4-bigger-hardware-buys-less-than-you-think) · [SSD streaming](#5-deepseek-on-a-64-gb-macbook) · [Context size](#6-long-context-halves-the-speed) · [Harnesses](#7-mostly-the-model-partly-the-harness) · [Tuning Qwen4](#8-tuning-qwen4-on-the-same-macbook) · [NemoChonk](#9-nemochonk-nano-95b-a7b-in-lm-studio) · [Fine print](#fine-print)
 
 ## The reports
 
@@ -25,6 +25,7 @@ Every model built its page from scratch. **Click a screenshot to open the real t
 <td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/qwen_3_6_35b_a3b/report.html"><img src="assets/screenshots/qwen_3_6_35b_a3b.png" alt="Qwen3.6-35B-A3B report"></a><br><b>Qwen3.6-35B-A3B</b><br>💻 8:20 · ❌ total off by 4,278 Kč</td>
 </tr>
 <tr>
+<td valign="top"><a href="nemochonk_nano_95b_a7b/report.html"><img src="assets/screenshots/nemochonk_nano_95b_a7b.png" alt="NemoChonk Nano 95B A7B report"></a><br><b>NemoChonk Nano 95B A7B</b><br>💻 17:30 · ⚠️ numbers and months exact, one recipient mislabeled</td>
 <td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/thinkingcap_qwen_3_8_27b_dwq/report.html"><img src="assets/screenshots/thinkingcap_qwen_3_8_27b_dwq.png" alt="ThinkingCap Qwen3.8-27B report"></a><br><b>ThinkingCap Qwen3.8-27B</b><br>💻 34:36 · ✅ exact</td>
 <td valign="top"><a href="https://tparizek.github.io/local-llm-reality-check/deepseek_v4_1_flash_1214_sushi/report.html"><img src="assets/screenshots/deepseek_v4_1_flash_1214_sushi.png" alt="DeepSeek V4.1 Flash 1214 report"></a><br><b>DeepSeek V4.1 Flash 1214</b><br>💻 1:14:50 · ✅ exact</td>
 </tr>
@@ -44,21 +45,22 @@ Every model built its page from scratch. **Click a screenshot to open the real t
 | GPT-6.2-Sol | 3:40 | ✅ | none (static page) | ✅ |
 | ThinkingCap Qwen4-35B-A3B | 8:17 | ⚠️ labels | hover only | ✅ |
 | Qwen3.6-35B-A3B | 8:20 | ❌ +0.73% | cosmetic only | ❌ |
+| [NemoChonk Nano 95B A7B](#9-nemochonk-nano-95b-a7b-in-lm-studio) | 17:30 | ⚠️ one recipient display name | ✅ | ✅ |
 | ThinkingCap Qwen3.8-27B | 34:36 | ✅ | highlight only | ✅ |
 | [DeepSeek V4.1 Flash 1214](deepseek_v4_1_flash_1214_sushi/README.md) | 1:14:50 | ✅ | category and month highlighting | ✅ |
 
-All eleven baseline reports open offline, make no external requests and throw no console errors.
+All twelve reports open offline, make no external requests and throw no console errors.
 
 ## How the test worked
 
 - 📝 **The job.** Classify 480 bank transactions and build one self-contained HTML report. The exact prompt is in [`prompt.md`](prompt.md).
 - 🗂 **The data.** Three synthetic Czech bank exports in [`Dataset/`](Dataset/). No real person, account or amount.
 - 🪤 **The traps.** Transfers between own accounts, card repayments, 2 refunds, 3 payments with no recipient, and a prompt that says 477 rows when the files hold 480.
-- 💻 **Local.** MacBook Pro 14-inch, M5 Max (40-core GPU), 64 GB. OpenCode used LM Studio for Qwen in High Power mode and Sushi 1.10.0 for DeepSeek.
+- 💻 **Local.** MacBook Pro 14-inch, M5 Max (40-core GPU), 64 GB. OpenCode used LM Studio for Qwen in High Power mode and for NemoChonk in Automatic mode. DeepSeek used Sushi 1.10.0.
 - ☁️ **Cloud.** Claude Code and OpenAI Codex CLI. The two GPT-6.2 models were run twice: in standard mode and with fast mode on.
 - 🧠 **Thinking level.** Cloud models at medium effort. Locally: Qwen3.8 at medium, Qwen4 at high (its default), Qwen3.6 and DeepSeek with thinking on.
 - 🧩 **Qwen models.** Qwen3.6 and Qwen4 are "A3B" mixture-of-experts models: 35B parameters, but only about 3B are used for each token, so they run fast. Qwen3.8-27B is a dense model that uses all 27B for every token. It is slower by design, not a weaker model.
-- 🎯 **Scoring.** One run per model and mode, checked against an independent recalculation of every number.
+- 🎯 **Scoring.** One representative run per model and mode, checked against an independent recalculation. The NemoChonk entry uses its second full-context run.
 
 ## Findings in depth
 
@@ -83,6 +85,7 @@ A 64 GB laptop produced correct, usable reports with no data leaving the machine
 
 - **Slower per token.** The dense Qwen3.8-27B ran at 15 tokens/s end to end, because it computes with all 27B parameters on every token. The two A3B models use about 3B per token and ran at 51 to 56.
 - **More tokens for the same job.** The Qwen runs generated 25K to 31K tokens. DeepSeek generated 89.8K in OpenCode. Cloud models needed 4K to 20K.
+- NemoChonk generated 39.4K tokens at 37.5 tokens/s. It used about 28% more tokens than Qwen3.8 and finished in about half the time.
 - The two A3B models were **faster per token than GPT-6.2 in standard mode**. They still lost, because they needed about 3 to 5 times more tokens.
 - **Fast mode helps the cloud further.** GPT-6.2 with fast mode on ran about 1.4 to 1.7 times faster per token.
 - **Cloud was cheap too.** Roughly $0.20 to $1.50 per run at API list prices, estimated from the logged token counts.
@@ -190,12 +193,31 @@ Only standard MLX ran twice. The endpoint, number of tool calls and time spent v
 
 </details>
 
+### 9. NemoChonk Nano 95B A7B in LM Studio
+
+The [Unsloth UD-Q2_K_XL GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) ran in LM Studio’s llama.cpp 2.89.0 runtime on the same 64 GB M5 Max, in Automatic power mode. OpenCode 2.4.0 received the unchanged [prompt](prompt.md) and a fresh copy of the three CSVs for each trial. Session timing excludes model loading and warm-up. Effective tokens per second include tool calls and validation.
+
+The second full-context run represents NemoChonk in the main scorecard and charts. Its [generated report](nemochonk_nano_95b_a7b/report.html) can be rebuilt with `python3 nemochonk_nano_95b_a7b/scripts/build_report.py` from the repository root.
+
+| NemoChonk trial | Context / response cap | First HTML | Session time | Generated tokens | Effective tokens/s | Result |
+|---|---:|---:|---:|---:|---:|---|
+| Initial run 1 | 65,536 / 16,384 | 21:13 | 23:49 | 46,285 | 32.4 | Exact amounts and month labels |
+| Initial run 2 | 65,536 / 16,384 | 26:08 | 37:25 at stop | 68,200 | 30.4 | Exact amounts and month labels. Stopped during post-report validation. |
+| Full-context run 1 | 1,048,576 / 32,768 | 13:22 | 20:12 | 44,575 | 36.8 | Exact amounts and month labels. Two equivalent category label variants. |
+| Full-context run 2 | 1,048,576 / 32,768 | 13:09 | 17:30 | 39,390 | 37.5 | Exact amounts and month labels. One incorrect recipient display name. |
+
+All four reports reconciled 480 transactions to 585,410.53 Kč, including the two refunds and both internal-transfer pairs. Each rendered all 176 month-by-category cells correctly and loaded offline in Chrome without console errors or external requests. The initial reports showed the mortgage as the top expense in the category table. The full-context reports also named it in the summary cards. Full-context run 2 displayed the source name `NOVÁK JANA` alongside the erroneous `Jan Novák`. Its underlying transaction audit and the recipient's total were correct.
+
+Both initial runs hit the 16,384-token response cap during a file write and recovered. OpenCode also compacted the conversation in both sessions. The full-context runs peaked at 80,691 and 74,318 input tokens without a response-length stop. The full window loaded with FP16 cache precision, and decoding fell to about 2 tokens/s in the smoke test as swap use rose. The timed reruns used a Q8_0 key and value cache with full GPU offload. Context, response cap, and cache precision changed together.
+
+The full-context setup produced both first reports in just over 13 minutes. The complete sessions were still slower than the two Qwen4 MLX sessions (10:01 and 11:09) and the tuned Qwen4 oMLX run (3:22). They were faster than ThinkingCap Qwen3.8-27B (34:36) and DeepSeek V4.1 Flash (1:14:50). The four original HTML files, build scripts, and logs are available in the local checkout under `.local-test/nemochonk/`.
+
 ## Fine print
 
 <details>
 <summary><b>Caveats</b></summary>
 
-- The main scorecard uses one run per model and mode. Section 8 shows how much repeats can vary.
+- The main scorecard uses one representative run per model and mode. Sections 8 and 9 show how much repeats can vary.
 - One task. Data wrangling plus a single HTML page. Not a coding benchmark.
 - Different harnesses. OpenCode, Claude Code and Codex CLI each add their own overhead.
 - Thinking levels varied in the main comparison. Cloud and Qwen3.8 ran at medium, Qwen4 at high, Qwen3.6 has only on or off. LM Studio ignores the level sent over its API, so I set it in the chat template and checked the prompts it built.

@@ -16,7 +16,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 }
 </style>
 <rect class="bg" x="0.5" y=".5" width="243.0" height="123" rx="10"/>
-<text class="t1" x="20.0" y="52" font-size="32" font-weight="650">3 of 4</text>
+<text class="t1" x="20.0" y="52" font-size="32" font-weight="650">4 of 5</text>
 <text class="t2" x="20.0" y="80" font-size="13.5">local models got every</text>
 <text class="t2" x="20.0" y="99" font-size="13.5">number right</text>
 <rect class="bg" x="258.5" y=".5" width="243.0" height="123" rx="10"/>

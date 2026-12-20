@@ -115,7 +115,7 @@ def thousands(t):
 tiles(
     "hero",
     [
-        ("3 of 4", "local models got every", "number right"),
+        ("4 of 5", "local models got every", "number right"),
         ("8–75 min", "for a local run, versus", "1–4 minutes in the cloud"),
         ("7–12M Kč", "for a server that runs a", "cloud-class model fast"),
     ],
@@ -124,7 +124,7 @@ tiles(
 hbar(
     "time",
     "Time to finish the task",
-    "From prompt to final answer. Same prompt, same data. Every report is correct unless noted.",
+    "From prompt to final answer. Same prompt and data for every run.",
     [
         ("GPT-6.2-Astra · fast mode", "Codex CLI · medium effort", 63, "cloud", "1:03", False, ""),
         ("Claude Sonnet 5.5", "Claude Code · medium effort", 90, "cloud", "1:30", False, ""),
@@ -135,6 +135,7 @@ hbar(
         ("GPT-6.2-Sol", "Codex CLI · medium effort", 220, "cloud", "3:40", False, ""),
         ("ThinkingCap Qwen4-35B-A3B", "OpenCode + LM Studio · high effort", 497, "local", "8:17", False, "· months mislabeled"),
         ("Qwen3.6-35B-A3B", "OpenCode + LM Studio · thinking on", 500, "local", "8:20", False, "· wrong total"),
+        ("NemoChonk Nano 95B A7B", "OpenCode + LM Studio · 1M context", 1050, "local", "17:30", False, "· one recipient mislabeled"),
         ("ThinkingCap Qwen3.8-27B", "OpenCode + LM Studio · medium effort", 2076, "local", "34:36", False, ""),
         ("DeepSeek V4.1 Flash 1214", "OpenCode + Sushi · thinking on", 4490, "local", "74:50", False, ""),
     ],
@@ -157,6 +158,7 @@ hbar(
         ("ThinkingCap Qwen4-35B-A3B", None, 56, "local", "56", False, ""),
         ("Qwen3.6-35B-A3B", None, 51, "local", "51", False, ""),
         ("GPT-6.2-Sol", None, 45, "cloud", "45", False, ""),
+        ("NemoChonk Nano 95B A7B", None, 37.5, "local", "37.5", False, ""),
         ("GPT-6.2-Astra", None, 36, "cloud", "36", False, ""),
         ("DeepSeek V4.1 Flash 1214", None, 20, "local", "20", False, ""),
         ("ThinkingCap Qwen3.8-27B", None, 15, "local", "15", False, ""),
@@ -182,6 +184,7 @@ hbar(
         ("Qwen3.6-35B-A3B", None, 25455, "local", "25.5K", False, ""),
         ("ThinkingCap Qwen4-35B-A3B", None, 27871, "local", "27.9K", False, ""),
         ("ThinkingCap Qwen3.8-27B", None, 30759, "local", "30.8K", False, ""),
+        ("NemoChonk Nano 95B A7B", None, 39390, "local", "39.4K", False, ""),
         ("DeepSeek V4.1 Flash 1214", None, 89821, "local", "89.8K", False, ""),
     ],
     [0, 20000, 40000, 60000, 80000, 100000],
